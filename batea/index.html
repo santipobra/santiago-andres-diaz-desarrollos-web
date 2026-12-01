@@ -231,6 +231,11 @@
       #guiaPanel .credits ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
       #guiaPanel .credits li{ font-size:.78rem; line-height:1.5; color:var(--ink-faint); }
       #guiaPanel .credits a{ color:var(--ink-dim); text-decoration:underline; text-underline-offset:2px; }
+      #guiaPanel .techline{
+        margin:14px 0 0; border-top:1px solid var(--panel-edge); padding-top:10px;
+        font-size:.72rem; line-height:1.5; color:var(--ink-faint);
+        font-variant-numeric:tabular-nums; letter-spacing:.02em;
+      }
       @media (prefers-reduced-motion: reduce){
         #scrollHint svg{ animation:none; }
         #brandline, #guiaPanel, #guiaScrim, #scrollHint{ transition:none; }
@@ -447,6 +452,7 @@
           <li>La fiesta — <a href="https://commons.wikimedia.org/wiki/File:Ria_de_Arousa_mussel_culture_rafts_sunset.jpg" target="_blank" rel="noopener">«Ria de Arousa mussel culture rafts sunset»</a>, Urs Schönholzer, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, vía Wikimedia Commons</li>
         </ul>
       </div>
+      <p class="techline" id="renderInfo">Render: —</p>
     </section>
 
     <!-- Depth rail -->
@@ -487,6 +493,18 @@
 
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+      /* v6: technical render line inside the Guía panel. The live updater
+         lives with the resolution governor below (updateRenderInfo, called
+         from applySize); this is only the static-mode variant. */
+      var renderInfoEl = document.getElementById('renderInfo');
+      function renderInfoStatic(){
+        if(!renderInfoEl) return;
+        var dpr = window.devicePixelRatio || 1;
+        var sw = (window.screen && window.screen.width) || window.innerWidth;
+        var sh = (window.screen && window.screen.height) || window.innerHeight;
+        renderInfoEl.textContent = 'Render: modo estático (sin escena 3D) · pantalla ' + Math.round(sw * dpr) + ' × ' + Math.round(sh * dpr);
+      }
+
       /* ---------- scroll helpers (work in both modes) ---------- */
       function trackMax(){
         var t = document.getElementById('track');
@@ -511,6 +529,7 @@
 
       if(reduced || !glOK || typeof THREE === 'undefined'){
         document.body.classList.add('static');
+        renderInfoStatic();
         document.querySelectorAll('.card').forEach(function(c){ c.classList.add('is-live'); });
         return;
       }
@@ -522,6 +541,7 @@
         renderer = new THREE.WebGLRenderer({ canvas:canvas, antialias:true, powerPreference:'high-performance' });
       }catch(e){
         document.body.classList.add('static');
+        renderInfoStatic();
         document.querySelectorAll('.card').forEach(function(c){ c.classList.add('is-live'); });
         return;
       }
@@ -909,13 +929,41 @@
       }
 
       /* ---------- adaptive resolution ---------- */
+      /* v6 experiment — 4K-class floor. The steps are v5's [1, 0.75, 0.5]
+         everywhere, except on 4K-class screens, where the governor may
+         step down from 1 to 0.75 but never to 0.5 (on a 3840-wide panel
+         the 0.5 step would render the scene at ~720p or below).
+         4K class = physical long edge of the display >= 2560 px (CSS
+         size x devicePixelRatio, so a TV reporting 1920 CSS px at DPR 2
+         counts as 3840) AND a viewport at least 1024 CSS px wide (which
+         excludes QHD+ phones: their behaviour stays exactly v5's). */
       var scaleSteps = [1, 0.75, 0.5], scaleIdx = 0;
+      function is4KClass(){
+        var dpr = window.devicePixelRatio || 1;
+        var sw = (window.screen && window.screen.width) || window.innerWidth;
+        var sh = (window.screen && window.screen.height) || window.innerHeight;
+        return Math.max(sw, sh) * dpr >= 2560 && window.innerWidth >= 1024;
+      }
+      function maxScaleIdx(){ return is4KClass() ? 1 : 2; } // 4K floor: index of the 0.75 step
+      function updateRenderInfo(){
+        if(!renderInfoEl) return;
+        var dpr = window.devicePixelRatio || 1;
+        var sw = (window.screen && window.screen.width) || window.innerWidth;
+        var sh = (window.screen && window.screen.height) || window.innerHeight;
+        renderInfoEl.textContent = 'Render: ' + canvas.width + ' × ' + canvas.height +
+          ' · escala ' + ('' + scaleSteps[scaleIdx]).replace('.', ',') +
+          ' · pantalla ' + Math.round(sw * dpr) + ' × ' + Math.round(sh * dpr) +
+          (is4KClass() ? ' · suelo 0,75 por pantalla 4K' : '');
+      }
       function applySize(){
         var w = window.innerWidth, h = window.innerHeight;
         camera.aspect = w/h; camera.updateProjectionMatrix();
+        var mx = maxScaleIdx();
+        if(scaleIdx > mx) scaleIdx = mx;
         var pr = Math.min(window.devicePixelRatio || 1, 1.75) * scaleSteps[scaleIdx];
         renderer.setPixelRatio(pr);
         renderer.setSize(w, h);
+        updateRenderInfo();
       }
       applySize();
       var resizeT = null;
@@ -952,7 +1000,7 @@
         if(!idle){ fpsAcc += dtMs; fpsN++; fpsTimer += dtMs; }
         if(fpsTimer > 2000){
           var avg = fpsN > 0 ? 1000/(fpsAcc/Math.max(1,fpsN)) : 60;
-          if(avg < 42 && scaleIdx < 2){ scaleIdx++; applySize(); goodTimer = 0; }
+          if(avg < 42 && scaleIdx < maxScaleIdx()){ scaleIdx++; applySize(); goodTimer = 0; }
           else if(avg > 57){ goodTimer += fpsTimer; if(goodTimer > 6000 && scaleIdx > 0){ scaleIdx--; applySize(); goodTimer = 0; } }
           else goodTimer = 0;
           fpsAcc = 0; fpsN = 0; fpsTimer = 0;
