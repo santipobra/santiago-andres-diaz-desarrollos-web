@@ -935,14 +935,16 @@
          the 0.5 step would render the scene at ~720p or below).
          4K class = physical long edge of the display >= 2560 px (CSS
          size x devicePixelRatio, so a TV reporting 1920 CSS px at DPR 2
-         counts as 3840) AND a viewport at least 1024 CSS px wide (which
-         excludes QHD+ phones: their behaviour stays exactly v5's). */
+         counts as 3840) AND a window whose long edge is at least 1600
+         CSS px — genuinely giant screens only. A QHD+ phone, even in
+         landscape or desktop view (window long edge ~980–1280 CSS px),
+         stays outside: its behaviour is exactly v5's. */
       var scaleSteps = [1, 0.75, 0.5], scaleIdx = 0;
       function is4KClass(){
         var dpr = window.devicePixelRatio || 1;
         var sw = (window.screen && window.screen.width) || window.innerWidth;
         var sh = (window.screen && window.screen.height) || window.innerHeight;
-        return Math.max(sw, sh) * dpr >= 2560 && window.innerWidth >= 1024;
+        return Math.max(sw, sh) * dpr >= 2560 && Math.max(window.innerWidth, window.innerHeight) >= 1600;
       }
       function maxScaleIdx(){ return is4KClass() ? 1 : 2; } // 4K floor: index of the 0.75 step
       function updateRenderInfo(){
@@ -1294,7 +1296,7 @@
         f = Math.max(0, Math.min(1, f));
         return f * f * (3 - 2 * f);
       }
-      var bandFadeVal = 1;
+      var bandFadeVal = 1, wasInBand = false;
 
       /* ================= fluid simulation ================= */
       var isMobileProfile = window.innerWidth < 760;
@@ -1323,6 +1325,7 @@
       }
 
       var fluidOK = false;
+      var contextLost = false; // v7: set by webglcontextlost, cleared by webglcontextrestored
       var gl = null, ext = null;
       var dye = null, velocity = null, divergence = null, curlFBO = null, pressure = null;
       var copyProgram, clearProgram, splatProgram, advectionProgram,
@@ -1474,7 +1477,7 @@
         return radius;
       }
       function splat(x, y, dx, dy, color, radiusScale){
-        if(!fluidOK) return;
+        if(!fluidOK || contextLost) return;
         splatProgram.bind();
         gl.uniform1i(splatProgram.uniforms.uTarget, velocity.read.attach(0));
         gl.uniform1f(splatProgram.uniforms.aspectRatio, fluidCanvas.width / Math.max(1, fluidCanvas.height));
@@ -1561,6 +1564,12 @@
       }
 
       var lastSplatT = 0;
+      /* v7: the whole solver setup lives in initFluid() so that a
+         restored WebGL context can rebuild it from scratch (shaders,
+         programs, buffers, framebuffers) — see the context listeners
+         right below. On a healthy device it runs exactly once, at
+         load, exactly as before. */
+      function initFluid(){
       try{
         var ctx = getGLContext(fluidCanvas);
         if(!ctx) throw new Error('no float render targets');
@@ -1782,6 +1791,25 @@
         fluidOK = false;
         fluidCanvas.style.display = 'none';
       }
+      }
+      initFluid();
+
+      /* v7 — context-loss resilience. A weak TV GPU under memory
+         pressure may drop this canvas's WebGL context mid-session;
+         in v6 nothing listened, so the layer stayed dead ("como si
+         lo hubiese borrado de la memoria"). preventDefault() is what
+         allows the browser to restore the context at all; on restore
+         the solver is rebuilt. If the browser never restores it, no
+         code can bring it back — this only opens the door. */
+      fluidCanvas.addEventListener('webglcontextlost', function(e){
+        e.preventDefault();
+        contextLost = true;
+      }, false);
+      fluidCanvas.addEventListener('webglcontextrestored', function(){
+        contextLost = false;
+        fluidCanvas.style.display = '';
+        initFluid();
+      }, false);
 
       /* fluid input: pointer / finger movement over the scene only */
       var lastFX = null, lastFY = null;
@@ -1818,7 +1846,7 @@
       var resizeTimer = null;
       window.addEventListener('resize', function(){
         sway.maxShift = Math.max(1, window.innerWidth * 0.025);
-        if(!fluidOK) return;
+        if(!fluidOK || contextLost) return;
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(function(){
           try{ sizeFluidCanvas(); initFramebuffers(); }
@@ -1838,7 +1866,22 @@
         updateSway(dtS, now);
 
         bandFadeVal = bandFade(readDepth());
+        /* v7 — degradation is not a life sentence: re-entering the
+           surface band retries once per entry — a fully degraded
+           layer restarts at its lowest live step (half-rate), and
+           any elevated step recovers one notch — instead of waiting
+           for a sustained >57 fps that a weak TV GPU may never
+           reach. Fires only on the out->in band transition and only
+           while degraded (qLevel > 0), so the healthy path is
+           byte-for-byte the v6 behaviour. */
+        var fluidBandNow = bandFadeVal > 0.003;
+        if(fluidBandNow && !wasInBand && fluidOK && qLevel > 0){
+          qLevel = qLevel >= 3 ? 2 : qLevel - 1;
+          qBadMs = 0; qGoodMs = 0;
+        }
+        wasInBand = fluidBandNow;
         if(!fluidOK) return;
+        if(contextLost) return; // context gone: the restore handler rebuilds the solver
 
         /* fps-driven degradation in steps, slow recovery (house pattern) */
         if(dtMs > 0 && dtMs < 100){
@@ -1872,8 +1915,9 @@
           }
           renderFluid();
         }catch(err){
-          fluidOK = false;
-          fluidCanvas.style.display = 'none';
+          /* a lost context must not become a permanent kill: the
+             restore handler above is the one that revives the layer */
+          if(!contextLost){ fluidOK = false; fluidCanvas.style.display = 'none'; }
         }
       }
       requestAnimationFrame(frame);
@@ -1975,7 +2019,21 @@
         f = Math.max(0, Math.min(1, f));
         return f * f * (3 - 2 * f);
       }
-      var bandVal = 0, curDepth = 0;
+      /* v7 — degradation ceiling. On giant screens (the same gate as
+         the governor's resolution floor: physical long edge >= 2560 px
+         AND window long edge >= 1600 CSS px) degradation stops at
+         step 2, the ambient mode: the layer never goes fully dark
+         there, because a weak TV GPU may never reach the >57 fps the
+         normal recovery demands. Everywhere else the ceiling stays 3
+         (layer off), exactly as in v5. */
+      function maxQLevel(){
+        var dpr = window.devicePixelRatio || 1;
+        var sw = (window.screen && window.screen.width) || window.innerWidth;
+        var sh = (window.screen && window.screen.height) || window.innerHeight;
+        var giant = Math.max(sw, sh) * dpr >= 2560 && Math.max(window.innerWidth, window.innerHeight) >= 1600;
+        return giant ? 2 : 3;
+      }
+      var bandVal = 0, curDepth = 0, wasInBand = false;
 
       /* ---------- bubble birth ---------- */
       function pickRadius(boost){
@@ -2091,13 +2149,28 @@
         curDepth = readDepth();
         bandVal = bubbleBand(curDepth);
 
+        /* v7 — degradation is not a life sentence: re-entering the
+           bubble band retries once per entry — a fully degraded layer
+           restarts at its lowest live step (ambient, step 2), and any
+           elevated step recovers one notch (so on a giant screen the
+           ambient step 2 climbs back to step 1, where the pointer
+           gives birth again) — instead of waiting for a sustained
+           >57 fps. Fires only on the out->in band transition and only
+           while degraded (qLevel > 0): the healthy path is unchanged. */
+        var bubbleBandNow = bandVal > 0.003;
+        if(bubbleBandNow && !wasInBand && qLevel > 0){
+          qLevel = qLevel >= 3 ? 2 : qLevel - 1;
+          qBadMs = 0; qGoodMs = 0;
+        }
+        wasInBand = bubbleBandNow;
+
         /* fps degradation in steps, slow recovery (house pattern) */
         if(dtMs > 0 && dtMs < 100){
           var fps = 1000 / Math.max(1, dtMs);
           if(fps < 42){ qBadMs += dtMs; qGoodMs = 0; }
           else if(fps > 57){ qGoodMs += dtMs; qBadMs = 0; }
           else { qBadMs = 0; qGoodMs = 0; }
-          if(qBadMs > 2500 && qLevel < 3){ qLevel++; qBadMs = 0; }
+          if(qBadMs > 2500 && qLevel < maxQLevel()){ qLevel++; qBadMs = 0; }
           else if(qGoodMs > 6000 && qLevel > 0){ qLevel--; qGoodMs = 0; }
         }
         canvas.style.opacity = (qLevel >= 3 ? 0 : bandVal).toFixed(3);
