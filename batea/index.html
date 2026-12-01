@@ -203,13 +203,16 @@
         margin-top:1.1rem; font-style:italic; color:var(--foam-faint); font-size:.98rem;
       }
 
-      /* ---------- the beams that become accesses ---------- */
+      /* ---------- la parrilla que se desarma: marco fantasma ----------
+         Las vigas ya NO vuelan a los bordes. Cada una deriva una distancia
+         corta, gira un poco, se hunde un poco y se desvanece hasta ser la
+         silueta tenue de la batea que dejamos atrás. No son accesos:
+         son decoración pura (pointer-events:none, fuera del tabulado). */
       .beam{
-        position:absolute; left:50%; top:44vh; z-index:30;
+        position:absolute; left:0; top:0; z-index:30;
         min-height:0;
-        transform:translateX(-50%);
         width:min(76vw, 640px); height:15px;
-        margin:0; padding:0; cursor:pointer; text-align:left;
+        margin:0; padding:0;
         background:
           radial-gradient(circle 3px at 14px 50%, rgba(237,246,247,.75) 98%, transparent),
           radial-gradient(circle 3px at calc(100% - 14px) 50%, rgba(237,246,247,.75) 98%, transparent),
@@ -218,30 +221,57 @@
         box-shadow:inset 0 1px 0 rgba(235,242,244,.30), 0 2px 6px rgba(0,0,0,.4);
         border-radius:2px;
         overflow:hidden;
+        pointer-events:none;
+        will-change:transform, opacity;
       }
-      .beam:nth-of-type(2){ top:calc(44vh + 27px); }
-      .beam:nth-of-type(3){ top:calc(44vh + 54px); }
-      .beam:nth-of-type(4){ top:calc(44vh + 81px); }
-      .beam .beam-label{
-        position:absolute; inset:0; display:flex; flex-direction:column;
-        justify-content:center; padding:0 .8rem; opacity:0; pointer-events:none;
+
+      /* ---------- los accesos: cuerdas que cuelgan del marco fantasma ----------
+         Misma familia visual que las fotos colgantes: cabo, nudo y rótulo.
+         Cuelgan del borde inferior de la parrilla (44vh + sus cuatro vigas),
+         por debajo del bloque de portada — ningún rótulo toca el titular —
+         y se mecen con la cámara. */
+      #ropeNav{
+        position:absolute; left:50%; top:calc(44vh + 92px); z-index:35;
+        transform:translateX(-50%);
+        display:flex; align-items:flex-start;
+        gap:clamp(8px, 2.4vw, 26px);
+        padding:0 6px;
+        opacity:.38;
+        will-change:transform, opacity;
       }
-      .beam .beam-name{
-        font-weight:700; font-size:.92rem; line-height:1.1; color:var(--foam);
+      .rope-access{
+        background:transparent; border:0; margin:0; padding:0 2px 6px;
+        min-height:0; cursor:pointer;
+        display:flex; flex-direction:column; align-items:center;
+        transform-origin:50% 0;
+      }
+      .rope-access .rope-line{
+        width:2px; height:var(--len, 40px);
+        background:linear-gradient(180deg, rgba(224,243,245,0), rgba(224,243,245,.8) 26%, rgba(224,243,245,.8));
+      }
+      .rope-access .rope-knot{
+        width:11px; height:11px; margin-top:-1px; flex:none;
+        border:2px solid var(--line); border-radius:50%;
+        background:#06222e;
+      }
+      .rope-access .rope-label{
+        margin-top:6px; display:flex; flex-direction:column; align-items:center;
+        background:var(--card-bg); border:1px solid var(--line-soft);
+        border-radius:6px; padding:.38rem .62rem .42rem;
+        box-shadow:0 8px 22px rgba(0,0,0,.42);
         white-space:nowrap;
       }
-      .beam .beam-depth{
-        font-family:"IBM Plex Mono", monospace; font-size:.66rem; font-weight:600;
-        letter-spacing:.2em; color:var(--accent); white-space:nowrap;
+      .rope-access .rope-name{
+        font-weight:700; font-size:.86rem; line-height:1.12; color:var(--foam);
       }
-      .beam.docked{
-        background:var(--card-bg);
-        border:1px solid var(--line);
-        border-radius:6px;
-        box-shadow:0 10px 28px rgba(0,0,0,.5);
-        backdrop-filter:blur(3px);
+      .rope-access .rope-depth{
+        font-family:"IBM Plex Mono", monospace; font-size:.6rem; font-weight:600;
+        letter-spacing:.2em; color:var(--accent);
       }
-      .beam.docked:hover{ background:rgba(8,42,56,.94); }
+      .rope-access:hover .rope-label,
+      .rope-access:focus-visible .rope-label{
+        background:rgba(8,42,56,.96); border-color:var(--line);
+      }
 
       /* ---------- darkness veil & pointer light ---------- */
       #veil{
@@ -348,6 +378,10 @@
       #up.on{ opacity:1; }
 
       @media (max-width:719px){
+        #ropeNav{ gap:5px; }
+        .rope-access .rope-name{ font-size:.66rem; }
+        .rope-access .rope-depth{ font-size:.52rem; letter-spacing:.12em; }
+        .rope-access .rope-label{ padding:.3rem .38rem .32rem; }
         .hang{ --tx:-50%; left:50% !important; right:auto !important; }
         #hint{ padding:0 1rem 4.6rem; }
         .anatomy div{ grid-template-columns:7.2em 1fr; }
@@ -370,7 +404,7 @@
         .stage{ position:static; overflow:visible; }
         .world{ position:relative; height:auto; transform:none !important; padding-bottom:3rem; }
         svg.scene{ display:none; }
-        #veil, #glow, #energy, #meter, #track, #hint, #up, .beam{ display:none !important; }
+        #veil, #glow, #energy, #meter, #track, #hint, #up, .beam, #ropeNav{ display:none !important; }
         .surface-copy{ position:static; padding-top:2rem; }
         .hang, .fondo{ position:static; transform:none; margin:2.5rem auto; width:min(90vw,430px); }
         .hang .rope-seg{ display:none; }
@@ -394,6 +428,14 @@
             <rect x="0" y="1270" width="1600" height="1540" fill="rgba(111,232,216,.05)" />
             <line x1="0" y1="1270" x2="1600" y2="1270" stroke="rgba(111,232,216,.35)" stroke-width="1.5" stroke-dasharray="14 12" vector-effect="non-scaling-stroke" />
             <line x1="0" y1="2810" x2="1600" y2="2810" stroke="rgba(111,232,216,.35)" stroke-width="1.5" stroke-dasharray="14 12" vector-effect="non-scaling-stroke" />
+          </g>
+
+          <!-- la costa al fondo, solo insinuada en trazo radiografía:
+               la línea de la orilla y un monte tipo A Curota tras la parrilla -->
+          <g id="coast" opacity="0.55" aria-hidden="true">
+            <path d="M0 488 L130 472 L280 454 L430 464 L580 442 L740 450 L890 434 L1005 408 L1115 348 L1185 362 L1245 396 L1360 428 L1470 446 L1600 456 L1600 500 L0 500 Z"
+                  fill="rgba(190,220,228,.05)" stroke="rgba(224,243,245,.26)" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+            <path d="M1115 348 L1152 388 M1115 348 L1082 392" stroke="rgba(224,243,245,.14)" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke" />
           </g>
 
           <!-- armazón que permanece tras la descomposición -->
@@ -578,7 +620,7 @@
             la parrilla, la cosecha, la fiesta entera — la punta que se veía
             desde la orilla, y el mundo entero que no se veía.</p>
           <dl class="anatomy">
-            <div><dt>LA EIRA</dt><dd>La parrilla de estructura de madera que flota en la superficie. Cada viga es un acceso a un momento del día.</dd></div>
+            <div><dt>LA EIRA</dt><dd>La parrilla de estructura de madera que flota en la superficie. Al descender se desarma despacio — cada viga deriva, gira un poco y se hunde un poco — y queda atrás como un marco fantasma; de la superficie cuelgan las cuerdas que llevan a cada momento del día.</dd></div>
             <div><dt>FLOTADORES</dt><dd>Bidones enormes de plástico azul, semihundidos bajo los bordes: soportan la estructura y el peso de las cuerdas cargadas.</dd></div>
             <div><dt>BOYA</dt><dd>La boya amarilla de señalización, en una esquina de la batea.</dd></div>
             <div><dt>LAS CUERDAS</dt><dd>Del cabo principal cuelgan los cabos colectores. La zona de cultivo va de 5 a 15 m; por ellas discurre el descenso.</dd></div>
@@ -595,19 +637,34 @@
       <div id="glow"></div>
       <canvas id="energy" aria-hidden="true"></canvas>
 
-      <!-- las cuatro vigas maestras de la eira: al estallar, son los accesos -->
-      <button class="beam" type="button" data-depth="5" data-target="sec-llegada" aria-label="Ir a La llegada, a menos 5 metros">
-        <span class="beam-label"><span class="beam-name">La llegada</span><span class="beam-depth">−5 M</span></span>
-      </button>
-      <button class="beam" type="button" data-depth="11" data-target="sec-ceremonia" aria-label="Ir a La ceremonia, a menos 11 metros">
-        <span class="beam-label"><span class="beam-name">La ceremonia</span><span class="beam-depth">−11 M</span></span>
-      </button>
-      <button class="beam" type="button" data-depth="17" data-target="sec-pareja" aria-label="Ir a La pareja, a menos 17 metros">
-        <span class="beam-label"><span class="beam-name">La pareja</span><span class="beam-depth">−17 M</span></span>
-      </button>
-      <button class="beam" type="button" data-depth="22.5" data-target="sec-fiesta" aria-label="Ir a La fiesta, a menos 22,5 metros">
-        <span class="beam-label"><span class="beam-name">La fiesta</span><span class="beam-depth">−22,5 M</span></span>
-      </button>
+      <!-- las cuatro vigas maestras de la eira: al bajar, derivan unos
+           centímetros, giran un poco, se hunden un poco y quedan como
+           marco fantasma de la superficie. Ya no son accesos ni clicables. -->
+      <div class="beam" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+
+      <!-- los accesos: cuerdas que cuelgan de la superficie dejada atrás,
+           con su nudo y su rótulo, como las fotos que cuelgan más abajo -->
+      <nav id="ropeNav" aria-label="Accesos por profundidad">
+        <button class="rope-access" type="button" style="--len:12px" data-depth="5" data-target="sec-llegada" aria-label="Ir a La llegada, a menos 5 metros">
+          <span class="rope-line"></span><span class="rope-knot"></span>
+          <span class="rope-label"><span class="rope-name">La llegada</span><span class="rope-depth">−5 M</span></span>
+        </button>
+        <button class="rope-access" type="button" style="--len:26px" data-depth="11" data-target="sec-ceremonia" aria-label="Ir a La ceremonia, a menos 11 metros">
+          <span class="rope-line"></span><span class="rope-knot"></span>
+          <span class="rope-label"><span class="rope-name">La ceremonia</span><span class="rope-depth">−11 M</span></span>
+        </button>
+        <button class="rope-access" type="button" style="--len:18px" data-depth="17" data-target="sec-pareja" aria-label="Ir a La pareja, a menos 17 metros">
+          <span class="rope-line"></span><span class="rope-knot"></span>
+          <span class="rope-label"><span class="rope-name">La pareja</span><span class="rope-depth">−17 M</span></span>
+        </button>
+        <button class="rope-access" type="button" style="--len:32px" data-depth="22.5" data-target="sec-fiesta" aria-label="Ir a La fiesta, a menos 22,5 metros">
+          <span class="rope-line"></span><span class="rope-knot"></span>
+          <span class="rope-label"><span class="rope-name">La fiesta</span><span class="rope-depth">−22,5 M</span></span>
+        </button>
+      </nav>
 
       <!-- profundímetro -->
       <div id="meter" aria-hidden="true">
@@ -649,6 +706,8 @@
       var ghost = document.getElementById("ghostFrame");
       var floats = document.getElementById("floats");
       var beams = Array.prototype.slice.call(document.querySelectorAll(".beam"));
+      var ropeNav = document.getElementById("ropeNav");
+      var ropeAccesses = Array.prototype.slice.call(document.querySelectorAll(".rope-access"));
       var hangs = Array.prototype.slice.call(document.querySelectorAll(".hang"));
 
       /* ---------- cuerdas y cosecha: la estructura se construye una vez ---------- */
@@ -711,20 +770,22 @@
       function smoother(v){ v = clamp01(v); return v * v * v * (v * (v * 6 - 15) + 10); }
       function lerp(a, b, k){ return a + (b - a) * k; }
 
+      /* deriva de cada viga al desarmarse: distancia CORTA, giro leve,
+         hundimiento leve — madera en el agua, nunca un disparo */
+      var DRIFT = [
+        { x: -16, y: 7,  r: -1.1 },
+        { x: 13,  y: 12, r: 0.7 },
+        { x: -9,  y: 18, r: 1.4 },
+        { x: 18,  y: 24, r: -0.8 }
+      ];
       function layout(){
         vw = window.innerWidth; vh = window.innerHeight;
         var sw = Math.min(vw * 0.76, 640);
-        var ew = Math.min(132, Math.max(108, vw * 0.30));
-        var ends = [
-          { x: 10,            y: vh * 0.150 },
-          { x: vw - ew - 10,  y: vh * 0.150 },
-          { x: 10,            y: vh * 0.315 },
-          { x: vw - ew - 10,  y: vh * 0.315 }
-        ];
         beamRects = beams.map(function(b, i){
+          var d = DRIFT[i] || DRIFT[0];
           return {
             sx: (vw - sw) / 2, sy: vh * 0.44 + i * 27, sw: sw, sh: 15,
-            ex: ends[i].x, ey: ends[i].y, ew: ew, eh: 54
+            dx: d.x, dy: d.y, r: d.r
           };
         });
       }
@@ -1157,30 +1218,58 @@
         depthVis = camT;
         world.style.transform = "translate3d(0," + (-camY).toFixed(1) + "px,0)";
 
-        /* la parrilla estalla: cada viga vuela a su destino y se hace acceso */
-        if (Math.abs(e - lastE) > 0.0004){
+        /* la parrilla se DESARMA pieza a pieza, con física blanda:
+           cada viga deriva una distancia corta con su propio desfase,
+           gira un poco, se hunde un poco y se desvanece hasta quedar
+           como marco fantasma donde estaba la superficie. Las travesañas
+           menores derivan poco y se DISUELVEN (opacidad casi cero: se
+           funden con la nieve marina). Los accesos-cuerda aparecen con
+           la descomposición y se mecen, desfasados, con la cámara.
+           Todo es función pura de (e, camY): al subir, se recompone. */
+        if (Math.abs(e - lastE) > 0.0004 || Math.abs(camY - lastCamY) > 0.4){
           beams.forEach(function(b, i){
             var r = beamRects[i]; if (!r) return;
-            var x = lerp(r.sx, r.ex, e), y = lerp(r.sy, r.ey, e);
-            var w = lerp(r.sw, r.ew, e), h = lerp(r.sh, r.eh, e);
-            b.style.left = "0px"; b.style.top = "0px";
-            b.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
-            b.style.width = w.toFixed(1) + "px";
-            b.style.height = h.toFixed(1) + "px";
-            b.style.borderRadius = lerp(2, 6, e).toFixed(1) + "px";
-            b.style.pointerEvents = e > 0.55 ? "auto" : "none";
-            var lbl = b.querySelector(".beam-label");
-            if (lbl) lbl.style.opacity = clamp01((e - 0.5) / 0.5).toFixed(3);
-            b.classList.toggle("docked", e >= 0.999);
+            var ei = smoother((e - i * 0.10) / 0.70); /* pieza a pieza */
+            var sway = Math.sin(camY * 0.0022 + i * 1.7) * 0.35 * ei;
+            var x = r.sx + r.dx * ei, y = r.sy + r.dy * ei;
+            var rot = r.r * ei + sway;
+            b.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + rot.toFixed(3) + "deg)";
+            b.style.width = r.sw.toFixed(1) + "px";
+            b.style.height = r.sh.toFixed(1) + "px";
+            /* fantasma: 0,18 al desarmarse, y aún menos al alejarnos de la superficie */
+            b.style.opacity = ((1 - ei * 0.82) * (1 - camT * 0.55)).toFixed(3);
           });
-          crossL.setAttribute("transform", "translate(" + (-e * 430).toFixed(1) + " 0)");
-          crossL.setAttribute("opacity", (1 - e * 0.88).toFixed(3));
-          crossR.setAttribute("transform", "translate(" + (e * 430).toFixed(1) + " 0)");
-          crossR.setAttribute("opacity", (1 - e * 0.88).toFixed(3));
-          crossMid.setAttribute("transform", "translate(0 " + (-e * 170).toFixed(1) + ")");
-          crossMid.setAttribute("opacity", (1 - e * 0.92).toFixed(3));
-          ghost.setAttribute("opacity", (0.16 + 0.13 * e).toFixed(3));
-          floats.setAttribute("transform", "translate(0 " + (e * 14).toFixed(1) + ")");
+          var ec = smoother((e - 0.05) / 0.90);
+          crossL.setAttribute("transform", "translate(" + (-ec * 26).toFixed(1) + " " + (ec * 10).toFixed(1) + ")");
+          crossL.setAttribute("opacity", (1 - ec * 0.94).toFixed(3));
+          crossR.setAttribute("transform", "translate(" + (ec * 26).toFixed(1) + " " + (ec * 12).toFixed(1) + ")");
+          crossR.setAttribute("opacity", (1 - ec * 0.94).toFixed(3));
+          crossMid.setAttribute("transform", "translate(0 " + (-ec * 16).toFixed(1) + ")");
+          crossMid.setAttribute("opacity", (1 - ec * 0.96).toFixed(3));
+          ghost.setAttribute("opacity", (0.16 + 0.08 * e).toFixed(3));
+          floats.setAttribute("transform", "translate(0 " + (e * 18).toFixed(1) + ")");
+          floats.setAttribute("opacity", (1 - e * 0.22).toFixed(3));
+          /* accesos-cuerda: cuelgan tenues del marco fantasma (siempre
+             presentes y operables, como aparejos en la bruma) y ganan
+             presencia plena con la descomposición. Cuando la cámara ya
+             ha bajado (camT > 0,06, la portada ya salió de escena), la
+             fila asciende despacio hasta colgar del borde superior —
+             la superficie dejada atrás — para no quedar estampada
+             sobre los textos de las fotos que desfilan por el centro. */
+          var ra = 0.38 + 0.62 * clamp01((e - 0.25) / 0.75);
+          var rise = clamp01((camT - 0.06) / 0.10);
+          if (ropeNav){
+            ropeNav.style.opacity = ra.toFixed(3);
+            var navY = -rise * (vh * 0.44 + 92) + (1 - ra) * -7;
+            ropeNav.style.transform = "translateX(-50%) translateY(" + navY.toFixed(1) + "px)";
+            ropeNav.style.pointerEvents = "auto";
+          }
+          ropeAccesses.forEach(function(b, i){
+            var rsway = Math.sin(camY * 0.003 + i * 2.1) * 1.5 * ra;
+            b.style.transform = "rotate(" + rsway.toFixed(3) + "deg)";
+            b.style.pointerEvents = "auto";
+            b.tabIndex = 0;
+          });
           lastE = e;
         }
 
@@ -1252,7 +1341,7 @@
         var tt = 0.085 + camT * 0.915;
         window.scrollTo({ top: tt * maxScroll(), behavior: reduced ? "auto" : "smooth" });
       }
-      beams.forEach(function(b){
+      ropeAccesses.forEach(function(b){
         b.addEventListener("click", function(){ goDepth(parseFloat(b.getAttribute("data-depth"))); });
       });
       function goTop(){ window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); }
