@@ -11,23 +11,26 @@
     <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,500;0,700;1,300;1,500&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
     <style>
       :root{
-        --foam:#eef8f1;
-        --foam-dim:#c2dccb;
-        --foam-faint:#8fb3a0;
-        --line:rgba(226,246,233,.92);
-        --line-soft:rgba(226,246,233,.45);
-        --ink-deep:#05231a;
-        --card-bg:rgba(2,20,15,.82);
-        --wood-hi:#4a3826;
-        --wood:#2e2115;
-        --wood-lo:#20170e;
-        --accent:#7fe7c0;
+        --foam:#edf6f7;
+        --foam-dim:#c3d9dc;
+        --foam-faint:#8fb0b5;
+        --line:rgba(224,243,245,.92);
+        --line-soft:rgba(224,243,245,.45);
+        --ink-deep:#0a2b33;
+        --card-bg:rgba(3,22,32,.84);
+        --wood-hi:#6f6a61;
+        --wood:#4c4740;
+        --wood-lo:#2f2c27;
+        --accent:#6fe8d8;
+        --float-blue:#0b6fd6;
+        --float-blue-hi:#3fa2ff;
+        --buoy:#f5c518;
       }
       *{ box-sizing:border-box; }
-      html{ scrollbar-width:thin; scrollbar-color:#1d5c46 #010d09; }
+      html{ scrollbar-width:thin; scrollbar-color:#1d4e5c #020c12; }
       body{
         margin:0;
-        background:#000906;
+        background:#020c12;
         color:var(--foam);
         font-family:"Spectral", Georgia, serif;
         font-weight:300;
@@ -44,7 +47,7 @@
       /* ---------- fixed stage ---------- */
       .stage{
         position:fixed; inset:0; overflow:hidden;
-        background:#000906;
+        background:#020c12;
         isolation:isolate;
       }
 
@@ -57,25 +60,26 @@
       .world-bg{
         position:absolute; inset:0;
         background:linear-gradient(180deg,
-          #dcefe2 0%,
-          #b7dcc6 4.5%,
-          #7fc7a8 8.5%,
-          #35b48f 10.9%,
-          #1a9a76 14%,
-          #0d7a5c 20%,
-          #086048 28%,
-          #054a37 37%,
-          #043a2c 47%,
-          #032b20 57%,
-          #021f17 67%,
-          #01170f 77%,
-          #010f0a 87%,
-          #000906 100%);
+          #eef2f2 0%,
+          #d3dee0 3.2%,
+          #aebfc2 5.5%,
+          #7fa3ab 8.2%,
+          #4f8a96 10.9%,
+          #2f7484 14%,
+          #1d5f6e 20%,
+          #144a5a 28%,
+          #0e3a4a 37%,
+          #0a2f3e 47%,
+          #072634 57%,
+          #051e2b 67%,
+          #041722 77%,
+          #020f18 87%,
+          #020a10 100%);
       }
-      /* light shafts just under the surface */
+      /* light shafts just under the surface — luz plateada, fría */
       .ray{
         position:absolute; top:49vh; height:64vh; width:12vw;
-        background:linear-gradient(180deg, rgba(240,255,246,.34), rgba(240,255,246,0) 78%);
+        background:linear-gradient(180deg, rgba(235,248,255,.32), rgba(235,248,255,0) 78%);
         transform:skewX(-13deg);
         transform-origin:top center;
         pointer-events:none;
@@ -130,7 +134,7 @@
       }
       .hang .rope-seg{
         width:2px; height:30vh; margin:0 auto;
-        background:linear-gradient(180deg, rgba(226,246,233,0), rgba(226,246,233,.85) 22%, rgba(226,246,233,.85));
+        background:linear-gradient(180deg, rgba(224,243,245,0), rgba(224,243,245,.85) 22%, rgba(224,243,245,.85));
       }
       .hang figure{
         margin:0; background:var(--card-bg);
@@ -141,12 +145,12 @@
       .hang .knot{
         width:12px; height:12px; margin:-6px auto 0;
         border:2px solid var(--line); border-radius:50%;
-        background:#02170f; position:relative; z-index:2;
+        background:#06222e; position:relative; z-index:2;
       }
       .hang img{
         display:block; width:100%; aspect-ratio:3/2; object-fit:cover;
-        border:1px solid rgba(226,246,233,.25);
-        background:#03251b;
+        border:1px solid rgba(224,243,245,.25);
+        background:#0a2f3e;
       }
       .hang figcaption{ padding:.85rem .35rem 1rem; }
       .hang .depth-tag{
@@ -179,7 +183,7 @@
       .anatomy{ border-top:1px solid var(--line-soft); margin:0 0 1.3rem; }
       .anatomy div{
         display:grid; grid-template-columns:8.5em 1fr; gap:.8em;
-        padding:.42rem 0; border-bottom:1px solid rgba(226,246,233,.16);
+        padding:.42rem 0; border-bottom:1px solid rgba(224,243,245,.16);
         font-size:.92rem; line-height:1.4;
       }
       .anatomy dt{
@@ -194,7 +198,7 @@
         padding:.7rem 1.5rem; font-weight:500; font-size:1rem;
         letter-spacing:.02em;
       }
-      .btn-up:hover{ background:rgba(226,246,233,.12); }
+      .btn-up:hover{ background:rgba(224,243,245,.12); }
       .fondo .cierre{
         margin-top:1.1rem; font-style:italic; color:var(--foam-faint); font-size:.98rem;
       }
@@ -207,11 +211,11 @@
         width:min(76vw, 640px); height:15px;
         margin:0; padding:0; cursor:pointer; text-align:left;
         background:
-          radial-gradient(circle 3px at 14px 50%, rgba(238,248,241,.75) 98%, transparent),
-          radial-gradient(circle 3px at calc(100% - 14px) 50%, rgba(238,248,241,.75) 98%, transparent),
+          radial-gradient(circle 3px at 14px 50%, rgba(237,246,247,.75) 98%, transparent),
+          radial-gradient(circle 3px at calc(100% - 14px) 50%, rgba(237,246,247,.75) 98%, transparent),
           linear-gradient(180deg, var(--wood-hi), var(--wood) 55%, var(--wood-lo));
-        border:1px solid rgba(10,6,3,.85);
-        box-shadow:inset 0 1px 0 rgba(255,235,200,.28), 0 2px 6px rgba(0,0,0,.4);
+        border:1px solid rgba(8,12,14,.85);
+        box-shadow:inset 0 1px 0 rgba(235,242,244,.30), 0 2px 6px rgba(0,0,0,.4);
         border-radius:2px;
         overflow:hidden;
       }
@@ -237,22 +241,41 @@
         box-shadow:0 10px 28px rgba(0,0,0,.5);
         backdrop-filter:blur(3px);
       }
-      .beam.docked:hover{ background:rgba(10,46,34,.92); }
+      .beam.docked:hover{ background:rgba(8,42,56,.94); }
 
       /* ---------- darkness veil & pointer light ---------- */
       #veil{
         position:absolute; inset:0; z-index:20; pointer-events:none;
         background:radial-gradient(circle 350px at var(--lx, 50%) var(--ly, 40%),
-          rgba(0,7,5,0) 0, rgba(0,7,5,0) 92px,
-          rgba(0,7,5,.52) 215px, rgba(0,7,5,.965) 350px);
+          rgba(1,10,15,0) 0, rgba(1,10,15,0) 92px,
+          rgba(1,10,15,.52) 215px, rgba(1,10,15,.965) 350px);
       }
       #glow{
         position:absolute; z-index:21; pointer-events:none;
         width:300px; height:300px; left:0; top:0;
         border-radius:50%;
-        background:radial-gradient(circle, rgba(190,255,224,.20), rgba(190,255,224,0) 65%);
+        background:radial-gradient(circle, rgba(170,228,245,.20), rgba(170,228,245,0) 65%);
         mix-blend-mode:screen;
         transform:translate(-50%,-50%);
+      }
+      /* ---------- corriente luminosa: estela y cometa del puntero ---------- */
+      #energy{
+        position:absolute; inset:0; z-index:22; pointer-events:none;
+        width:100%; height:100%;
+        mix-blend-mode:screen;
+      }
+      /* banda de cultivo 5–15 m en el medidor: entre el 20% y el 60% */
+      #track .t-band{
+        position:absolute; left:50%; top:20%; height:40%; width:8px;
+        transform:translateX(-50%);
+        background:rgba(111,232,216,.28);
+        border-top:1px solid rgba(111,232,216,.75);
+        border-bottom:1px solid rgba(111,232,216,.75);
+      }
+      #track .t-band-label{
+        position:absolute; right:16px; top:40%; transform:translateY(-50%) rotate(0deg);
+        font-family:"IBM Plex Mono", monospace; font-size:.5rem; font-weight:600;
+        letter-spacing:.12em; color:var(--accent); white-space:nowrap;
       }
 
       /* ---------- depth meter ---------- */
@@ -278,11 +301,11 @@
       }
       #track .t-line{
         position:absolute; left:50%; top:0; bottom:0; width:2px;
-        background:rgba(226,246,233,.35); transform:translateX(-50%);
+        background:rgba(224,243,245,.35); transform:translateX(-50%);
       }
       #track .t-tick{
         position:absolute; left:50%; width:10px; height:2px;
-        background:rgba(226,246,233,.55); transform:translate(-50%,-50%);
+        background:rgba(224,243,245,.55); transform:translate(-50%,-50%);
       }
       #track .t-num{
         position:absolute; right:16px; transform:translateY(-50%);
@@ -291,9 +314,9 @@
       }
       #track .t-dot{
         position:absolute; left:50%; width:13px; height:13px; border-radius:50%;
-        background:var(--foam); border:2px solid #02170f;
+        background:var(--foam); border:2px solid #06222e;
         transform:translate(-50%,-50%);
-        box-shadow:0 0 0 2px rgba(226,246,233,.5);
+        box-shadow:0 0 0 2px rgba(224,243,245,.5);
       }
 
       /* ---------- hint & return chip ---------- */
@@ -332,8 +355,8 @@
         svg.scene .anno.small{ font-size:16px; letter-spacing:2px; }
         #veil{
           background:radial-gradient(circle 245px at var(--lx, 50%) var(--ly, 40%),
-            rgba(0,7,5,0) 0, rgba(0,7,5,0) 62px,
-            rgba(0,7,5,.52) 150px, rgba(0,7,5,.965) 245px);
+            rgba(1,10,15,0) 0, rgba(1,10,15,0) 62px,
+            rgba(1,10,15,.52) 150px, rgba(1,10,15,.965) 245px);
         }
       }
       @media (prefers-reduced-motion: reduce){
@@ -347,7 +370,7 @@
         .stage{ position:static; overflow:visible; }
         .world{ position:relative; height:auto; transform:none !important; padding-bottom:3rem; }
         svg.scene{ display:none; }
-        #veil, #glow, #meter, #track, #hint, #up, .beam{ display:none !important; }
+        #veil, #glow, #energy, #meter, #track, #hint, #up, .beam{ display:none !important; }
         .surface-copy{ position:static; padding-top:2rem; }
         .hang, .fondo{ position:static; transform:none; margin:2.5rem auto; width:min(90vw,430px); }
         .hang .rope-seg{ display:none; }
@@ -366,67 +389,108 @@
         <div class="ray r4"></div>
 
         <svg class="scene" viewBox="0 0 1600 4600" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+          <!-- banda de cultivo: los cabos colectores viven entre 5 y 15 m -->
+          <g id="cultivoBand" opacity="0.9">
+            <rect x="0" y="1270" width="1600" height="1540" fill="rgba(111,232,216,.05)" />
+            <line x1="0" y1="1270" x2="1600" y2="1270" stroke="rgba(111,232,216,.35)" stroke-width="1.5" stroke-dasharray="14 12" vector-effect="non-scaling-stroke" />
+            <line x1="0" y1="2810" x2="1600" y2="2810" stroke="rgba(111,232,216,.35)" stroke-width="1.5" stroke-dasharray="14 12" vector-effect="non-scaling-stroke" />
+          </g>
+
           <!-- armazón que permanece tras la descomposición -->
           <g id="ghostFrame" opacity="0.16">
             <line class="stroke" x1="565" y1="430" x2="565" y2="575" />
             <line class="stroke" x1="1035" y1="430" x2="1035" y2="575" />
             <line class="stroke" x1="565" y1="430" x2="1035" y2="430" />
+            <line class="stroke" x1="565" y1="575" x2="1035" y2="575" />
             <line class="stroke-soft" x1="565" y1="575" x2="1035" y2="445" />
             <line class="stroke-soft" x1="1035" y1="575" x2="565" y2="445" />
           </g>
 
-          <!-- vigas transversales: se dispersan al estallar la parrilla -->
+          <!-- parrilla de madera: retícula 3 × 2 con red, como la batea real -->
           <g id="crossL">
-            <rect x="575" y="452" width="218" height="7" fill="rgba(226,246,233,.5)" />
-            <rect x="575" y="500" width="218" height="7" fill="rgba(226,246,233,.5)" />
-            <rect x="575" y="548" width="218" height="7" fill="rgba(226,246,233,.5)" />
-            <rect x="618" y="445" width="7" height="118" fill="rgba(226,246,233,.4)" />
-            <rect x="700" y="445" width="7" height="118" fill="rgba(226,246,233,.4)" />
+            <rect x="575" y="452" width="218" height="7" fill="rgba(224,243,245,.55)" />
+            <rect x="575" y="500" width="218" height="7" fill="rgba(224,243,245,.55)" />
+            <rect x="575" y="548" width="218" height="7" fill="rgba(224,243,245,.55)" />
+            <rect x="618" y="445" width="7" height="118" fill="rgba(224,243,245,.42)" />
+            <rect x="700" y="445" width="7" height="118" fill="rgba(224,243,245,.42)" />
+            <path d="M582 459 L786 493 M582 493 L786 459 M582 507 L786 541 M582 541 L786 507" stroke="rgba(224,243,245,.20)" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke" />
           </g>
           <g id="crossR">
-            <rect x="807" y="452" width="218" height="7" fill="rgba(226,246,233,.5)" />
-            <rect x="807" y="500" width="218" height="7" fill="rgba(226,246,233,.5)" />
-            <rect x="807" y="548" width="218" height="7" fill="rgba(226,246,233,.5)" />
-            <rect x="893" y="445" width="7" height="118" fill="rgba(226,246,233,.4)" />
-            <rect x="975" y="445" width="7" height="118" fill="rgba(226,246,233,.4)" />
+            <rect x="807" y="452" width="218" height="7" fill="rgba(224,243,245,.55)" />
+            <rect x="807" y="500" width="218" height="7" fill="rgba(224,243,245,.55)" />
+            <rect x="807" y="548" width="218" height="7" fill="rgba(224,243,245,.55)" />
+            <rect x="893" y="445" width="7" height="118" fill="rgba(224,243,245,.42)" />
+            <rect x="975" y="445" width="7" height="118" fill="rgba(224,243,245,.42)" />
+            <path d="M814 459 L1018 493 M814 493 L1018 459 M814 507 L1018 541 M814 541 L1018 507" stroke="rgba(224,243,245,.20)" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke" />
           </g>
           <g id="crossMid">
-            <rect x="575" y="476" width="450" height="7" fill="rgba(226,246,233,.5)" />
-            <rect x="575" y="524" width="450" height="7" fill="rgba(226,246,233,.5)" />
+            <rect x="575" y="476" width="450" height="7" fill="rgba(224,243,245,.55)" />
+            <rect x="575" y="524" width="450" height="7" fill="rgba(224,243,245,.55)" />
+            <rect x="793" y="445" width="7" height="118" fill="rgba(224,243,245,.42)" />
           </g>
 
-          <!-- flotadores, a caballo de la superficie -->
+          <!-- flotadores: bidones enormes de plástico azul, semihundidos bajo los bordes de la parrilla -->
           <g id="floats">
-            <rect x="618" y="514" width="112" height="56" rx="28" fill="#082a20" stroke="rgba(226,246,233,.9)" stroke-width="2" />
-            <rect x="744" y="514" width="112" height="56" rx="28" fill="#082a20" stroke="rgba(226,246,233,.9)" stroke-width="2" />
-            <rect x="870" y="514" width="112" height="56" rx="28" fill="#082a20" stroke="rgba(226,246,233,.9)" stroke-width="2" />
+            <g>
+              <rect x="578" y="512" width="118" height="82" rx="38" fill="#0b6fd6" stroke="rgba(224,243,245,.9)" stroke-width="2" />
+              <ellipse cx="637" cy="524" rx="46" ry="10" fill="#3fa2ff" opacity=".85" />
+              <rect x="578" y="548" width="118" height="46" rx="23" fill="#084e96" opacity=".55" />
+            </g>
+            <g>
+              <rect x="706" y="512" width="118" height="82" rx="38" fill="#0b6fd6" stroke="rgba(224,243,245,.9)" stroke-width="2" />
+              <ellipse cx="765" cy="524" rx="46" ry="10" fill="#3fa2ff" opacity=".85" />
+              <rect x="706" y="548" width="118" height="46" rx="23" fill="#084e96" opacity=".55" />
+            </g>
+            <g>
+              <rect x="834" y="512" width="118" height="82" rx="38" fill="#0b6fd6" stroke="rgba(224,243,245,.9)" stroke-width="2" />
+              <ellipse cx="893" cy="524" rx="46" ry="10" fill="#3fa2ff" opacity=".85" />
+              <rect x="834" y="548" width="118" height="46" rx="23" fill="#084e96" opacity=".55" />
+            </g>
+            <g opacity=".92">
+              <rect x="958" y="516" width="92" height="68" rx="32" fill="#0b6fd6" stroke="rgba(224,243,245,.8)" stroke-width="2" />
+              <ellipse cx="1004" cy="526" rx="34" ry="8" fill="#3fa2ff" opacity=".85" />
+            </g>
+            <g opacity=".92">
+              <rect x="540" y="516" width="44" height="68" rx="20" fill="#0b6fd6" stroke="rgba(224,243,245,.8)" stroke-width="2" />
+            </g>
+          </g>
+          <!-- boya de señalización amarilla, en la esquina de la batea -->
+          <g id="buoy">
+            <line x1="1068" y1="500" x2="1068" y2="402" stroke="rgba(224,243,245,.85)" stroke-width="3" vector-effect="non-scaling-stroke" />
+            <polygon points="1068,368 1046,416 1090,416" fill="#f5c518" stroke="rgba(20,20,10,.6)" stroke-width="1.5" />
+            <circle cx="1068" cy="360" r="10" fill="#ffe45e" stroke="rgba(20,20,10,.55)" stroke-width="1.5" />
+            <polygon points="1048,500 1088,500 1078,462 1058,462" fill="#f5c518" stroke="rgba(20,20,10,.55)" stroke-width="1.5" />
           </g>
           <line class="stroke-soft" x1="0" y1="500" x2="1600" y2="500" stroke-dasharray="30 20" opacity=".65" />
 
-          <!-- cadenas de fondeo -->
+          <!-- cadena de fondeo: en diagonal, de la parrilla al muerto de hormigón -->
+          <line x1="1018" y1="570" x2="1052" y2="4296" stroke="rgba(207,232,236,.20)" stroke-width="2" vector-effect="non-scaling-stroke" />
+          <line x1="1006" y1="570" x2="1058" y2="4296" stroke="rgba(224,243,245,.78)" stroke-width="5" stroke-dasharray="11 8" vector-effect="non-scaling-stroke" />
           <line class="stroke-soft" x1="578" y1="566" x2="640" y2="4296" opacity=".22" />
-          <line class="stroke-soft" x1="1022" y1="566" x2="960" y2="4296" opacity=".22" />
 
           <!-- cuerdas de cultivo con la cosecha (generadas por script) -->
           <g id="ropesFar"></g>
           <g id="ropes"></g>
 
-          <!-- los muertos: bloques de hormigón sobre el fondo -->
-          <g id="anchors" fill="#0a2016" stroke="rgba(226,246,233,.55)" stroke-width="2">
+          <!-- los muertos: bloques de hormigón gris sobre el fondo frío -->
+          <g id="anchors" fill="#2a3d44" stroke="rgba(224,243,245,.6)" stroke-width="2">
             <polygon points="590,4348 680,4348 662,4300 608,4300" />
             <polygon points="730,4348 820,4348 802,4300 748,4300" />
             <polygon points="870,4348 960,4348 942,4300 888,4300" />
             <polygon points="1010,4348 1100,4348 1082,4300 1028,4300" />
           </g>
-          <path d="M0 4440 L180 4400 L420 4452 L680 4396 L920 4446 L1180 4406 L1420 4454 L1600 4416 L1600 4600 L0 4600 Z" fill="#010b06" />
+          <path d="M0 4440 L180 4400 L420 4452 L680 4396 L920 4446 L1180 4406 L1420 4454 L1600 4416 L1600 4600 L0 4600 Z" fill="#020f16" />
           <path class="stroke-soft" d="M0 4440 L180 4400 L420 4452 L680 4396 L920 4446 L1180 4406 L1420 4454 L1600 4416" opacity=".5" />
 
           <!-- anotaciones de radiografía -->
           <text class="anno" x="800" y="392" text-anchor="middle">LA EIRA · LA PARRILLA</text>
-          <text class="anno small" x="800" y="664" text-anchor="middle">FLOTADORES</text>
-          <line class="stroke-soft" x1="800" y1="580" x2="800" y2="628" />
+          <text class="anno small" x="800" y="676" text-anchor="middle">FLOTADORES AZULES</text>
+          <line class="stroke-soft" x1="800" y1="596" x2="800" y2="640" />
+          <text class="anno small" x="1135" y="420" text-anchor="middle">BOYA</text>
+          <text class="anno small" x="800" y="1218" text-anchor="middle">ZONA DE CULTIVO · 5–15 M</text>
           <text class="anno small" x="800" y="1645" text-anchor="middle">LAS CUERDAS</text>
           <text class="anno small" x="800" y="2520" text-anchor="middle">LA COSECHA · EL MEJILLÓN</text>
+          <text class="anno small" x="1210" y="2480" text-anchor="middle">CADENA DE FONDEO</text>
         </svg>
 
         <header class="surface-copy">
@@ -434,7 +498,7 @@
           <h1>La batea</h1>
           <p class="sub">Una inmersión</p>
           <p class="intro">Desde la orilla solo se ve la punta: una parrilla de madera
-            flotando sobre un verde turquesa que no existe en ningún otro sitio.
+            flotando sobre un agua de espejo, azul acero y verde grisáceo en la bruma de la mañana.
             Pero la batea, como el iceberg, esconde casi todo su mundo debajo.</p>
         </header>
 
@@ -449,7 +513,7 @@
               <span class="depth-tag">−5 m · Primera cuerda</span>
               <h2>La llegada</h2>
               <p>El barco se acerca despacio entre las bateas y la ría recibe a los
-                invitados con su verde de mañana de fiesta. Todavía hay luz,
+                invitados con su azul plateado de mañana de fiesta. Todavía hay luz,
                 todavía se ve el cielo. Es el último momento en la superficie.</p>
             </figcaption>
           </figure>
@@ -465,8 +529,8 @@
             <figcaption>
               <span class="depth-tag">−11 m · La luz ya llega filtrada</span>
               <h2>La ceremonia</h2>
-              <p>A esta profundidad la luz entra verde y lenta, como a través de
-                una vidriera de agua. Todo lo importante se dice en voz baja,
+              <p>A esta profundidad la luz entra azul y lenta, como a través de
+                una vidriera de agua fría. Todo lo importante se dice en voz baja,
                 y la ría escucha sin hacer ruido.</p>
             </figcaption>
           </figure>
@@ -514,11 +578,12 @@
             la parrilla, la cosecha, la fiesta entera — la punta que se veía
             desde la orilla, y el mundo entero que no se veía.</p>
           <dl class="anatomy">
-            <div><dt>LA EIRA</dt><dd>La parrilla de vigas que flota en la superficie. Cada viga es un acceso a un momento del día.</dd></div>
-            <div><dt>FLOTADORES</dt><dd>Los pontones que la mantienen a flote, a caballo de la línea del agua.</dd></div>
-            <div><dt>LAS CUERDAS</dt><dd>Cuelgan de la eira decenas de metros. Por ellas discurre el descenso.</dd></div>
-            <div><dt>LA COSECHA</dt><dd>El mejillón agarrado a las cuerdas en la oscuridad verde; aquí, las fotos.</dd></div>
-            <div><dt>LOS MUERTOS</dt><dd>Los bloques de hormigón del fondo que lo anclan todo en silencio.</dd></div>
+            <div><dt>LA EIRA</dt><dd>La parrilla de estructura de madera que flota en la superficie. Cada viga es un acceso a un momento del día.</dd></div>
+            <div><dt>FLOTADORES</dt><dd>Bidones enormes de plástico azul, semihundidos bajo los bordes: soportan la estructura y el peso de las cuerdas cargadas.</dd></div>
+            <div><dt>BOYA</dt><dd>La boya amarilla de señalización, en una esquina de la batea.</dd></div>
+            <div><dt>LAS CUERDAS</dt><dd>Del cabo principal cuelgan los cabos colectores. La zona de cultivo va de 5 a 15 m; por ellas discurre el descenso.</dd></div>
+            <div><dt>LA COSECHA</dt><dd>El mejillón agarrado a las cuerdas en racimos oscuros y apretados; aquí, las fotos.</dd></div>
+            <div><dt>CADENA Y MUERTO</dt><dd>La cadena de fondeo baja en diagonal hasta el bloque de hormigón del fondo, que lo ancla todo en silencio.</dd></div>
           </dl>
           <button class="btn-up" id="btnTop" type="button">Volver a la superficie ↑</button>
           <p class="cierre">Arriba solo se veía la punta.</p>
@@ -528,6 +593,7 @@
       <!-- la oscuridad inicial y la luz del puntero -->
       <div id="veil"></div>
       <div id="glow"></div>
+      <canvas id="energy" aria-hidden="true"></canvas>
 
       <!-- las cuatro vigas maestras de la eira: al estallar, son los accesos -->
       <button class="beam" type="button" data-depth="5" data-target="sec-llegada" aria-label="Ir a La llegada, a menos 5 metros">
@@ -551,6 +617,7 @@
       </div>
       <div id="track" aria-hidden="true">
         <div class="t-line"></div>
+        <div class="t-band" title="Zona de cultivo: 5 a 15 m"></div>
         <span class="t-tick" style="top:0%"></span><span class="t-num" style="top:0%">0</span>
         <span class="t-tick" style="top:20%"></span><span class="t-num" style="top:20%">−5</span>
         <span class="t-tick" style="top:40%"></span><span class="t-num" style="top:40%">−10</span>
@@ -560,7 +627,7 @@
         <span class="t-dot" id="tDot" style="top:0%"></span>
       </div>
 
-      <div id="hint">Toca y mueve la luz · Desliza para bajar<span class="h-line"></span></div>
+      <div id="hint">Mueve la luz · Un latigazo rápido lanza una corriente · Desliza para bajar<span class="h-line"></span></div>
       <button id="up" type="button">↑ Superficie</button>
     </main>
 
@@ -607,7 +674,7 @@
         var path = svgEl("path", {
           d: "M " + x + " 560 C " + (x + 16) + " 1700, " + (x - 16) + " 3000, " + (x + 8) + " 4296",
           fill: "none",
-          stroke: far ? "rgba(226,246,233,.30)" : "rgba(226,246,233,.78)",
+          stroke: far ? "rgba(224,243,245,.30)" : "rgba(224,243,245,.78)",
           "stroke-width": far ? 1.5 : 2,
           "vector-effect": "non-scaling-stroke"
         });
@@ -622,8 +689,8 @@
               cy: (rand() * 54 - 27).toFixed(1),
               rx: (4.5 + rand() * 3.5).toFixed(1),
               ry: (9 + rand() * 7).toFixed(1),
-              fill: "#051a11",
-              stroke: "rgba(226,246,233," + (far ? ".28" : ".45") + ")",
+              fill: "#04141c",
+              stroke: "rgba(224,243,245," + (far ? ".28" : ".45") + ")",
               "stroke-width": 1,
               transform: "rotate(" + (rand() * 30 - 15).toFixed(0) + ")"
             }));
@@ -680,6 +747,188 @@
       window.addEventListener("pointermove", function(ev){ tx = ev.clientX; ty = ev.clientY; poke(); }, { passive: true });
       window.addEventListener("pointerdown", function(ev){ tx = ev.clientX; ty = ev.clientY; poke(); }, { passive: true });
 
+      /* ---------- corriente luminosa: estela suave y cometa que se desprende ----------
+         Reacciona a la velocidad del puntero. Despacio: estela que abraza al cursor.
+         Latigazo rápido: un chorro se proyecta solo, empuja las burbujas que cruza,
+         hace oscilar las cuerdas que atraviesa y se disipa en ~2 s.
+         Sin gesto no hay bucle ni coste. Con reduced-motion no se activa. */
+      var ropeImpulse = ropeGroups.map(function(){ return 0; });
+      var energyCvs = document.getElementById("energy");
+      var ectx = (!reduced && energyCvs && energyCvs.getContext) ? energyCvs.getContext("2d") : null;
+      var eDpr = 1, eW = 0, eH = 0;
+      var parts = [], jets = [];
+      var maxParts = 240, quality = 1;
+      var eRunning = false, eLastT = 0, fpsEma = 60, lastJetAt = 0, lastMoveAt = 0;
+      var pvx = 0, pvy = 0, ppx = null, ppy = null, pLastT = 0;
+      function sizeEnergy(){
+        if (!ectx) return;
+        eDpr = Math.min(window.devicePixelRatio || 1, 1.5) * quality;
+        eW = window.innerWidth; eH = window.innerHeight;
+        energyCvs.width = Math.max(1, Math.round(eW * eDpr));
+        energyCvs.height = Math.max(1, Math.round(eH * eDpr));
+        ectx.setTransform(eDpr, 0, 0, eDpr, 0, 0);
+      }
+      function spawnWake(x, y, vx, vy, scale){
+        if (parts.length >= maxParts) return;
+        parts.push({ kind: 0, x: x, y: y,
+          vx: vx * 0.10 + (Math.random() - 0.5) * 26,
+          vy: vy * 0.10 + (Math.random() - 0.5) * 26 - 6,
+          r: (7 + Math.random() * 12) * (scale || 1), life: 0, max: 0.7 + Math.random() * 0.5 });
+      }
+      function spawnBubble(x, y, vx, vy){
+        if (parts.length >= maxParts) return;
+        parts.push({ kind: 1, x: x, y: y,
+          vx: vx * 0.06 + (Math.random() - 0.5) * 18,
+          vy: vy * 0.06 - 24 - Math.random() * 22,
+          r: 1.6 + Math.random() * 3.2, life: 0, max: 1.4 + Math.random() * 1.2 });
+      }
+      function launchJet(x, y, vx, vy){
+        if (jets.length >= 3) jets.shift();
+        jets.push({ x: x, y: y, vx: vx * 1.12, vy: vy * 1.12, life: 0, max: 1.9 });
+        lastJetAt = performance.now();
+      }
+      function onEnergyMove(ev){
+        if (!ectx) return;
+        var now = performance.now();
+        var x = ev.clientX, y = ev.clientY;
+        if (ppx !== null && pLastT){
+          var dt = Math.max(8, now - pLastT) / 1000;
+          var ivx = (x - ppx) / dt, ivy = (y - ppy) / dt;
+          pvx = pvx * 0.55 + ivx * 0.45; pvy = pvy * 0.55 + ivy * 0.45;
+          var dist = Math.hypot(x - ppx, y - ppy);
+          var speed = Math.hypot(pvx, pvy);
+          if (dist > 7){
+            spawnWake(x, y, pvx, pvy, speed > 900 ? 1.25 : 1);
+            if (Math.random() < 0.55) spawnBubble(x, y, pvx, pvy);
+          }
+          if (speed > 1650 && now - lastJetAt > 300){
+            launchJet(x, y, pvx, pvy);
+          }
+        }
+        ppx = x; ppy = y; pLastT = now; lastMoveAt = now;
+        ensureEnergy();
+      }
+      function ensureEnergy(){
+        if (!ectx || eRunning) return;
+        eRunning = true; eLastT = performance.now();
+        requestAnimationFrame(energyFrame);
+      }
+      function energyFrame(now){
+        var dt = Math.min(0.05, (now - eLastT) / 1000 || 0.016);
+        eLastT = now;
+        /* degradación por fps: baja resolución y techo de partículas */
+        if (dt > 0){ var fps = 1 / dt; fpsEma = fpsEma * 0.94 + fps * 0.06; }
+        if (fpsEma < 28 && quality !== 0.55){ quality = 0.55; maxParts = 110; sizeEnergy(); }
+        else if (fpsEma < 45 && quality === 1){ quality = 0.75; maxParts = 160; sizeEnergy(); }
+        /* cuerdas: la impulsión decae y el render principal la recoge */
+        var kicked = false;
+        for (var ri = 0; ri < ropeImpulse.length; ri++){
+          if (Math.abs(ropeImpulse[ri]) > 0.01){ ropeImpulse[ri] *= Math.exp(-2.1 * dt); kicked = true; }
+          else ropeImpulse[ri] = 0;
+        }
+        if (kicked) poke();
+        /* chorros que viajan solos */
+        for (var ji = jets.length - 1; ji >= 0; ji--){
+          var j = jets[ji];
+          j.life += dt;
+          j.x += j.vx * dt; j.y += j.vy * dt;
+          var drag = Math.exp(-1.15 * dt);
+          j.vx *= drag; j.vy *= drag; j.vy -= 14 * dt;
+          var spd = Math.hypot(j.vx, j.vy);
+          if (spd > 60){
+            spawnWake(j.x, j.y, j.vx, j.vy, 1.35);
+            spawnWake(j.x, j.y, j.vx, j.vy, 0.9);
+            if (Math.random() < 0.8) spawnBubble(j.x, j.y, j.vx, j.vy);
+          }
+          /* empuja las burbujas que cruza */
+          for (var bi = 0; bi < parts.length; bi++){
+            var bp = parts[bi];
+            if (bp.kind !== 1) continue;
+            var dx = bp.x - j.x, dy = bp.y - j.y, d2 = dx * dx + dy * dy;
+            if (d2 < 10000){
+              var f = (1 - Math.sqrt(d2) / 100) * 260 * dt;
+              bp.vx += (j.vx * 0.012 + dx * 0.9) * f * 0.14;
+              bp.vy += (j.vy * 0.012 + dy * 0.9) * f * 0.14;
+            }
+          }
+          /* hace oscilar las cuerdas que atraviesa */
+          var svgX = (j.x / Math.max(1, eW)) * 1600;
+          if (j.y > eH * 0.10){
+            for (var qi = 0; qi < ropeGroups.length; qi++){
+              var rqx = ropeGroups[qi].x;
+              if (Math.abs(svgX - rqx) < 78){
+                ropeImpulse[qi] = Math.max(-3.2, Math.min(3.2, ropeImpulse[qi] + j.vx * 0.0016));
+              }
+            }
+          }
+          if (j.life >= j.max || spd < 34 || j.x < -160 || j.x > eW + 160 || j.y < -160 || j.y > eH + 160){
+            jets.splice(ji, 1);
+          }
+        }
+        /* partículas */
+        for (var pi = parts.length - 1; pi >= 0; pi--){
+          var p = parts[pi];
+          p.life += dt;
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          if (p.kind === 0){ p.vx *= Math.exp(-2.4 * dt); p.vy *= Math.exp(-2.4 * dt); p.r += 15 * dt; }
+          else { p.vy -= 9 * dt; p.vx *= Math.exp(-0.7 * dt); }
+          if (p.life >= p.max) parts.splice(pi, 1);
+        }
+        /* dibujo */
+        ectx.clearRect(0, 0, eW, eH);
+        var pi2, p2;
+        for (pi2 = 0; pi2 < parts.length; pi2++){
+          p2 = parts[pi2];
+          var k = 1 - p2.life / p2.max;
+          if (p2.kind === 0){
+            ectx.beginPath();
+            ectx.arc(p2.x, p2.y, p2.r, 0, 6.2832);
+            ectx.fillStyle = "rgba(126,219,235," + (0.13 * k).toFixed(3) + ")";
+            ectx.fill();
+            ectx.beginPath();
+            ectx.arc(p2.x, p2.y, p2.r * 0.42, 0, 6.2832);
+            ectx.fillStyle = "rgba(205,246,255," + (0.16 * k).toFixed(3) + ")";
+            ectx.fill();
+          } else {
+            ectx.beginPath();
+            ectx.arc(p2.x, p2.y, p2.r, 0, 6.2832);
+            ectx.strokeStyle = "rgba(215,248,255," + (0.75 * k).toFixed(3) + ")";
+            ectx.lineWidth = 1.1;
+            ectx.stroke();
+          }
+        }
+        for (var jj = 0; jj < jets.length; jj++){
+          var jt = jets[jj];
+          var jk = 1 - jt.life / jt.max;
+          var js = Math.hypot(jt.vx, jt.vy) || 1;
+          var ux = jt.vx / js, uy = jt.vy / js;
+          var len = Math.max(38, Math.min(150, js * 0.10));
+          ectx.lineCap = "round";
+          ectx.beginPath(); ectx.moveTo(jt.x, jt.y); ectx.lineTo(jt.x - ux * len, jt.y - uy * len);
+          ectx.strokeStyle = "rgba(110,205,230," + (0.20 * jk).toFixed(3) + ")"; ectx.lineWidth = 19; ectx.stroke();
+          ectx.beginPath(); ectx.moveTo(jt.x, jt.y); ectx.lineTo(jt.x - ux * len * 0.82, jt.y - uy * len * 0.82);
+          ectx.strokeStyle = "rgba(165,235,248," + (0.38 * jk).toFixed(3) + ")"; ectx.lineWidth = 8; ectx.stroke();
+          ectx.beginPath(); ectx.moveTo(jt.x, jt.y); ectx.lineTo(jt.x - ux * len * 0.6, jt.y - uy * len * 0.6);
+          ectx.strokeStyle = "rgba(235,253,255," + (0.65 * jk).toFixed(3) + ")"; ectx.lineWidth = 3; ectx.stroke();
+          var grad = ectx.createRadialGradient(jt.x, jt.y, 0, jt.x, jt.y, 46);
+          grad.addColorStop(0, "rgba(225,252,255," + (0.5 * jk).toFixed(3) + ")");
+          grad.addColorStop(1, "rgba(120,210,235,0)");
+          ectx.beginPath(); ectx.arc(jt.x, jt.y, 46, 0, 6.2832);
+          ectx.fillStyle = grad; ectx.fill();
+        }
+        if (jets.length || parts.length || now - lastMoveAt < 350){
+          requestAnimationFrame(energyFrame);
+        } else {
+          ectx.clearRect(0, 0, eW, eH);
+          eRunning = false;
+        }
+      }
+      if (ectx){
+        sizeEnergy();
+        window.addEventListener("pointermove", onEnergyMove, { passive: true });
+        window.addEventListener("pointerdown", onEnergyMove, { passive: true });
+      }
+
       /* ---------- render: todo es función pura de la posición de scroll ---------- */
       var lastE = -1, lastCamY = -1, lastDepthTxt = "", lastZone = "", lastVeil = -1, lastHint = -1;
       function render(){
@@ -717,11 +966,13 @@
           lastE = e;
         }
 
-        /* balanceo de cuerdas y fotos: función determinista de la cámara */
-        if (Math.abs(camY - lastCamY) > 0.4){
+        /* balanceo de cuerdas y fotos: función determinista de la cámara + impulso de la corriente */
+        var anyImpulse = false;
+        for (var ii = 0; ii < ropeImpulse.length; ii++){ if (Math.abs(ropeImpulse[ii]) > 0.02) anyImpulse = true; }
+        if (Math.abs(camY - lastCamY) > 0.4 || anyImpulse){
           if (!reduced){
-            ropeGroups.forEach(function(r){
-              var a = Math.sin(camY * 0.004 + r.i * 1.35) * 0.55;
+            ropeGroups.forEach(function(r, idx){
+              var a = Math.sin(camY * 0.004 + r.i * 1.35) * 0.55 + (ropeImpulse[idx] || 0);
               r.g.setAttribute("transform", "rotate(" + a.toFixed(3) + " " + r.x + " 560)");
             });
             hangs.forEach(function(hg, i){
@@ -791,7 +1042,7 @@
       document.getElementById("btnTop").addEventListener("click", goTop);
 
       window.addEventListener("scroll", poke, { passive: true });
-      window.addEventListener("resize", function(){ layout(); lastE = -1; lastCamY = -1; poke(); });
+      window.addEventListener("resize", function(){ layout(); sizeEnergy(); lastE = -1; lastCamY = -1; poke(); });
 
       layout();
       render();
