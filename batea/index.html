@@ -3430,7 +3430,34 @@
        #presGate unchecked, and the sound intention back at its
        cold default before the withSound branch re-arms it.
        Both relaunch buttons call this same run(), so both are
-       repaired by the same change. */
+       repaired by the same change.
+       v25: v24 was not enough either — on the live site the
+       RELAUNCH still died at birth (verified in a second,
+       independent browser): Guía → «Ver la presentación» showed
+       ONE pale frame and was on the scene ~1 s later, and
+       «Volver a la superficie» behaved the same — the layer
+       re-entered the DOM and vanished in under a second. The
+       video is 4.83 s long, so no genuine end can explain a
+       ~1 s death; the surviving suspect is the opening tap
+       itself — its pointerdown/click sequence (or a gesture
+       synthesized from it) landing on the freshly shown layer
+       and firing this block's background skip gesture the
+       instant bind() arms it. The visitor's new hard rule,
+       obeyed literally below: NO retirement path may act
+       during the first second of ANY pass — not `ended`, not
+       `error`, not a timer, not a background gesture inherited
+       from the tap that opened the Guía. Every pass is born
+       with a 1000 ms grace window (runStartAt / inGrace):
+       retire() itself — the single choke point every lawful
+       exit funnels through — refuses to act inside it, the
+       `ended` and `error` handlers ignore their events inside
+       it outright, and background skip gestures inside it are
+       ignored. The ONLY exit that stays alive inside the
+       window is the visitor's explicit one: a tap whose target
+       is the «Entrar» label itself (onGesture force-retires
+       for that target alone; the Sonido pill never retired and
+       still does not). After the window, every path behaves
+       exactly as in v24. */
     (function(){
       "use strict";
       var layer = document.getElementById('presentacion');
@@ -3438,6 +3465,18 @@
       var video = document.getElementById('presVideo');
       var soundBtn = document.getElementById('presSound');
       var soundTxt = document.getElementById('presSoundTxt');
+      var enterEl = document.getElementById('presEnter');
+      /* v25 — the grace window: timestamp of the current pass's
+         birth. inGrace() is true for GRACE_MS after every run()
+         (automatic or relaunched); while it is true, retire()
+         refuses to act and the background skip gestures and the
+         media end/error signals are ignored (see the v25 note
+         above). Monotonic clock where available so a wall-clock
+         adjustment can never shorten or stretch the window. */
+      var GRACE_MS = 1000;
+      var runStartAt = 0;
+      function nowMs(){ return (window.performance && performance.now) ? performance.now() : Date.now(); }
+      function inGrace(){ return runStartAt > 0 && (nowMs() - runStartAt) < GRACE_MS; }
       function drop(){ if(layer.parentNode) layer.parentNode.removeChild(layer); }
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if(reduced || document.body.classList.contains('static') || !video){ drop(); return; }
@@ -3485,8 +3524,21 @@
         window.removeEventListener('touchmove', onGesture, true);
         window.removeEventListener('keydown', onGesture, true);
       }
-      function retire(instant){
-        if(done) return; done = true; active = false; unbind(); clearTimers();
+      function retire(instant, force){
+        if(done) return;
+        /* v25 — THE CHOKE POINT. Every lawful exit funnels
+           through here (near-end timeupdate, proved `ended`,
+           the poster timeline's delayed call, the 15 s net via
+           enterPoster, background gestures), so the grace
+           window is enforced here once, for all of them: inside
+           the first second of a pass a retirement is simply
+           refused — not deferred, refused; a signal that was
+           spurious stays spurious, and a genuine one (a proved
+           end, the poster line) can only occur after the window
+           anyway. The single exception is force === true, used
+           solely by the explicit «Entrar» tap in onGesture. */
+        if(!force && inGrace()) return;
+        done = true; active = false; unbind(); clearTimers();
         /* v18 — retiring the curtain always asks the boot
            coordinator to start the scene NOW if it has not started
            yet (a visitor skipping the premiere early must land on
@@ -3504,6 +3556,21 @@
       }
       function onGesture(e){
         if(e && e.target && soundBtn && (e.target === soundBtn || soundBtn.contains(e.target))) return;
+        /* v25 — inside the grace window the background skip
+           gesture is IGNORED: the tap that launched this pass
+           (Guía → «Ver la presentación», «Volver a la
+           superficie») must never be able to kill the pass it
+           just opened, whatever event of its sequence lands on
+           the fresh layer. The one gesture that stays alive is
+           the visitor's explicit exit — a tap on the «Entrar»
+           label itself — which force-retires through the
+           choke point. (The label's own CSS gate would drop
+           the curtain for that same tap even with scripts
+           dead; the force path keeps the script state in step.) */
+        if(inGrace()){
+          if(e && e.target && enterEl && (e.target === enterEl || enterEl.contains(e.target))) retire(true, true);
+          return;
+        }
         retire(true);
       }
       function bind(){
@@ -3642,6 +3709,14 @@
         if(proved && video.duration && video.duration - video.currentTime <= 0.62) retire(false);
       });
       video.addEventListener('ended', function(){
+        /* v25 — inside the grace window an `ended` is ignored
+           outright: it cannot retire (retire() would refuse
+           anyway) and it must not even restart the video — a
+           4.83 s video cannot genuinely end in its first
+           second, so the event is by definition inherited
+           state, and the pass it would disturb has just begun
+           playing from 0. */
+        if(inGrace()) return;
         /* v23 — `ended` retires ONLY with positive proof of
            playback in this run. Without it the event is stale —
            whatever it belongs to, it is not this run finishing —
@@ -3676,6 +3751,14 @@
          poster timeline — so every load still OPENS with the
          presentation, video or poster, without exception. */
       video.addEventListener('error', function(e){
+        /* v25 — inside the grace window an error is ignored
+           outright: it may not retire, retry or divert the
+           pass into the poster timeline. A genuinely fatal
+           media failure still surfaces after the window via
+           the watchdog (currentTime never advances → retry →
+           poster), so ignoring the birth-second event loses
+           no lawful exit. */
+        if(inGrace()) return;
         var t = e && e.target;
         if(t && t !== video){
           var srcs = video.getElementsByTagName('source');
@@ -3696,6 +3779,13 @@
          the curtain so the landing falls on the opening frame). */
       function run(withSound){
         if(active) return;
+        /* v25 — the pass is born NOW: the grace window opens
+           before anything else in the run (before the media
+           reset, before bind() arms the gestures, before
+           play()), so no signal the launch itself provokes —
+           synchronously or in its first second — can find a
+           moment in which this pass is unprotected. */
+        runStartAt = nowMs();
         clearTimers();
         done = false; retried = false; posterMode = false; proved = false; playIssued = false; seenMin = null;
         /* v24 — no scrap of the previous pass survives in the
