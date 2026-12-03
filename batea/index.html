@@ -3412,7 +3412,25 @@
        (4) If JavaScript fails completely, the layer simply
            stays — poster up, «Entrar» label visible — and the
            label drops the curtain through the pure-CSS #presGate
-           next to the layer, no script involved. */
+           next to the layer, no script involved.
+       v24: the AUTOMATIC start held on the live site, but the
+       RELAUNCH (Guía's «Ver la presentación», and «Volver a la
+       superficie») died at birth there — verified twice in an
+       independent browser: the layer flashed its controls and
+       vanished without playing. The automatic run starts from
+       a parser-fresh element; the relaunch started from the
+       element the previous run had left behind — `ended` set,
+       parked on its last frame, a bare asynchronous reseek the
+       only bridge — and on a fast browser the new run was
+       judged on that inherited state. run() now gives every
+       replay the cold start literally: pause, a full load()
+       reset of the media element (clears `ended`, position,
+       error and resource selection in one synchronous step),
+       reseek to 0, proof state and every timer from zero, the
+       #presGate unchecked, and the sound intention back at its
+       cold default before the withSound branch re-arms it.
+       Both relaunch buttons call this same run(), so both are
+       repaired by the same change. */
     (function(){
       "use strict";
       var layer = document.getElementById('presentacion');
@@ -3445,6 +3463,12 @@
       var playIssued = false;   /* this run's run() has called play() */
       var seenMin = null;       /* lowest currentTime observed in this run since play() */
       var gate = document.getElementById('presGate');
+      /* v24 — hasRun: whether any run has already owned the video.
+         A replay inherits an element the previous run left in its
+         end state; run() resets such an element with load() (see
+         run() below), which a first-ever run never needs — its
+         element arrives parser-fresh. */
+      var hasRun = false;
       /* v13 — every timer of a run is registered here and cleared when
          the run retires or a new one starts, so a replayed premiere can
          never be cut short by a leftover timer from a previous run. */
@@ -3674,6 +3698,16 @@
         if(active) return;
         clearTimers();
         done = false; retried = false; posterMode = false; proved = false; playIssued = false; seenMin = null;
+        /* v24 — no scrap of the previous pass survives in the
+           sound state either: the intention returns to the
+           cold-run default (muted, pill offering «Sonido») and
+           the withSound branch below re-arms it for the tap
+           relaunches, exactly as a cold run with a tap would. */
+        userSound = false;
+        window.__bateaPresSoundOn = false;
+        try{ video.muted = true; }catch(e){}
+        if(soundBtn) soundBtn.setAttribute('aria-pressed', 'false');
+        if(soundTxt) soundTxt.textContent = 'Sonido';
         /* v23 — a replay must never be born behind the no-JS gate:
            if the visitor entered through «Entrar» with scripts
            dead-or-alive, the gate may still be checked; uncheck it
@@ -3689,9 +3723,31 @@
         /* v22 — deterministic restart: whatever state the element
            was found in (a replay, a BFCache restore, a head start
            taken before this block ran), the run starts paused at
-           0 and only this run's own play() moves it. */
+           0 and only this run's own play() moves it.
+           v24 — made literal for REPLAYS. A bare reseek inherits
+           the previous pass: the seek is asynchronous, so play()
+           was issued against an element that still reported its
+           old position and its `ended` flag (and whose media
+           engine had wound down while the layer sat detached) —
+           on a fast browser the new run was judged on the old
+           run's state and the curtain died at birth, while the
+           slow workshop browser let the seek land in time and
+           passed. load() is the one reset that inherits NOTHING:
+           synchronously it clears `ended`, the position (back to
+           0), any error and the chosen resource, and re-runs
+           source selection over the same <source> children the
+           parser used, so the element stands in exactly the
+           state the automatic first run started from — the
+           relaunch IS the cold start, not an approximation of
+           it. The v15 lesson (never load() to retry a COLD
+           download on a weak signal) is untouched: by replay
+           time the browser already holds the file, so nothing
+           is re-fetched from the network in practice. The
+           reseek after it is a no-op kept for symmetry. */
         try{ video.pause(); }catch(e){}
+        if(hasRun){ try{ video.load(); }catch(e){} }
         try{ video.currentTime = 0; }catch(e){}
+        hasRun = true;
         /* v18 — SOUND CHOREOGRAPHY OF THE RELAUNCHES. A run that
            comes from the visitor's own tap (the Guía's «Ver la
            presentación» or «Volver a la superficie») is born
