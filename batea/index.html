@@ -3270,7 +3270,17 @@
        without exception: the mark is deleted (and any leftover
        key cleaned up), the final gate below simply runs, and the
        on-demand relaunches (Guía, surface button, persisted
-       pageshow) work exactly as before. */
+       pageshow) work exactly as before.
+       v21: the rule was right but one trapdoor remained — the
+       video's capture-phase error listener retired the curtain
+       instantly on ANY error event, including one fired at a
+       <source> child whose fetch hiccuped on a warm load while
+       the browser still had the other source to fall through
+       to. That was the repeat-load skip (new tab, reload). The
+       handler below now ignores non-final source errors and
+       routes genuinely fatal media errors into the poster
+       timeline instead of dropping the curtain: no load can
+       reach the scene without the presentation first. */
     (function(){
       "use strict";
       var layer = document.getElementById('presentacion');
@@ -3429,7 +3439,33 @@
         if(video.duration && video.duration - video.currentTime <= 0.62) retire(false);
       });
       video.addEventListener('ended', function(){ retire(true); });
-      video.addEventListener('error', function(){ retire(true); }, true);
+      /* v21 — THE REPEAT-LOAD SKIP, diagnosed and fixed. This
+         listener used to be a bare retire(true) registered with
+         capture: an error event fired at a <source> child travels
+         down through the <video> element in the capture phase, so
+         a hiccup in ONE source's fetch dropped the curtain
+         instantly — even though the browser was about to fall
+         through to the next source and play on. Cold (first)
+         loads fetch cleanly and never saw it; warm loads — a new
+         tab in the same session, a reload revalidating the file,
+         range requests answered from cache — are exactly where a
+         source fetch hiccups, which is the visitor's report to
+         the letter: first entry perfect, re-entry straight into
+         the batea. Now a source error is only fatal when it is
+         the LAST source (nothing left to fall through to), and
+         even a fatal media error never skips the premiere: it
+         joins the v10/v15 hardening path — one retry, then the
+         poster timeline — so every load still OPENS with the
+         presentation, video or poster, without exception. */
+      video.addEventListener('error', function(e){
+        var t = e && e.target;
+        if(t && t !== video){
+          var srcs = video.getElementsByTagName('source');
+          if(srcs.length && t !== srcs[srcs.length - 1]) return; /* not fatal: the browser falls through to the next source */
+        }
+        if(done || progressed || posterMode) return;
+        if(!retried){ retry(); } else { enterPoster(); }
+      }, true);
       var presCard = document.getElementById('presCard');
       /* v13 — run() (re)launches the premiere from scratch: it is the
          first-visit / reload run, and equally the replay behind the
