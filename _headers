@@ -5,3 +5,6 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=15552000
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self'; frame-src https://www.youtube.com; connect-src 'self'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'
+
+/academia/*
+  X-Robots-Tag: noindex
