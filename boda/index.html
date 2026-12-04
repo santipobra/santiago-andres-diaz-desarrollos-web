@@ -157,6 +157,7 @@
     if (input.value.trim() === CLAVE) {
       aviso.classList.remove("visible");
       document.body.classList.add("abierta");
+      escena.contentWindow.postMessage('boda:entrar', location.origin);
       // La puerta se retira y la página, ya cargada, ocupa toda la pantalla.
       setTimeout(function () {
         var p = document.getElementById("puerta");
