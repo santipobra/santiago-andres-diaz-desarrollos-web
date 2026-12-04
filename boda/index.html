@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Elena &amp; Jesús</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body {
+    font-family:"Cormorant Garamond", Georgia, serif;
+    background:#060b16;
+    color:#e8eef7;
+    overflow:hidden;
+  }
+  /* ---------- la página, precargándose detrás de la puerta ---------- */
+  #escena {
+    position:fixed; inset:0; width:100%; height:100%;
+    border:0; background:#060b16;
+    opacity:0; pointer-events:none;
+    transition:opacity 1.6s ease;
+  }
+  body.abierta #escena { opacity:1; pointer-events:auto; }
+
+  /* ---------- la puerta ---------- */
+  #puerta {
+    position:fixed; inset:0; z-index:10;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:24px;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% 108%, rgba(64,110,168,.28), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 50% -8%, rgba(120,170,225,.14), transparent 60%),
+      linear-gradient(180deg, #05080f 0%, #081120 55%, #060b16 100%);
+    transition:opacity 1.6s ease, visibility 1.6s;
+  }
+  body.abierta #puerta { opacity:0; visibility:hidden; pointer-events:none; }
+  #puerta::before, #puerta::after {
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(ellipse 60% 38% at 22% 68%, rgba(150,190,235,.10), transparent 65%);
+    filter:blur(6px);
+    animation:niebla 11s ease-in-out infinite alternate;
+  }
+  #puerta::after {
+    background:radial-gradient(ellipse 55% 34% at 80% 30%, rgba(150,190,235,.08), transparent 65%);
+    animation-duration:15s; animation-delay:-6s;
+  }
+  @keyframes niebla {
+    from { transform:translateX(-2.5%) translateY(0); opacity:.7; }
+    to   { transform:translateX(2.5%) translateY(-1.5%); opacity:1; }
+  }
+  .nombres {
+    font-family:"Great Vibes", cursive;
+    font-size:clamp(3rem, 13vw, 5.6rem);
+    line-height:1.1; font-weight:400;
+    color:#f2f6fc;
+    text-shadow:0 0 34px rgba(150,195,245,.45), 0 2px 22px rgba(0,0,0,.6);
+    position:relative; z-index:2;
+  }
+  .fecha {
+    margin-top:14px; position:relative; z-index:2;
+    letter-spacing:.42em; text-transform:uppercase;
+    font-size:clamp(.68rem, 2.6vw, .85rem); color:#a9c2dd;
+  }
+  .lugar {
+    margin-top:8px; position:relative; z-index:2;
+    font-style:italic; font-size:clamp(.95rem, 3.4vw, 1.1rem); color:#8fa9c6;
+  }
+  .pregunta {
+    margin-top:52px; position:relative; z-index:2;
+    font-size:clamp(1rem, 3.8vw, 1.2rem); color:#c9d9ec;
+  }
+  form { position:relative; z-index:2; margin-top:18px; display:flex; flex-direction:column; align-items:center; gap:16px; }
+  #codigo {
+    width:196px; text-align:center;
+    font-family:inherit; font-size:1.7rem; letter-spacing:.55em; text-indent:.55em;
+    color:#f2f6fc; background:rgba(160,200,245,.06);
+    border:1px solid rgba(160,200,245,.35); border-radius:10px;
+    padding:12px 6px 12px 12px; outline:none;
+    transition:border-color .3s, box-shadow .3s;
+    -webkit-appearance:none; appearance:none;
+  }
+  #codigo:focus { border-color:rgba(180,215,255,.8); box-shadow:0 0 0 4px rgba(140,185,240,.14), 0 0 26px rgba(140,185,240,.18); }
+  #codigo.error { border-color:rgba(255,150,150,.75); animation:tiembla .45s ease; }
+  @keyframes tiembla {
+    0%,100% { transform:translateX(0); }
+    20% { transform:translateX(-7px); } 40% { transform:translateX(6px); }
+    60% { transform:translateX(-4px); } 80% { transform:translateX(3px); }
+  }
+  button {
+    font-family:inherit; font-size:1.05rem; letter-spacing:.3em; text-indent:.3em; text-transform:uppercase;
+    color:#0a1424; background:linear-gradient(180deg, #dcecfb, #a9c8e8);
+    border:0; border-radius:999px; padding:13px 38px 13px 42px; cursor:pointer;
+    box-shadow:0 6px 26px rgba(120,175,235,.30);
+    transition:transform .25s, box-shadow .25s, filter .25s;
+  }
+  button:hover { transform:translateY(-1px); box-shadow:0 10px 32px rgba(120,175,235,.42); }
+  button:active { transform:translateY(0); filter:brightness(.96); }
+  #aviso {
+    min-height:1.5em; position:relative; z-index:2;
+    font-style:italic; font-size:1rem; color:#e5a9a9;
+    opacity:0; transition:opacity .35s;
+  }
+  #aviso.visible { opacity:1; }
+  #estado {
+    margin-top:30px; position:relative; z-index:2;
+    font-size:.82rem; letter-spacing:.24em; text-transform:uppercase;
+    color:#637d9c;
+  }
+  #estado.listo { color:#9fc3a8; }
+  .puntos::after { content:""; animation:puntos 1.8s steps(4) infinite; }
+  @keyframes puntos { 0% { content:""; } 25% { content:"·"; } 50% { content:"··"; } 75% { content:"···"; } }
+</style>
+</head>
+<body>
+  <!-- La página pesada se precarga aquí desde el primer instante:
+       mientras el visitante teclea el código, el bosque se carga detrás de la niebla. -->
+  <iframe id="escena" src="iqjnebfjk3gm.html" title="Elena &amp; Jesús" allow="autoplay; fullscreen"></iframe>
+
+  <div id="puerta">
+    <h1 class="nombres">Elena &amp; Jesús</h1>
+    <p class="fecha">Septiembre · Sábado 5 · 2026</p>
+    <p class="lugar">Balneario Casa Pallotti · Carranza</p>
+
+    <p class="pregunta">Esta celebración es solo para invitados.<br>Escribe el código de tu invitación:</p>
+    <form id="form" autocomplete="off">
+      <input id="codigo" type="password" inputmode="numeric" pattern="[0-9]*"
+             maxlength="4" placeholder="····" aria-label="Código de invitado">
+      <button type="submit">Entrar</button>
+      <p id="aviso">Ese código no abre esta puerta. Prueba otra vez, sin prisa.</p>
+    </form>
+    <p id="estado"><span id="estado-txt">Preparando el bosque</span><span class="puntos"></span></p>
+  </div>
+
+<script>
+  var CLAVE = "1795";
+  var escena = document.getElementById("escena");
+  var estado = document.getElementById("estado");
+  var estadoTxt = document.getElementById("estado-txt");
+  var lista = false;
+
+  escena.addEventListener("load", function () {
+    lista = true;
+    estadoTxt.textContent = "El bosque ya está listo detrás de la niebla";
+    estado.classList.add("listo");
+    estado.querySelector(".puntos").style.display = "none";
+  });
+
+  var form = document.getElementById("form");
+  var input = document.getElementById("codigo");
+  var aviso = document.getElementById("aviso");
+
+  function intentar() {
+    if (input.value.trim() === CLAVE) {
+      aviso.classList.remove("visible");
+      document.body.classList.add("abierta");
+      // La puerta se retira y la página, ya cargada, ocupa toda la pantalla.
+      setTimeout(function () {
+        var p = document.getElementById("puerta");
+        if (p) p.style.display = "none";
+      }, 1800);
+    } else {
+      input.classList.remove("error");
+      void input.offsetWidth; /* reinicia la animación */
+      input.classList.add("error");
+      aviso.classList.add("visible");
+      input.select();
+    }
+  }
+  form.addEventListener("submit", function (e) { e.preventDefault(); intentar(); });
+  input.addEventListener("input", function () {
+    aviso.classList.remove("visible");
+    if (input.value.trim().length === 4) intentar();
+  });
+  input.focus();
+</script>
+</body>
+</html>
