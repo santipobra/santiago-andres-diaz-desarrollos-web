@@ -141,13 +141,32 @@
   var estado = document.getElementById("estado");
   var estadoTxt = document.getElementById("estado-txt");
   var lista = false;
+  var cargas = 0;
 
-  escena.addEventListener("load", function () {
+  function marcarLista() {
+    if (lista) return;
     lista = true;
     estadoTxt.textContent = "El bosque ya está listo detrás de la niebla";
     estado.classList.add("listo");
     estado.querySelector(".puntos").style.display = "none";
+  }
+
+  // La primera carga es solo el recomponedor (1,6 KB): la página de verdad
+  // llega en la segunda, cuando los tres trozos ya están descargados y
+  // recompuestos. Hasta entonces la puerta dice la verdad: sigue preparando.
+  escena.addEventListener("load", function () {
+    cargas++;
+    if (cargas >= 2) marcarLista();
   });
+
+  // La página avisa cuando su escena 3D está lista de verdad.
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin) return;
+    if (e.data === "boda:lista") marcarLista();
+  });
+
+  // Por si algún navegador no dispara la segunda carga: a los 90 s, listo igual.
+  setTimeout(marcarLista, 90000);
 
   var form = document.getElementById("form");
   var input = document.getElementById("codigo");
