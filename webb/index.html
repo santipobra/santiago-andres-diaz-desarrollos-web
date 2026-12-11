@@ -1,0 +1,1595 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/><meta name="robots" content="noindex,nofollow"/>
+<link rel="icon" href="data:,"/>
+<title>James Webb — Principal</title>
+<style>
+:root{--bg:#01020a;--ink:#f5f3ea;--muted:#c9c6b8;--gold:#e8b32a;--gold2:#ffe08a;--line:rgba(245,243,234,.22);--panel:rgba(4,6,14,.88);--blue:#5aa2ff;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;overflow-x:hidden}
+button{min-height:44px;min-width:44px}
+img{max-width:100%}
+::selection{background:var(--gold);color:#111}
+
+/* ============ HERO ============ */
+#hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#scene:active{cursor:grabbing}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 68% 42%,transparent 40%,rgba(0,0,0,.55) 100%);z-index:2}
+#destTint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s;z-index:1}
+#intro{position:fixed;inset:0;z-index:60;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity 1s ease}
+#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro.done{opacity:0;pointer-events:none}
+#herostill{position:fixed;inset:0;z-index:59;background:url(asset-6a53fc1c916b.jpg) center/cover no-repeat;opacity:0;pointer-events:none;transition:opacity 1.5s ease}
+#intro .loadmsg{position:absolute;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);font-weight:800;display:flex;align-items:center;gap:10px}
+#intro .loadmsg::before{content:"";width:26px;height:2px;background:var(--gold)}
+#btnSkip{position:absolute;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.6);color:var(--ink);border:1px solid rgba(255,255,255,.4);padding:11px 16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;cursor:pointer;backdrop-filter:blur(6px)}
+#btnSkip:hover,#btnSkip:focus-visible{background:var(--ink);color:#000;outline:2px solid var(--gold)}
+.topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px 34px;pointer-events:none;gap:16px;z-index:5;background:linear-gradient(180deg,rgba(1,2,10,.78),rgba(1,2,10,.42) 62%,transparent)}
+.kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);font-weight:800;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--gold);display:inline-block;flex:none}
+h1{margin:8px 0 6px;font-family:var(--serif);font-size:clamp(40px,6.2vw,86px);line-height:.92;letter-spacing:.01em;font-weight:700;text-transform:uppercase;max-width:620px;color:#fdf6dd;text-shadow:0 0 34px rgba(232,179,42,.35),0 2px 18px #000}
+h1 span{display:block}
+.sub{max-width:500px;color:var(--muted);font-size:clamp(13px,1.5vw,16px);line-height:1.5;margin:0;text-shadow:0 1px 8px #000}
+.sub strong{color:var(--ink)}
+.pos{text-align:right;font-size:11px;line-height:1.65;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 8px #000;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.pos .pill{background:rgba(2,4,12,.72);border:1px solid var(--line);border-radius:999px;padding:7px 14px;backdrop-filter:blur(8px);white-space:nowrap}
+.pos b{color:var(--gold2);font-size:13px;letter-spacing:.02em;text-transform:none}
+.status{position:absolute;left:20px;top:47%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:5}
+.status div{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.55);border:1px solid var(--line);padding:9px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;backdrop-filter:blur(8px)}
+.dot{width:10px;height:10px;background:var(--gold);flex:none} .dot.diamond{transform:rotate(45deg)} .dot.circle{border-radius:50%;background:#fff} .dot.tri{width:0;height:0;background:none;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid var(--blue)}
+.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:92px;background:rgba(2,4,12,.72);border:1px solid rgba(255,224,138,.35);border-radius:16px;padding:10px 18px;font-size:13px;letter-spacing:.03em;backdrop-filter:blur(10px);text-align:center;max-width:min(640px,92vw);z-index:5;line-height:1.55;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:opacity .35s,transform .35s}
+.hint.dim{opacity:0;transform:translateX(-50%) translateY(10px);pointer-events:none}
+.hint b{color:var(--gold2)}
+#hud{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:8;display:none;min-width:min(430px,92vw);background:rgba(2,4,12,.78);border:1px solid var(--line);backdrop-filter:blur(10px);padding:10px 16px 12px;text-align:center}
+#hud.on{display:block}
+#hud .tgt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:800}
+#hud .dist{font-size:clamp(24px,4vw,34px);font-weight:900;letter-spacing:-.01em;line-height:1.1;font-variant-numeric:tabular-nums}
+#hud .dist small{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.1em}
+#hud .row{display:flex;justify-content:space-between;gap:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:6px;font-weight:700}
+#hud .row b{color:var(--ink)}
+#hud .bar{height:4px;background:rgba(255,255,255,.15);margin-top:8px}
+#hud .bar i{display:block;height:100%;width:0;background:var(--gold)}
+#targets{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;z-index:9;display:none;gap:8px;flex-wrap:wrap;justify-content:center;width:min(980px,96vw)}
+#targets.on{display:flex}
+#targets button{background:rgba(2,4,12,.82);color:var(--ink);border:1px solid rgba(255,255,255,.35);padding:10px 13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:11px;cursor:pointer;backdrop-filter:blur(8px)}
+#targets button small{display:block;font-weight:600;color:var(--muted);letter-spacing:.08em;margin-top:2px;text-transform:none}
+#targets button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}
+#targets button[aria-pressed="true"] small{color:#333}
+#targets button:hover,#targets button:focus-visible{background:var(--ink);color:#000;outline:2px solid var(--gold)}
+.controls{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px, env(safe-area-inset-bottom));display:flex;gap:5px;flex-wrap:wrap;justify-content:center;width:fit-content;max-width:97vw;z-index:10;background:linear-gradient(180deg,rgba(16,20,36,.88),rgba(4,6,14,.92));border:1px solid rgba(255,224,138,.38);border-radius:999px;padding:7px;backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14);margin-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.controls button{pointer-events:auto;position:relative;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));color:var(--ink);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 16px 10px 11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:9px;white-space:nowrap;transition:transform .15s,background .2s,color .2s,border-color .2s}
+.controls button:active{transform:scale(.96)}
+.controls button:hover,.controls button:focus-visible{background:var(--ink);color:#000;outline:2px solid var(--gold);outline-offset:1px}
+.controls button.primary{background:linear-gradient(180deg,#ffd76a,#e8b32a 55%,#c99312);color:#171106;border-color:#ffe08a;box-shadow:0 6px 22px rgba(232,179,42,.35),inset 0 1px 0 rgba(255,255,255,.65)}
+.controls button.primary:hover{background:linear-gradient(180deg,#ffe08a,#f2c33c);color:#000}
+.controls button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+.ico{font-size:13px;line-height:1;width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid currentColor;border-radius:50%;opacity:.92}
+.controls button.primary .ico{border-radius:7px;transform:rotate(45deg)}
+.controls button.primary .ico{font-size:11px}
+.sidebtn{position:absolute;top:50%;z-index:11;min-height:150px;padding:18px 10px;transform:translateY(-50%);writing-mode:vertical-rl;white-space:nowrap;background:linear-gradient(180deg,rgba(18,22,40,.9),rgba(4,6,14,.92));color:var(--ink);border:1px solid rgba(255,224,138,.45);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:11px;cursor:pointer;backdrop-filter:blur(12px);box-shadow:0 14px 36px rgba(0,0,0,.55);transition:background .2s,color .2s,padding .2s}
+.sidebtn.left{left:0;border-left:0;border-radius:0 999px 999px 0}
+.sidebtn.right{right:0;border-right:0;border-radius:999px 0 0 999px}
+.sidebtn:hover,.sidebtn:focus-visible{background:var(--gold);color:#111;outline:none;padding-left:14px;padding-right:14px}
+.sidebtn[aria-expanded="true"]{background:var(--gold);color:#111}
+.panel{position:absolute;top:86px;width:min(380px,88vw);max-height:calc(100% - 190px);overflow:auto;overscroll-behavior:contain;background:linear-gradient(180deg,rgba(12,16,32,.94),rgba(3,5,12,.96));border:1px solid rgba(255,224,138,.4);border-radius:22px;backdrop-filter:blur(16px);padding:0 22px 22px;z-index:12;box-shadow:0 30px 80px rgba(0,0,0,.65);transition:transform .55s cubic-bezier(.2,.9,.2,1),opacity .35s}
+.panel .backbar{position:sticky;top:0;z-index:3;margin:0 -22px 14px;padding:14px 16px 12px;background:linear-gradient(180deg,rgba(10,13,28,.98),rgba(10,13,28,.92));border-bottom:1px solid rgba(255,224,138,.3);display:flex;align-items:center;gap:12px}
+.panel .backbtn{flex:none;background:linear-gradient(180deg,#ffd76a,#e8b32a);color:#171106;border:1px solid #ffe08a;border-radius:999px;padding:11px 18px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;font-size:12px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;box-shadow:0 8px 24px rgba(232,179,42,.32)}
+.panel .backbtn:hover,.panel .backbtn:focus-visible{background:#fff;color:#000;outline:2px solid var(--gold)}
+.panel .backbtn:active{transform:scale(.96)}
+.panel .where{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);font-weight:800;line-height:1.5}
+.panel h2{margin:0 0 4px;font-size:22px;line-height:1.05;text-transform:uppercase;letter-spacing:-.02em}
+.panel h3{margin:18px 0 8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.panel p{color:var(--muted);line-height:1.6;font-size:14px}
+.panel dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:0}
+.panel dl div{display:contents}
+.panel dt,.panel dd{padding:9px 0;border-top:1px solid var(--line);font-size:13px;margin:0}
+.panel dt{color:var(--muted);padding-right:12px}.panel dd{font-weight:800;text-align:right;white-space:nowrap}
+.panel .close{margin-left:auto;flex:none;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:50%;color:#fff;width:44px;height:44px;font-size:18px;cursor:pointer}
+.panel .close:hover{background:#fff;color:#000}
+.panel .credit{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:16px;line-height:1.55}
+#panelWebb{left:16px} #panelTargets{right:16px}
+.panel.off{display:none}
+.panel.hiddenL{transform:translateX(-118%) scale(.96);opacity:0;pointer-events:none;visibility:hidden}
+.panel.hiddenR{transform:translateX(118%) scale(.96);opacity:0;pointer-events:none;visibility:hidden}
+.legend{position:absolute;right:20px;bottom:118px;display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;z-index:5}
+.legend span{background:rgba(0,0,0,.5);padding:6px 9px;border:1px solid var(--line)}
+/* zone nav: the right side of the hero, developed into a route map of the page */
+.zonenav{position:absolute;right:20px;bottom:118px;z-index:6;display:flex;flex-direction:column;gap:2px;text-align:right}
+.zonenav .zt{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);font-weight:900;margin-bottom:8px}
+.zonenav a{color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px 6px 14px;background:rgba(1,3,10,.55);border-right:2px solid rgba(232,179,42,.35);backdrop-filter:blur(8px);display:flex;align-items:center;gap:9px;justify-content:flex-end;min-height:32px}
+.zonenav a i{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex:none;opacity:.55}
+.zonenav a:hover,.zonenav a:focus-visible{color:#111;background:var(--gold);outline:none}
+.zonenav a:hover i{background:#111;opacity:1}
+/* telemetry: the left side of the hero, live mission readouts */
+.telemetry{position:absolute;left:20px;bottom:118px;z-index:5;display:flex;flex-direction:column;gap:6px}
+.telemetry div{background:rgba(1,3,10,.55);border:1px solid var(--line);border-left:2px solid var(--gold);padding:7px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);backdrop-filter:blur(8px)}
+.telemetry b{color:var(--gold2);font-size:13px;letter-spacing:.02em;margin-left:8px;font-variant-numeric:tabular-nums}
+/* target list inside the right panel */
+.tgtlist{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.tgtlist button{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));color:var(--ink);border:1px solid rgba(255,255,255,.2);border-radius:16px;padding:14px 44px 14px 16px;text-align:left;font-weight:800;letter-spacing:.04em;font-size:13px;cursor:pointer;text-transform:uppercase;transition:transform .15s,background .2s}
+.tgtlist button::after{content:'Volar →';position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:10px;letter-spacing:.14em;color:var(--gold2);font-weight:900}
+.tgtlist button:active{transform:scale(.98)}
+.tgtlist button small{display:block;font-weight:600;color:var(--muted);letter-spacing:.06em;margin-top:3px;text-transform:none;font-size:12px}
+.tgtlist button:hover,.tgtlist button:focus-visible{background:var(--gold);color:#111;outline:none}
+.tgtlist button:hover::after{color:#111}
+.tgtlist button:hover small{color:#333}
+/* ============ MINI-NAVE GAME ============ */
+#mininave{background:radial-gradient(ellipse at 50% -20%,rgba(232,179,42,.16),transparent 55%),radial-gradient(ellipse at 90% 100%,rgba(200,90,30,.12),transparent 50%),#030208}
+.minihud{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
+.minihud .chip{background:rgba(5,8,20,.9);border:1px solid var(--line);padding:10px 16px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.minihud .chip b{color:var(--gold2);font-size:16px;margin-left:8px;font-variant-numeric:tabular-nums}
+#miniStage{position:relative;margin-top:14px;border:1px solid var(--line);background:#01020a;overflow:hidden}
+#miniCanvas{display:block;width:100%;height:min(58vh,520px);min-height:340px;touch-action:none;cursor:crosshair}
+#mini3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;filter:drop-shadow(0 10px 22px rgba(0,0,0,.65))}
+#miniStage{border-radius:18px}
+#miniStage::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 55%,rgba(0,0,0,.5) 100%)}
+#miniFact{margin-top:14px;background:rgba(5,8,20,.9);border:1px solid var(--line);border-left:3px solid var(--gold);padding:16px 20px;font-size:15px;line-height:1.6;color:var(--ink);min-height:58px}
+#miniFact b{color:var(--gold2)}
+.minibtns{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.minibtns button{border-radius:999px;padding:12px 22px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:12px;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink)}
+.minibtns button.primary{background:var(--gold);color:#111;border-color:var(--gold)}
+.minibtns button:hover{background:var(--ink);color:#000}
+.minibtns button.primary:hover{background:var(--gold2)}
+#error{position:fixed;inset:auto 16px 190px 16px;background:#3b0a0a;color:#fff;padding:14px;display:none;z-index:99;font-size:14px;line-height:1.5}
+/* hotspots: pinchable points on the scene objects */
+.hotspot{position:absolute;z-index:6;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:transparent;border:0;cursor:pointer;padding:0}
+.hotspot i{position:absolute;inset:14px;border-radius:50%;background:rgba(255,224,138,.9);box-shadow:0 0 0 0 rgba(255,224,138,.55);animation:pulse 2.6s infinite;display:block}
+.hotspot.blue i{background:rgba(120,180,255,.95)}
+.hotspot.white i{background:rgba(255,255,255,.95)}
+.hotspot span{position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:rgba(0,0,0,.65);padding:4px 8px;border:1px solid var(--line);white-space:nowrap}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,224,138,.5)}70%{box-shadow:0 0 0 16px rgba(255,224,138,0)}100%{box-shadow:0 0 0 0 rgba(255,224,138,0)}}
+#hsMirror{left:47%;top:45%}
+.scrollcue{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;z-index:4;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-align:center;pointer-events:none}
+.scrollcue::after{content:"";display:block;width:1px;height:34px;background:linear-gradient(var(--gold),transparent);margin:8px auto 0;animation:cue 2.2s infinite}
+@keyframes cue{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.3);transform-origin:top}}
+.shiplabels{position:absolute;inset:0;z-index:5;pointer-events:none}
+.shiplabel{position:absolute;pointer-events:auto;display:flex;align-items:center;gap:9px;background:rgba(2,4,12,.66);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);min-height:36px}
+.shiplabel i{width:20px;height:20px;flex:none;border:1.5px solid var(--gold);transform:rotate(45deg);display:flex;align-items:center;justify-content:center}
+.shiplabel i::after{content:"";width:5px;height:5px;background:var(--gold2)}
+.shiplabel::before{content:"";position:absolute;right:100%;top:50%;width:46px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,224,138,.8))}
+.shiplabel:hover,.shiplabel:focus-visible{background:var(--gold);color:#111;outline:none}
+#lbMirror{left:54%;top:26%} #lbShield{left:58%;top:57%} #lbInst{left:53%;top:74%}
+@media(max-width:1180px){.shiplabels{display:none}}
+/* wormhole overlay */
+#wormhole{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(140,170,255,.16) 0deg 6deg,transparent 6deg 14deg),radial-gradient(circle at 50% 50%,transparent 0 12%,rgba(90,60,200,.28) 34%,rgba(1,2,10,.94) 78%)}
+#wormhole.on{animation:worm 3.4s ease-in-out forwards}
+@keyframes worm{0%{opacity:0;transform:scale(1.6) rotate(0deg)}18%{opacity:1}55%{transform:scale(.55) rotate(150deg);opacity:1}82%{transform:scale(2.6) rotate(320deg);opacity:1}100%{opacity:0;transform:scale(3.4) rotate(400deg)}}
+
+/* ============ JOURNEY SECTIONS ============ */
+/* scroll rail: where you are in the voyage, always visible, never in the way */
+#rail{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px;align-items:center;transition:opacity .35s}
+#rail.dim{display:none}
+#rail a{width:26px;height:26px;display:flex;align-items:center;justify-content:center;text-decoration:none}
+#rail a i{width:8px;height:8px;border:1.5px solid rgba(255,224,138,.75);transform:rotate(45deg);display:block;transition:background .25s,transform .25s}
+#rail a.on i{background:var(--gold);transform:rotate(45deg) scale(1.45)}
+#rail a span{position:absolute;right:34px;white-space:nowrap;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--ink);background:rgba(2,4,12,.85);border:1px solid var(--line);padding:5px 9px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+#rail a:hover span,#rail a:focus-visible span{opacity:1}
+@media(max-width:760px){#rail{right:4px;gap:10px}#rail a{width:22px;height:22px}#rail a span{display:none}}
+/* big ghost numerals: every zone announces itself differently */
+.sec .ghost{position:absolute;top:26px;right:8px;font-family:var(--serif);font-size:clamp(110px,20vw,240px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(255,224,138,.16);pointer-events:none;z-index:0;font-weight:700}
+.reveal.clip{transform:none;clip-path:inset(0 0 100% 0);transition:opacity .8s ease,clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.reveal.clip.in{clip-path:inset(0 0 0 0)}
+.reveal.zoom{transform:scale(.94);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.reveal.zoom.in{transform:none}
+main{position:relative;background:var(--bg)}
+.sec{position:relative;padding:110px 20px;overflow:hidden}
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+.eyebrow{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);font-weight:800;display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--gold)}
+.sec h2{font-family:var(--serif);font-size:clamp(32px,5vw,58px);line-height:1.02;margin:14px 0 12px;font-weight:700;color:#fdf6dd}
+.sec .lead{color:var(--muted);font-size:clamp(15px,1.7vw,18px);line-height:1.65;max-width:720px;margin:0}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* horizontal deployment strip */
+#despliegue{background:radial-gradient(ellipse at 85% -10%,rgba(232,179,42,.13),transparent 50%),linear-gradient(180deg,#01020a,#060a1e 55%,#01020a)}
+.hwrap{display:flex;gap:16px;overflow-x:auto;padding:34px 4px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.hcard{scroll-snap-align:start;flex:0 0 min(340px,82vw);background:rgba(8,12,26,.9);border:1px solid var(--line);padding:26px 24px 22px;position:relative}
+.hcard .num{font-family:var(--serif);font-size:52px;color:transparent;-webkit-text-stroke:1.2px var(--gold);line-height:1}
+.hcard h3{margin:14px 0 8px;font-size:19px;text-transform:uppercase;letter-spacing:.02em}
+.hcard p{color:var(--muted);line-height:1.6;font-size:14px;margin:0}
+.hcard .tag{position:absolute;top:18px;right:18px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#111;background:var(--gold);padding:5px 9px;font-weight:900}
+.hcard .bar{height:4px;background:rgba(255,255,255,.12);margin-top:18px}
+.hcard .bar i{display:block;height:100%;background:var(--gold)}
+.hnav{display:flex;gap:8px;margin-top:8px}
+.hnav button{background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.hnav button:hover{background:var(--ink);color:#000}
+
+/* orbit game */
+#orbita{background:radial-gradient(ellipse at 12% 0%,rgba(64,110,255,.16),transparent 52%),repeating-linear-gradient(0deg,transparent 0 47px,rgba(120,160,255,.045) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,rgba(120,160,255,.045) 47px 48px),#02040e}
+.game{display:grid;grid-template-columns:1.25fr .75fr;gap:26px;margin-top:38px;align-items:stretch}
+.game .stage{background:radial-gradient(ellipse at 88% 50%,rgba(255,150,50,.12),transparent 45%),rgba(3,5,16,.94);border:1px solid rgba(120,170,255,.3);border-radius:18px;padding:14px}
+.game svg{width:100%;height:auto;display:block}
+.game .panel2{background:linear-gradient(180deg,rgba(10,16,34,.95),rgba(4,6,16,.95));border:1px solid rgba(120,170,255,.35);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.console-t{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#9fc2ff;font-weight:900;display:flex;align-items:center;gap:10px}
+.console-t::after{content:"";flex:1;height:1px;background:rgba(120,170,255,.35)}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readouts div{background:rgba(2,6,18,.85);border:1px solid rgba(120,170,255,.22);border-radius:12px;padding:10px 12px}
+.readouts small{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#8fa8d8;font-weight:800}
+.readouts b{font-size:17px;font-variant-numeric:tabular-nums;color:#eaf2ff}
+.readouts b em{font-style:normal;font-size:11px;color:#9fc2ff}
+#attemptLog{font-size:12px;line-height:1.7;color:var(--muted);border-top:1px dashed rgba(120,170,255,.3);padding-top:10px;min-height:22px;font-variant-numeric:tabular-nums}
+#attemptLog b{color:#eaf2ff}
+.game label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:800;display:flex;justify-content:space-between}
+.game label b{color:var(--gold2);font-size:14px;letter-spacing:0}
+.game input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+#btnLaunch{background:linear-gradient(180deg,#ffd76a,#e8b32a 55%,#c99312);color:#171106;border:1px solid #ffe08a;padding:16px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;font-size:14px;cursor:pointer;border-radius:999px;box-shadow:0 10px 28px rgba(232,179,42,.3)}
+#btnLaunch:active{transform:scale(.98)}
+#btnLaunch:hover{background:var(--gold2)}
+#gameMsg{font-size:15px;line-height:1.6;color:var(--ink);min-height:76px;border-top:1px solid var(--line);padding-top:14px}
+#gameMsg b{color:var(--gold2)}
+.game .score{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.game .score b{color:#fff;font-size:18px}
+
+/* scroll-scrubbed video */
+#scrubsec{height:340vh;padding:0;background:#000}
+#scrubSticky{position:sticky;top:0;height:100svh;overflow:hidden}
+#scrubSticky video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+#scrubStill{position:absolute;inset:0;background:url(asset-6a53fc1c916b.jpg) center/cover no-repeat;transform:scale(1.18);will-change:transform,opacity}
+#scrubStill2{position:absolute;inset:0;background:url(asset-6ca765f9dc01.jpg) center/cover no-repeat;opacity:0;transform:scale(1.3);will-change:transform,opacity}
+#scrubCap{position:absolute;left:50%;transform:translateX(-50%);bottom:9%;width:min(760px,92vw);text-align:center;background:rgba(1,2,10,.66);border:1px solid var(--line);backdrop-filter:blur(10px);padding:20px 24px;z-index:3}
+#scrubCap .n{font-size:11px;letter-spacing:.26em;color:var(--gold2);text-transform:uppercase;font-weight:800}
+#scrubCap p{font-family:var(--serif);font-size:clamp(20px,3.2vw,32px);line-height:1.25;margin:8px 0 0}
+#scrubProg{position:absolute;top:0;left:0;height:3px;background:var(--gold);width:0;z-index:4}
+
+/* worlds + space-time curtains + tetris sides */
+#mundos{background:linear-gradient(180deg,#01020a,#0a0618 30%,#01020a 75%)}
+.tetris{position:absolute;top:0;bottom:0;width:54px;z-index:1;pointer-events:none;display:flex;flex-direction:column;gap:10px;padding:20px 6px}
+.tetris.left{left:2px}.tetris.right{right:2px}
+.tetris i{display:block;border:1.5px solid;flex:none}
+.tetris .sq{width:26px;height:26px}.tetris .ln{width:26px;height:56px}.tetris .tp{width:40px;height:26px}
+.tetris .g{border-color:var(--gold);background:rgba(232,179,42,.16)}
+.tetris .b{border-color:var(--blue);background:rgba(90,162,255,.14)}
+.tetris .m{border-color:#e06bd0;background:rgba(224,107,208,.13)}
+.tetris .w{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.08)}
+.world{display:grid;grid-template-columns:1.05fr .95fr;gap:0;margin-top:56px;border:1px solid var(--line);background:rgba(4,6,16,.92);position:relative;overflow:hidden}
+.world .ph{position:relative;min-height:320px;overflow:hidden}
+.world .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 1.6s ease}
+.world.in .ph img{transform:scale(1)}
+.world .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 55%,rgba(4,6,16,.85));z-index:1}
+.world .tx{padding:34px 32px;position:relative;z-index:2}
+.world .tx .kind{font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:900;padding:5px 10px;display:inline-block}
+.kind.found{background:var(--gold);color:#111}.kind.todo{background:transparent;color:var(--gold2);border:1px dashed var(--gold)}
+.world h3{font-family:var(--serif);font-size:clamp(24px,3.4vw,36px);margin:14px 0 8px;line-height:1.05}
+.world .tx p{color:var(--muted);line-height:1.65;font-size:15px;margin:0 0 14px}
+.world dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0;font-size:13px}
+.world dt{color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-size:11px;padding-top:2px}
+.world dd{margin:0;font-weight:800}
+.curtain{position:absolute;inset:0;z-index:3;background:linear-gradient(105deg,#0d1030,#241048 45%,#0d1030);transform:translateX(0);transition:transform 1.15s cubic-bezier(.7,0,.2,1);display:flex;align-items:center;justify-content:center}
+.curtain span{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.55);font-weight:800}
+.world.in .curtain{transform:translateX(102%)}
+.world.flip .ph{order:2}.world.flip .ph::after{background:linear-gradient(-90deg,transparent 55%,rgba(4,6,16,.85))}
+
+/* interactive vortex background */
+#vortice{background:#000;text-align:center}
+#vortexCanvas{width:100%;height:52vh;min-height:320px;display:block;cursor:crosshair;touch-action:none}
+#btnWorm2{background:var(--gold);color:#111;border:0;border-radius:999px;padding:14px 26px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:13px;cursor:pointer;margin-top:22px}
+#btnWorm2:hover{background:var(--gold2)}
+
+/* big bang finale */
+#bigbang{background:linear-gradient(180deg,rgba(1,2,10,.9),rgba(1,2,10,.68) 38%,rgba(1,2,10,.66) 62%,rgba(1,2,10,.93)),url(asset-ec6702109fe9.jpg) center 30%/cover no-repeat,#01020a}
+.timeline{margin-top:44px;border-left:2px solid rgba(232,179,42,.4);padding-left:26px;display:flex;flex-direction:column;gap:34px;max-width:820px}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;background:var(--gold);transform:rotate(45deg)}
+.tl .when{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);font-weight:900}
+.tl h3{margin:6px 0 6px;font-size:21px;font-family:var(--serif)}
+.tl p{color:var(--muted);line-height:1.65;margin:0;font-size:15px;max-width:640px}
+.theories{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:26px}
+.theory{border:1px solid var(--line);background:rgba(6,8,20,.85);padding:22px}
+.theory h3{margin:0 0 8px;font-size:16px;text-transform:uppercase;letter-spacing:.04em}
+.theory h3 em{color:var(--gold2);font-style:normal}
+.theory p{color:var(--muted);line-height:1.6;font-size:14px;margin:0}
+footer{padding:44px 20px calc(44px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7;background:#01020a}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media(max-width:1100px){.pos{display:none}}
+@media(max-width:860px){.game{grid-template-columns:1fr}.world{grid-template-columns:1fr}.world .ph{min-height:230px}.world.flip .ph{order:0}.tetris{display:none}}
+@media(max-width:1180px){.zonenav{display:none}}
+@media(max-width:760px){
+ .status{display:none}
+ .telemetry{display:none}
+ h1{font-size:42px}.topbar{padding:14px 16px 30px}
+ .sub{font-size:13.5px;line-height:1.5;max-width:94vw}
+ .hint{bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12px;padding:9px 14px;border-radius:14px}
+ .hotspot span{display:none}
+ #hsMirror{left:50%;top:52%}
+ .legend{display:none}
+ .sidebtn{top:auto;bottom:calc(222px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:none;min-height:0;padding:13px 16px;writing-mode:horizontal-tb;font-size:11px;letter-spacing:.1em}
+ .sidebtn.left{left:10px;border:1px solid rgba(255,224,138,.5);border-radius:999px}
+ .sidebtn.right{right:10px;border:1px solid rgba(255,224,138,.5);border-radius:999px}
+ .panel{top:12px;left:12px;right:12px;width:auto;max-height:calc(100% - 150px);border-radius:20px}
+ #panelWebb,#panelTargets{left:12px;right:12px}
+ #targets{bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:6px}
+ #targets button{flex:1 1 42%;padding:9px 8px;font-size:10.5px;border-radius:14px}
+ .controls{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-radius:24px;width:calc(100vw - 16px);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;margin-bottom:0}
+ .controls button{padding:9px 2px;font-size:10px;letter-spacing:0;justify-content:center;gap:5px;min-height:48px}
+ .controls button .ico{width:20px;height:20px;font-size:10px}
+ #btnWorm{grid-column:span 2}
+ #btnReset{grid-column:2/span 2}
+ #hud{top:8px}
+ .scrollcue{display:none}
+ .sec{padding:76px 16px}
+}
+@media(prefers-reduced-motion:reduce){.panel,.reveal,.curtain,.world .ph img{transition:none}.hotspot i,.scrollcue::after{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="error" role="alert"></div>
+<div id="wormhole" aria-hidden="true"></div>
+
+<div id="intro" aria-hidden="true">
+  <video id="introVideo" src="intro.mp4" poster="asset-6a53fc1c916b.jpg" autoplay muted playsinline preload="auto"></video>
+  <div class="loadmsg">La escena carga detrás del vídeo</div>
+  <button id="btnSkip" type="button">Saltar intro ▸</button>
+</div>
+<div id="herostill" aria-hidden="true"></div>
+
+<!-- ================= HERO ================= -->
+<section id="hero" aria-label="Escena principal interactiva del telescopio James Webb">
+<canvas id="scene" aria-label="Escena 3D interactiva con el modelo oficial de la NASA del telescopio James Webb, dorado y metálico, flotando sobre la banda alargada de la Vía Láctea en un cielo profundo de nebulosas y estrellas. Arrastra para girarlo; pincha una pieza de la nave para resaltarla o pilota hasta un objetivo."></canvas>
+<div id="destTint"></div>
+<div class="vignette"></div>
+
+<header class="topbar">
+  <div>
+    <div class="kicker">Telescopio espacial · Escena principal</div>
+    <h1>James <span>Webb</span></h1>
+    <p class="sub"><strong>Mirar atrás en el tiempo.</strong> Esto no es un dibujo: es el <strong>modelo 3D oficial de la NASA</strong>, pieza a pieza, flotando sobre la banda alargada de la Vía Láctea. Agárralo, gíralo, desármalo. Y luego pilótalo: apunta a un objetivo a miles de años luz y atraviesa un agujero de gusano.</p>
+  </div>
+  <div class="pos">
+    <span class="pill">Posición · <b>L2 · 1,5 M km</b> de la Tierra</span>
+    <span class="pill">Temperatura · <b>−223 °C</b> lado frío | <b>+85 °C</b> lado solar</span>
+    <span class="pill">Estado · <b>En operación</b> · Órbita Lagrange 2</span>
+  </div>
+</header>
+
+<div class="status" aria-live="polite">
+  <div><span class="dot"></span><span id="stDeploy">Plegado</span></div>
+  <div><span class="dot diamond"></span><span id="stMirror">Espejo · 18 segmentos</span></div>
+  <div><span class="dot circle"></span><span>Órbita · halo alrededor de L2</span></div>
+  <div><span class="dot tri"></span><span>Fondo · la Vía Láctea, en su plano</span></div>
+</div>
+
+<button class="hotspot" id="hsMirror" aria-label="Seleccionar el espejo primario"><i></i><span>Espejo · 18 segmentos de oro</span></button>
+
+<div class="shiplabels" aria-label="Etiquetas de las piezas del telescopio">
+  <button class="shiplabel" id="lbMirror" type="button"><i></i>Espejo primario · 18 segmentos de oro</button>
+  <button class="shiplabel" id="lbShield" type="button"><i></i>Escudo térmico · 5 capas</button>
+  <button class="shiplabel" id="lbInst" type="button"><i></i>Instrumentos · MIRI, NIRCam, NIRSpec</button>
+</div>
+
+<div id="hud" role="status" aria-live="polite">
+  <div class="tgt" id="hudTgt">◆ Sin objetivo — elige uno abajo</div>
+  <div class="dist"><span id="hudDist">—</span> <small>años luz</small></div>
+  <div class="row"><span>Velocidad <b id="hudSpeed">0,0 c</b></span><span>Modo <b id="hudMode">Vuelo libre</b></span></div>
+  <div class="bar"><i id="hudBar"></i></div>
+</div>
+
+<button class="sidebtn left" id="btnPanelWebb" aria-controls="panelWebb" aria-expanded="false">◆ Telescopio</button>
+<button class="sidebtn right" id="btnPanelMoon" aria-controls="panelTargets" aria-expanded="false">◎ Objetivos</button>
+
+<aside class="panel hiddenL off" id="panelWebb" aria-label="Datos profesionales del telescopio James Webb">
+  <div class="backbar"><button class="backbtn" type="button" data-close="panelWebb">← Volver a la nave</button><span class="where">Has volado<br>al telescopio</span><button class="close" type="button" data-close="panelWebb" aria-label="Cerrar y volver a la nave">✕</button></div>
+  <h2>El telescopio</h2>
+  <p>No es un tubo. Es un origami de oro y parasoles que tuvo que abrirse solo, a 1,5 millones de km, sin que nadie pudiera tocarlo. Aquí sí puedes tocarlo tú — y pilotarlo.</p>
+  <h3>Ficha — datos reales</h3>
+  <dl>
+    <div><dt>Espejo primario</dt><dd>6,5 m</dd></div>
+    <div><dt>Segmentos</dt><dd>18 hexágonos</dd></div>
+    <div><dt>Material</dt><dd>Berilio + oro</dd></div>
+    <div><dt>Oro total</dt><dd>48,2 g</dd></div>
+    <div><dt>Parasol</dt><dd>21,2 × 14,2 m</dd></div>
+    <div><dt>Capas del parasol</dt><dd>5 · Kapton</dd></div>
+    <div><dt>Puntos de fallo único</dt><dd>344</dd></div>
+    <div><dt>Lanzamiento</dt><dd>25 dic 2021</dd></div>
+    <div><dt>Cohete</dt><dd>Ariane 5</dd></div>
+    <div><dt>Ve hasta</dt><dd>13.500 M años atrás</dd></div>
+  </dl>
+  <h3>Por qué se esconde del Sol</h3>
+  <p>Webb ve en infrarrojo: el calor es luz que lo ciega. El parasol separa un lado a unos +85 °C del lado frío a −223 °C. Su instrumento MIRI trabaja aún más frío: −266 °C, a solo 7 grados del cero absoluto.</p>
+  <p class="credit">La nave es el modelo 3D oficial de la NASA «James Webb (B)» (repositorio NASA-3D-Resources, dominio público), descargado de ese repositorio y optimizado para la web (compresión Draco decodificada, geometría soldada y cuantizada), con los materiales metálicos ajustados para esta escena: oro, Kapton plateado y púrpura, panel solar. Fondo de la escena: un cielo profundo generado para esta página a partir de la panorámica real de la Vía Láctea (ESO/S. Brunier): la banda alargada de la galaxia cruza detrás de la nave, en su mismo plano, rodeada de nebulosas azules, ámbar y rojas y de miles de estrellas con paralaje. Destinos: nebulosa de Orión y Pilares de la Creación (NASA/ESA, Hubble) y primer campo profundo del Webb, SMACS 0723 (NASA/ESA/CSA/STScI). Vídeo de intro: el que trajiste tú.</p>
+</aside>
+
+<aside class="panel hiddenR off" id="panelTargets" aria-label="Objetivos de viaje del telescopio">
+  <div class="backbar"><button class="backbtn" type="button" data-close="panelTargets">← Volver a la nave</button><span class="where">Has volado<br>a los objetivos</span><button class="close" type="button" data-close="panelTargets" aria-label="Cerrar y volver a la nave">✕</button></div>
+  <h2>Objetivos</h2>
+  <p>El Webb no dispara: mira. Y mirar, aquí, es viajar — cada objetivo está a su distancia real. Pulsa <b style="color:var(--ink)">Volar</b> en uno y este panel se cierra y la nave salta hasta él. Para salir sin viajar, <b style="color:var(--ink)">← Volver a la nave</b>, arriba.</p>
+  <h3>Viajar desde aquí</h3>
+  <div class="tgtlist">
+    <button type="button" data-dest="orion">◆ Nebulosa de Orión<small>1.344 años luz · una cuna de estrellas</small></button>
+    <button type="button" data-dest="pilares">▲ Pilares de la Creación<small>≈6.500 años luz · nebulosa del Águila</small></button>
+    <button type="button" data-dest="kepler">● Kepler-186f<small>582 años luz · exoplaneta habitable</small></button>
+    <button type="button" data-dest="profundo">■ Campo ultraprofundo<small>13.000 M años luz · las primeras galaxias</small></button>
+  </div>
+  <h3>Cómo se viaja</h3>
+  <p>Con <b style="color:var(--ink)">Pilotar</b> activado, arrastra para virar, toca un punto del cielo para apuntar a él, o usa W A S D. El botón <b style="color:var(--ink)">Agujero de gusano</b> dispara el salto directo al campo profundo: 13.000 millones de años luz en un parpadeo.</p>
+  <h3>Y la mini-nave</h3>
+  <p>Más abajo, en la sección <b style="color:var(--ink)">La mini-nave</b>, el mismo modelo 3D de la NASA, en pequeño, se pilota como un videojuego: ratón o dedo, objetivos que observar y micrometeoritos que esquivar.</p>
+</aside>
+
+<div class="telemetry" aria-label="Telemetría de la misión">
+  <div>Días en operación<b id="telDays">—</b></div>
+  <div>Lado frío<b>−223 °C</b></div>
+  <div>Combustible<b>&gt; 10 años</b></div>
+</div>
+
+<nav class="zonenav" aria-label="Zonas de la página">
+  <div class="zt">El viaje · zonas</div>
+  <a href="#despliegue">El despliegue <i></i></a>
+  <a href="#orbita">Órbita L2 · el juego <i></i></a>
+  <a href="#mininave">La mini-nave <i></i></a>
+  <a href="#mundos">Mundos <i></i></a>
+  <a href="#vortice">Agujero negro <i></i></a>
+  <a href="#bigbang">Big Bang <i></i></a>
+</nav>
+<div class="hint" id="hint"><b>Arrastra el Webb</b> para girarlo · <b>Pincha una pieza</b> para resaltarla · <b>Pilotar</b> para viajar a un objetivo</div>
+<div class="scrollcue" aria-hidden="true">Baja · hay mucho más</div>
+
+<div id="targets" role="group" aria-label="Objetivos de viaje">
+  <button data-tgt="orion" aria-pressed="false">◆ Orión<small>1.344 años luz · nebulosa</small></button>
+  <button data-tgt="pilares" aria-pressed="false">▲ Pilares de la Creación<small>≈6.500 años luz · M16</small></button>
+  <button data-tgt="kepler" aria-pressed="false">● Kepler-186f<small>582 años luz · exoplaneta</small></button>
+  <button data-tgt="profundo" aria-pressed="false">■ Campo ultraprofundo<small>13.000 M años luz · galaxias</small></button>
+</div>
+
+<nav class="controls" aria-label="Controles de la escena">
+  <button id="btnDeploy" class="primary"><span class="ico">⬢</span> Desplegar</button>
+  <button id="btnFly" aria-pressed="false"><span class="ico">▶</span> Pilotar</button>
+  <button id="btnWorm"><span class="ico">◎</span> Agujero de gusano</button>
+  <button id="btnExplode"><span class="ico">✦</span> Desarmar</button>
+  <button id="btnPush"><span class="ico">➤</span> Empujón</button>
+  <button id="btnZoomIn"><span class="ico">＋</span> Zoom</button>
+  <button id="btnZoomOut"><span class="ico">－</span> Zoom</button>
+  <button id="btnReset"><span class="ico">◎</span> Centrar</button>
+</nav>
+</section>
+
+<nav id="rail" class="dim" aria-label="Zonas del viaje">
+  <a href="#hero" data-zone="hero"><span>La nave</span><i></i></a>
+  <a href="#despliegue" data-zone="despliegue"><span>Despliegue</span><i></i></a>
+  <a href="#orbita" data-zone="orbita"><span>Órbita L2</span><i></i></a>
+  <a href="#mininave" data-zone="mininave"><span>Mini-nave</span><i></i></a>
+  <a href="#scrubsec" data-zone="scrubsec"><span>El vídeo</span><i></i></a>
+  <a href="#mundos" data-zone="mundos"><span>Mundos</span><i></i></a>
+  <a href="#vortice" data-zone="vortice"><span>Agujero negro</span><i></i></a>
+  <a href="#bigbang" data-zone="bigbang"><span>Big Bang</span><i></i></a>
+</nav>
+<main>
+<!-- ================= DESPLIEGUE · SCROLL LATERAL ================= -->
+<section class="sec" id="despliegue" aria-label="Cómo se desplegó el telescopio, en scroll lateral">
+  <div class="ghost" aria-hidden="true">01</div>
+  <div class="wrap">
+    <div class="eyebrow">Scroll lateral · 01</div>
+    <h2>Se desplegó solo,<br>a 1,5 millones de km</h2>
+    <p class="lead">Desliza hacia los lados. Catorce días, 344 puntos de fallo único y ni una sola mano cerca para ayudar. Si una sola pieza fallaba, no había telescopio. No falló ninguna.</p>
+    <div class="hwrap" id="hwrap">
+      <article class="hcard"><span class="tag">Día 0</span><div class="num">01</div><h3>El lanzamiento</h3><p>25 de diciembre de 2021. Un Ariane 5 lo saca de Kourou, en la Guayana Francesa, plegado como un origami dentro de una cofia de 5,4 metros. El espejo de 6,5 m no cabía en ningún cohete: por eso se pliega.</p><div class="bar"><i style="width:8%"></i></div></article>
+      <article class="hcard"><span class="tag">Día 1</span><div class="num">02</div><h3>Panel solar y antena</h3><p>Primero, electricidad y voz: se despliega el panel solar y la antena de alta ganancia. Desde ese momento el Webb ya puede hablar con la Tierra y contar cómo está.</p><div class="bar"><i style="width:22%"></i></div></article>
+      <article class="hcard"><span class="tag">Días 3–8</span><div class="num">03</div><h3>El parasol de 5 capas</h3><p>La maniobra más temida: dos palés se abren y cinco membranas de Kapton del tamaño de una pista de tenis se tensan una a una. Entre la primera y la última capa hay unos 300 °C de diferencia.</p><div class="bar"><i style="width:48%"></i></div></article>
+      <article class="hcard"><span class="tag">Día 12</span><div class="num">04</div><h3>El espejo secundario</h3><p>Un trípode de 7 metros se despliega frente al espejo primario y coloca el espejo secundario, redondo y convexo, justo donde la luz tiene que rebotar hacia los instrumentos.</p><div class="bar"><i style="width:70%"></i></div></article>
+      <article class="hcard"><span class="tag">Día 13</span><div class="num">05</div><h3>Las alas de oro</h3><p>Las dos alas laterales del espejo, plegadas hacia atrás como las de un insecto, giran y encajan. El espejo queda completo: 18 hexágonos de berilio bañados en oro, 6,5 metros de ojo.</p><div class="bar"><i style="width:86%"></i></div></article>
+      <article class="hcard"><span class="tag">Día 29</span><div class="num">06</div><h3>Llegada a L2</h3><p>Una última corrección de trayectoria lo deja en su órbita de halo alrededor del punto L2. Allí, la gravedad del Sol y la Tierra lo sostiene casi sin gastar combustible: le queda para más de 10 años.</p><div class="bar"><i style="width:100%"></i></div></article>
+    </div>
+    <div class="hnav">
+      <button id="hPrev" type="button">← Anterior</button>
+      <button id="hNext" type="button">Siguiente →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JUEGO DE ÓRBITA ================= -->
+<section class="sec" id="orbita" aria-label="Consola de inserción orbital: pon el Webb en órbita L2">
+  <div class="ghost" aria-hidden="true">02</div>
+  <div class="wrap">
+    <div class="eyebrow">Consola de inserción · L2 · 02</div>
+    <h2>Maniobra de inserción:<br>sin margen para el error</h2>
+    <p class="lead">Esto no es un juego de puntería: es la maniobra real de enero de 2022. L2 es un punto de equilibrio inestable entre la gravedad del Sol y la de la Tierra; el Webb no «llega» allí, se cuela en una órbita de halo de unos 800.000 km de ancho y corrige su trayectoria cada 21 días para no escaparse. Tu trabajo: elegir la velocidad y el ángulo de inserción. El presupuesto de corrección es el que es — si te pasas, no hay vuelta atrás, igual que en la misión de verdad.</p>
+    <div class="game">
+      <div class="stage">
+        <svg viewBox="0 0 640 380" role="img" aria-label="Diagrama del juego orbital: la Tierra a la izquierda, el Sol fuera a la derecha, el punto L2 marcado con una diana dorada y la trayectoria del telescopio">
+          <circle cx="90" cy="190" r="34" fill="#2c6fd6"/>
+          <ellipse cx="90" cy="190" rx="34" ry="34" fill="none" stroke="#7db4ff" stroke-width="1" opacity=".5"/>
+          <text x="90" y="248" fill="#c9c6b8" font-size="12" text-anchor="middle" letter-spacing="2">TIERRA</text>
+          <circle cx="600" cy="190" r="3" fill="#ffd76a"/>
+          <circle cx="600" cy="190" r="26" fill="none" stroke="#e8b32a" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <ellipse cx="600" cy="190" rx="14" ry="44" fill="none" stroke="#e8b32a" stroke-width="1" opacity=".65"/>
+          <text x="600" y="130" fill="#ffe08a" font-size="12" text-anchor="middle" letter-spacing="2">L2 · DIANA</text>
+          <line x1="124" y1="190" x2="574" y2="190" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 6"/>
+          <path id="trajPath" d="" fill="none" stroke="#ffe08a" stroke-width="2" opacity="0"/>
+          <g id="shipDot"><circle r="7" fill="#e8b32a" stroke="#fff" stroke-width="1.5"/><circle r="14" fill="none" stroke="rgba(232,179,42,.5)"/></g>
+          <text x="320" y="356" fill="#8f8c7e" font-size="11" text-anchor="middle" letter-spacing="2">SOL → (SU GRAVEDAD TIRA DESDE LA DERECHA)</text>
+        </svg>
+      </div>
+      <div class="panel2">
+        <div class="console-t">Control de misión · Inserción en halo L2</div>
+        <div class="readouts" aria-live="polite">
+          <div><small>Δv respecto a nominal</small><b id="roDv">0,00 <em>m/s</em></b></div>
+          <div><small>Desviación de ángulo</small><b id="roDa">0,0 <em>°</em></b></div>
+          <div><small>Ventana de inserción</small><b id="roWin">Abierta</b></div>
+          <div><small>Correcciones / año</small><b>≈ 17 <em>· cada 21 días</em></b></div>
+        </div>
+        <div>
+          <label for="rngVel">Velocidad de inserción <b><span id="velVal">10,8</span> km/s</b></label>
+          <input type="range" id="rngVel" min="8" max="13" step="0.1" value="10.8"/>
+        </div>
+        <div>
+          <label for="rngAng">Ángulo de aproximación <b><span id="angVal">28</span>°</b></label>
+          <input type="range" id="rngAng" min="0" max="60" step="1" value="28"/>
+        </div>
+        <button id="btnLaunch" type="button">➤ Ejecutar maniobra de inserción</button>
+        <div id="gameMsg" role="status">Nominal de misión: <b>10,8 km/s</b> a <b>28°</b>. La inserción real se ejecutó el 24 de enero de 2022 con un encendido de 297 segundos, tras 29 días de crucero y dos correcciones de trayectoria. Aquí el simulador perdona; allí arriba no perdonaba.</div>
+        <div id="attemptLog" aria-label="Registro de maniobras">Registro de maniobras: sin intentos todavía.</div>
+        <div class="score">Intentos <b id="attVal">0</b> · Órbitas logradas <b id="winVal">0</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LA MINI-NAVE · EL VIDEOJUEGO ================= -->
+<section class="sec" id="mininave" aria-label="La mini-nave: pilota el Webb en pequeño">
+  <div class="ghost" aria-hidden="true">03</div>
+  <div class="wrap">
+    <div class="eyebrow">La mini-nave · El videojuego · 03</div>
+    <h2>El mismo Webb, en pequeño,<br>se pilota como un juego</h2>
+    <p class="lead">La nave grande se contempla; esta se maneja — y es <strong style="color:var(--ink)">el mismo modelo 3D oficial de la NASA</strong> de la portada, reescalado en pequeño, con su oro y su brillo.  Mueve el ratón o arrastra el dedo y la mini-nave te sigue con inercia, virando hacia donde apuntas — también con las flechas o W A S D. Acércate a cada objeto profundo y mantente sobre él para completar la observación. Esquiva los micrometeoritos: el parasol es grande, pero no es un escudo de videojuego… bueno, en este sí: es tu escudo.</p>
+    <div class="minihud" role="status" aria-live="polite">
+      <span class="chip">Observaciones<b id="miniScore">0</b></span>
+      <span class="chip">Escudo<b id="miniShield">100%</b></span>
+      <span class="chip">Objetivo<b id="miniGoal">—</b></span>
+    </div>
+    <div id="miniStage">
+      <canvas id="miniCanvas" aria-label="Juego de la mini-nave: pilota el telescopio James Webb en pequeño con el ratón, el dedo o el teclado; observa objetos del espacio profundo y esquiva micrometeoritos"></canvas>
+    </div>
+    <div id="miniFact"><b>Pulsa «Iniciar patrulla»</b> — o toca el cielo — y la mini-nave despega. Cada observación completada te cuenta algo real de lo que acabas de mirar.</div>
+    <div class="minibtns">
+      <button id="btnMiniStart" class="primary" type="button">▶ Iniciar patrulla</button>
+      <button id="btnMiniReset" type="button">↺ Reiniciar</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VÍDEO QUE SE MUEVE CON TU SCROLL ================= -->
+<section id="scrubsec" aria-label="Vídeo controlado por el scroll">
+  <div id="scrubSticky">
+    <div id="scrubStill" aria-hidden="true"></div>
+    <div id="scrubStill2" aria-hidden="true"></div>
+    <video id="scrubVideo" src="intro.mp4" poster="asset-6a53fc1c916b.jpg" muted playsinline preload="none"></video>
+    <div id="scrubProg"></div>
+    <div id="scrubCap">
+      <div class="n" id="scrubN">Tu scroll es el motor · 0%</div>
+      <p id="scrubTxt">Sigue bajando: el vídeo avanza contigo, fotograma a fotograma.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MUNDOS · CORTINAS + TETRIS LATERAL ================= -->
+<section class="sec" id="mundos" aria-label="Mundos descubiertos y por descubrir">
+  <div class="tetris left" aria-hidden="true"><i class="sq g"></i><i class="ln b"></i><i class="tp m"></i><i class="sq w"></i><i class="ln g"></i><i class="sq b"></i><i class="tp w"></i><i class="ln m"></i><i class="sq g"></i><i class="tp b"></i></div>
+  <div class="tetris right" aria-hidden="true"><i class="tp b"></i><i class="sq m"></i><i class="ln w"></i><i class="sq g"></i><i class="tp w"></i><i class="ln b"></i><i class="sq w"></i><i class="ln g"></i><i class="tp m"></i><i class="sq b"></i></div>
+  <div class="wrap reveal">
+    <div class="eyebrow">Hacia abajo · Cortinas de espacio-tiempo · 04</div>
+    <h2>Mundos descubiertos.<br>Y mundos por descubrir.</h2>
+    <p class="lead">Cada cortina que se abre es un salto en el tiempo: cuanto más lejos miras, más atrás ves. Los bloques de los lados caen a ritmos distintos porque aquí cada capa de la página viaja a su propia velocidad — como la luz de cada época.</p>
+
+    <article class="world">
+      <div class="ph"><img src="asset-630d1d7f55e4.jpg" alt="Fotografía real de la nebulosa de Orión captada por el telescopio Hubble"/></div>
+      <div class="tx"><span class="kind found">■ Descubierto · Foto real</span><h3>Nebulosa de Orión</h3><p>La guardería de estrellas más cercana. Dentro de ese gas rosa caben miles de soles naciendo, y el Webb ya ha visto los discos de polvo donde se están cocinando sus planetas.</p><dl><dt>Distancia</dt><dd>1.344 años luz</dd><dt>La ves como era</dt><dd>En el año 681</dd><dt>Foto</dt><dd>Hubble · NASA/ESA</dd></dl></div>
+      <div class="curtain" aria-hidden="true"><span>Cortina · 1.344 años atrás</span></div>
+    </article>
+
+    <article class="world flip">
+      <div class="ph"><img src="asset-9ace065cabf2.jpg" alt="Fotografía real de los Pilares de la Creación en la nebulosa del Águila"/></div>
+      <div class="tx"><span class="kind found">■ Descubierto · Foto real</span><h3>Pilares de la Creación</h3><p>Torres de gas de 4–5 años luz de altura. En infrarrojo, el Webb las atraviesa y cuenta miles de estrellas que el Hubble jamás pudo ver a través del polvo.</p><dl><dt>Distancia</dt><dd>≈6.500 años luz</dd><dt>La ves como era</dt><dd>Hace 6.500 años</dd><dt>Foto</dt><dd>Hubble · NASA/ESA</dd></dl></div>
+      <div class="curtain" aria-hidden="true"><span>Cortina · 6.500 años atrás</span></div>
+    </article>
+
+    <article class="world">
+      <div class="ph"><img src="asset-2faa400d1ead.jpg" alt="Mapa real de la Tierra: océanos azules y continentes, el planeta de Kepler-186f comparado con el nuestro"/></div>
+      <div class="tx"><span class="kind found">■ Descubierto · Sin foto posible</span><h3>Kepler-186f</h3><p>El primer planeta del tamaño de la Tierra en la zona habitable de otra estrella. Nadie lo ha fotografiado: está tan lejos que solo sabemos que existe porque su estrella parpadea cuando él pasa por delante. Su año dura 130 días y su cielo, si lo tiene, sería de un rojo perpetuo.</p><dl><dt>Distancia</dt><dd>582 años luz</dd><dt>Estrella</dt><dd>Enana roja · Cisne</dd><dt>Descubierto</dt><dd>2014 · Kepler</dd></dl></div>
+      <div class="curtain" aria-hidden="true"><span>Cortina · 582 años atrás</span></div>
+    </article>
+
+    <article class="world flip">
+      <div class="ph"><img src="asset-6ca765f9dc01.jpg" alt="Primer campo profundo del James Webb, SMACS 0723: cientos de galaxias en un parche diminuto de cielo"/></div>
+      <div class="tx"><span class="kind found">■ Descubierto · Foto del Webb</span><h3>Campo profundo SMACS 0723</h3><p>La primera imagen del Webb. En un parche de cielo del tamaño de un grano de arena sostenido con el brazo extendido hay miles de galaxias — y algunas de las más lejanas jamás vistas.</p><dl><dt>Distancia</dt><dd>Hasta 13.000 M años luz</dd><dt>Exposición</dt><dd>12,5 horas</dd><dt>Foto</dt><dd>Webb · NASA/ESA/CSA</dd></dl></div>
+      <div class="curtain" aria-hidden="true"><span>Cortina · 13.000 millones de años atrás</span></div>
+    </article>
+
+    <article class="world">
+      <div class="ph"><img src="asset-fcb0f1f5548e.jpg" alt="Superficie real de la Luna, llena de cráteres que nadie ha borrado"/></div>
+      <div class="tx"><span class="kind todo">◆ Por descubrir</span><h3>Lo que aún no tiene nombre</h3><p>Hay más de 5.500 exoplanetas confirmados y ni uno fotografiado como se fotografía la Luna. Quedan por descubrir las primeras galaxias que se encendieron, la atmósfera de un mundo habitable leída letra a letra, y quizá — quizá — una firma química que solo la vida sabe escribir. El Webb está mirando ahora mismo.</p><dl><dt>Exoplanetas conocidos</dt><dd>Más de 5.500</dd><dt>Fotografiados de cerca</dt><dd>Ninguno</dd><dt>Estado</dt><dd>Buscando</dd></dl></div>
+      <div class="curtain" aria-hidden="true"><span>Cortina · El futuro</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= FONDO QUE VIBRA Y GIRA ================= -->
+<section class="sec" id="vortice" aria-label="Fondo interactivo: el vórtice">
+  <div class="ghost" aria-hidden="true">05</div>
+  <div class="wrap reveal">
+    <div class="eyebrow" style="justify-content:center">Generado con algoritmos · 05</div>
+    <h2>Un agujero negro, vivo,<br>hecho con algoritmos</h2>
+    <p class="lead" style="margin:0 auto">Nada de vídeo pegado: el disco de acreción naranja gira en tiempo real — más rápido cerca del centro, como manda la física —, la luz se dobla en el anillo de fotones y los chorros azules salen retorciéndose por los polos, como en el vídeo que trajiste. Mueve el ratón o el dedo: el giro acelera, la materia cae y el espacio tiembla.</p>
+  </div>
+  <canvas id="vortexCanvas" aria-label="Agujero negro generado con algoritmos: disco de acreción naranja girando, anillo de fotones y chorros azules por los polos; se acelera y vibra siguiendo tu puntero"></canvas>
+  <button id="btnWorm2" type="button">◎ Atravesar el agujero de gusano</button>
+</section>
+
+<!-- ================= BIG BANG · EL FONDO DE TODO ================= -->
+<section class="sec" id="bigbang" aria-label="El Big Bang y las teorías modernas">
+  <div class="ghost" aria-hidden="true">06</div>
+  <div class="wrap reveal">
+    <div class="eyebrow">Al fondo de todo · 06</div>
+    <h2>Y al fondo de todo,<br>el principio de todo</h2>
+    <p class="lead">Todo lo que has visto bajando — Orión, los Pilares, las galaxias del campo profundo — es una sola historia contada hacia atrás. Aquí está el primer capítulo, y las preguntas que la ciencia de hoy todavía no sabe cerrar.</p>
+    <div class="timeline">
+      <div class="tl reveal"><div class="when">Hace 13.800 millones de años</div><h3>El Big Bang</h3><p>El universo observable empieza caliente, denso y opaco. No fue una explosión en el espacio: fue el espacio mismo empezando a estirarse. El Webb no puede ver este momento — pero sí el amanecer que vino después.</p></div>
+      <div class="tl reveal"><div class="when">380.000 años después</div><h3>La primera luz libre</h3><p>El universo se enfría lo bastante para que los electrones se junten con los protones. La luz, por fin, viaja sin chocar con nada. Esa luz aún llega hoy, estirada hasta las microondas: es el fondo cósmico que los radiotelescopios escuchan como un rumor.</p></div>
+      <div class="tl reveal"><div class="when">Unos 200 millones de años después</div><h3>Las primeras estrellas</h3><p>La gravedad junta el hidrógeno hasta encender los primeros soles: enormes, azules, sin ningún elemento pesado dentro. Nadie los ha visto todavía directamente. Son el objetivo más codiciado del Webb.</p></div>
+      <div class="tl reveal"><div class="when">Hoy · L2</div><h3>Un ojo de oro mirando el amanecer</h3><p>13.500 millones de años de luz viajando hasta chocar con 18 hexágonos de berilio y oro. Eso es todo lo que hace el Webb — y es lo más lejos que ha mirado nadie.</p></div>
+    </div>
+    <h2 style="font-size:clamp(26px,4vw,40px);margin-top:70px">Las teorías que aún están en pelea</h2>
+    <div class="theories">
+      <div class="theory reveal"><h3><em>◆</em> Inflación cósmica</h3><p>En su primera fracción de segundo, el universo se habría expandido más rápido que la luz, multiplicando su tamaño una y otra vez. Explica por qué el cosmos es tan uniforme… pero nadie ha visto al «inflatón», el campo que lo habría causado.</p></div>
+      <div class="theory reveal"><h3><em>▲</em> Materia oscura</h3><p>Las galaxias giran como si pesaran cinco veces más de lo que se ve. Algo invisible las sujeta. Llevamos décadas buscando esa partícula y todavía no ha aparecido en ningún detector.</p></div>
+      <div class="theory reveal"><h3><em>●</em> Energía oscura</h3><p>La expansión del universo no frena: acelera. Algo — nadie sabe qué — empuja el espacio hacia fuera. Es el 68 % de todo lo que existe y su naturaleza es el mayor agujero de la física actual.</p></div>
+      <div class="theory reveal"><h3><em>■</em> Gravedad cuántica</h3><p>La relatividad de Einstein y la mecánica cuántica no encajan entre sí. Cuerdas, bucles, geometrías que nacen de la información: hay candidatas brillantes, pero ninguna ha podido ponerse a prueba. El interior de un agujero negro es donde la pelea se decide.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="three.js"></script>
+<script>
+(function(){
+"use strict";
+var errBox=document.getElementById('error');
+window.onerror=function(m){errBox.style.display='block';errBox.textContent='Error en la escena: '+m;};
+if(!window.THREE){errBox.style.display='block';errBox.textContent='No se pudo cargar el motor 3D.';return;}
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var heroEl=document.getElementById('hero');
+var canvas=document.getElementById('scene');
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
+var maxPR=Math.min(window.devicePixelRatio||1,2),curPR=maxPR;
+renderer.setPixelRatio(curPR);
+var maxAniso=renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():4;
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.12;
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(42,1,0.1,300);
+camera.position.set(0,0.6,8.2);
+function cnv(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return [c,c.getContext('2d')];}
+function glowTexture(inner,outer){var s=cnv(256,256),c=s[1];var g=c.createRadialGradient(128,128,0,128,128,128);g.addColorStop(0,inner);g.addColorStop(0.35,outer);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,256,256);return new THREE.CanvasTexture(s[0]);}
+function fallbackSky(){var s=cnv(2048,1024),c=s[1];c.fillStyle='#02030c';c.fillRect(0,0,2048,1024);for(var n=0;n<26;n++){var x=Math.random()*2048,y=300+Math.random()*420,r=200+Math.random()*380;var g=c.createRadialGradient(x,y,0,x,y,r);var hue=['rgba(90,110,190,','rgba(150,90,150,','rgba(190,150,90,'][n%3];g.addColorStop(0,hue+'0.13)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();}for(var i=0;i<6000;i++){var sx=Math.random()*2048,sy=Math.random()*1024,sz=Math.random();c.fillStyle='rgba(255,255,255,'+(0.2+sz*0.8)+')';var rad=sz<0.93?1:2;c.fillRect(sx,sy,rad,rad);}var t=new THREE.CanvasTexture(s[0]);t.mapping=THREE.EquirectangularReflectionMapping;return t;}
+function goldFoilTexture(){var s=cnv(256,256),c=s[1];var g=c.createLinearGradient(0,0,256,256);g.addColorStop(0,'#e0aa2e');g.addColorStop(0.5,'#c08d14');g.addColorStop(1,'#dca92c');c.fillStyle=g;c.fillRect(0,0,256,256);for(var i=0;i<2600;i++){c.fillStyle='rgba('+(Math.random()<0.5?'255,230,150':'120,80,10')+','+(0.05+Math.random()*0.16)+')';c.fillRect(Math.random()*256,Math.random()*256,1.6,1.6);}for(var k=0;k<46;k++){c.strokeStyle='rgba('+(Math.random()<0.5?'255,240,190':'90,60,5')+','+(0.10+Math.random()*0.2)+')';c.lineWidth=Math.random()<0.8?1:2;c.beginPath();var x=Math.random()*256,y=Math.random()*256;c.moveTo(x,y);c.lineTo(x+(Math.random()-0.5)*90,y+(Math.random()-0.5)*90);c.stroke();}var t=new THREE.CanvasTexture(s[0]);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;}
+function foilTexture(){var s=cnv(512,512),c=s[1];c.fillStyle='#a9adb6';c.fillRect(0,0,512,512);for(var i=0;i<340;i++){var x=Math.random()*512,y=Math.random()*512,r=14+Math.random()*60;var v=140+Math.random()*110|0;c.fillStyle='rgba('+v+','+v+','+(v+8)+','+(0.16+Math.random()*0.25)+')';c.beginPath();c.moveTo(x,y);c.lineTo(x+r*(Math.random()-0.5)*2,y+r*(Math.random()-0.5));c.lineTo(x+r*(Math.random()-0.5),y+r*(Math.random()-0.5)*2);c.closePath();c.fill();}for(var k=0;k<130;k++){c.strokeStyle='rgba(60,64,74,'+(0.08+Math.random()*0.2)+')';c.lineWidth=1;c.beginPath();var a=Math.random()*512,b=Math.random()*512;c.moveTo(a,b);c.lineTo(a+(Math.random()-0.5)*160,b+(Math.random()-0.5)*160);c.stroke();}var t=new THREE.CanvasTexture(s[0]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,2);return t;}
+function nebulaTexture(c1,c2,c3){var s=cnv(1024,640),c=s[1];c.clearRect(0,0,1024,640);for(var i=0;i<90;i++){var x=200+Math.random()*624,y=140+Math.random()*360,r=60+Math.random()*210;var g=c.createRadialGradient(x,y,0,x,y,r);var col=[c1,c2,c3][i%3];g.addColorStop(0,col+(0.10+Math.random()*0.20)+')');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();}for(var st=0;st<420;st++){c.fillStyle='rgba(255,255,255,'+(0.3+Math.random()*0.7)+')';var r2=Math.random()<0.94?1:2;c.fillRect(Math.random()*1024,Math.random()*640,r2,r2);}return new THREE.CanvasTexture(s[0]);}
+function pillarsTexture(){var s=cnv(1024,640),c=s[1];c.clearRect(0,0,1024,640);for(var i=0;i<60;i++){var x=Math.random()*1024,y=Math.random()*640,r=80+Math.random()*220;var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(70,110,170,'+(0.06+Math.random()*0.12)+')');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();}[300,520,730].forEach(function(px){for(var j=0;j<130;j++){var yy=90+Math.random()*500;var xx=px+(Math.random()-0.5)*(60+yy*0.10);var rr=16+Math.random()*44;var gg=c.createRadialGradient(xx,yy,0,xx,yy,rr);gg.addColorStop(0,'rgba('+(150+Math.random()*60|0)+','+(100+Math.random()*40|0)+',50,'+(0.10+Math.random()*0.16)+')');gg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gg;c.beginPath();c.arc(xx,yy,rr,0,7);c.fill();}});for(var st=0;st<500;st++){c.fillStyle='rgba(255,255,255,'+(0.3+Math.random()*0.7)+')';var r2=Math.random()<0.94?1:2;c.fillRect(Math.random()*1024,Math.random()*640,r2,r2);}return new THREE.CanvasTexture(s[0]);}
+function galaxyTexture(){var s=cnv(1024,640),c=s[1];c.clearRect(0,0,1024,640);for(var gI=0;gI<7;gI++){var gx=90+Math.random()*844,gy=70+Math.random()*500,gr=26+Math.random()*70,tilt=Math.random()*0.9+0.25;for(var p=0;p<380;p++){var ang=Math.random()*Math.PI*2,rad=Math.pow(Math.random(),0.6)*gr;var px=gx+Math.cos(ang)*rad,py=gy+Math.sin(ang)*rad*tilt;c.fillStyle='rgba('+(200+Math.random()*55|0)+','+(190+Math.random()*50|0)+','+(170+Math.random()*60|0)+','+(0.25+Math.random()*0.6)+')';c.fillRect(px,py,1.6,1.6);}var cg=c.createRadialGradient(gx,gy,0,gx,gy,gr*0.4);cg.addColorStop(0,'rgba(255,244,214,0.85)');cg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=cg;c.beginPath();c.arc(gx,gy,gr*0.4,0,7);c.fill();}for(var st=0;st<260;st++){c.fillStyle='rgba(255,255,255,'+(0.3+Math.random()*0.7)+')';c.fillRect(Math.random()*1024,Math.random()*640,1,1);}return new THREE.CanvasTexture(s[0]);}
+function planetTexture(){var s=cnv(1024,512),c=s[1];var g=c.createLinearGradient(0,0,0,512);g.addColorStop(0,'#7a4a30');g.addColorStop(0.45,'#a8623c');g.addColorStop(0.55,'#8a4f30');g.addColorStop(1,'#5e3420');c.fillStyle=g;c.fillRect(0,0,1024,512);for(var i=0;i<2400;i++){c.fillStyle='rgba('+(60+Math.random()*120|0)+','+(30+Math.random()*60|0)+',20,'+(0.05+Math.random()*0.14)+')';c.beginPath();c.ellipse(Math.random()*1024,Math.random()*512,10+Math.random()*60,3+Math.random()*10,0,0,7);c.fill();}c.fillStyle='rgba(240,240,235,0.9)';c.beginPath();c.ellipse(512,6,560,17,0,0,7);c.fill();c.beginPath();c.ellipse(512,506,560,19,0,0,7);c.fill();for(var w=0;w<46;w++){var cx=Math.random()*1024,cy=30+Math.random()*452;c.fillStyle='rgba(255,250,240,'+(0.14+Math.random()*0.3)+')';c.beginPath();c.ellipse(cx,cy,26+Math.random()*60,4+Math.random()*8,0,0,7);c.fill();}return new THREE.CanvasTexture(s[0]);}
+function cloudAlphaTexture(){var s=cnv(1024,512),c=s[1];c.clearRect(0,0,1024,512);for(var w=0;w<130;w++){var cx=Math.random()*1024,cy=24+Math.random()*464;c.fillStyle='rgba(255,255,255,'+(0.12+Math.random()*0.4)+')';c.beginPath();c.ellipse(cx,cy,20+Math.random()*55,4+Math.random()*9,0,0,7);c.fill();}return new THREE.CanvasTexture(s[0]);}
+scene.background=new THREE.Color(0x01020a);
+var texLoader=new THREE.TextureLoader();
+/* ===== EL ESPECTACULO DE FONDO =====
+   Nada de parches cuadrados ni discos de dibujos: una esfera de cielo profundo
+   que envuelve toda la escena. Se pinta en un canvas 4096x2048 a partir de la
+   panoramica REAL de la Via Lactea (ESO/S. Brunier): la banda alargada de la
+   galaxia queda a la altura de la nave, haciendo plano con ella, y sobre ese
+   lienzo se suman nebulosas de color (azul, ambar, roja, como las de un buen
+   fondo de pantalla) y una galaxia espiral lejana. Encima, tres capas de
+   estrellas 3D con paralaje dan la profundidad que una foto plana no tiene. */
+function paintSkyBase(ctx,W,H){
+  ctx.fillStyle='#01020a';ctx.fillRect(0,0,W,H);
+  var base=ctx.createLinearGradient(0,0,0,H);
+  base.addColorStop(0,'rgba(8,12,34,0.55)');base.addColorStop(0.5,'rgba(2,3,12,0)');base.addColorStop(1,'rgba(10,6,20,0.5)');
+  ctx.fillStyle=base;ctx.fillRect(0,0,W,H);
+}
+function skySphereFrom(img){
+  var W=4096,H=2048,s=cnv(W,H),c=s[1];c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
+  paintSkyBase(c,W,H);
+  if(img){
+    /* the real Milky Way panorama, stretched full-bleed around the sphere */
+    c.globalAlpha=0.82;c.drawImage(img,0,0,W,H);c.globalAlpha=1;
+    /* deepen the blacks so the panorama reads as space, not as a photo pasted on */
+    var dk=c.createLinearGradient(0,0,0,H);
+    dk.addColorStop(0,'rgba(1,2,10,0.62)');dk.addColorStop(0.34,'rgba(1,2,10,0.30)');dk.addColorStop(0.58,'rgba(1,2,10,0.34)');dk.addColorStop(1,'rgba(1,2,10,0.68)');
+    c.fillStyle=dk;c.fillRect(0,0,W,H);
+  }
+  /* colour nebulae, soft and huge, like the user's wallpaper sky */
+  var nebs=[[0.10,0.30,'64,110,255',0.20],[0.30,0.62,'38,90,200',0.16],[0.52,0.26,'255,116,26',0.13],[0.66,0.60,'255,70,44',0.13],[0.84,0.34,'150,80,220',0.12],[0.94,0.66,'40,140,190',0.13],[0.42,0.80,'24,70,160',0.12],[0.12,0.74,'200,90,40',0.09]];
+  nebs.forEach(function(nb){
+    for(var i=0;i<26;i++){
+      var x=nb[0]*W+(Math.random()-0.5)*W*0.20,y=nb[1]*H+(Math.random()-0.5)*H*0.30,r=(0.03+Math.random()*0.085)*W;
+      var g=c.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,'rgba('+nb[2]+','+(nb[3]*(0.4+Math.random()*0.6)).toFixed(3)+')');g.addColorStop(1,'rgba(0,0,0,0)');
+      c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
+    }
+  });
+  /* reinforce the elongated galactic band at ship height: dense star river + dark dust lanes */
+  var bandY=H*0.52;
+  for(var b=0;b<9000;b++){
+    var bx=Math.random()*W,by=bandY+(Math.random()+Math.random()+Math.random()-1.5)*H*0.055;
+    var bb=Math.random();
+    c.fillStyle='rgba('+(215+Math.random()*40|0)+','+(200+Math.random()*40|0)+','+(175+Math.random()*55|0)+','+(0.16+bb*0.6).toFixed(2)+')';
+    c.fillRect(bx,by,bb<0.92?2:3.2,bb<0.92?2:3.2);
+  }
+  for(var dI=0;dI<260;dI++){
+    var dx2=Math.random()*W,dy2=bandY+(Math.random()-0.5)*H*0.075,dw=40+Math.random()*230,dh=3+Math.random()*9;
+    c.fillStyle='rgba(2,2,8,'+(0.10+Math.random()*0.22).toFixed(2)+')';
+    c.beginPath();c.ellipse(dx2,dy2,dw,dh,(Math.random()-0.5)*0.06,0,7);c.fill();
+  }
+  var core=c.createRadialGradient(W*0.335,bandY,0,W*0.335,bandY,W*0.075);
+  core.addColorStop(0,'rgba(255,238,200,0.30)');core.addColorStop(0.5,'rgba(255,214,150,0.10)');core.addColorStop(1,'rgba(0,0,0,0)');
+  c.fillStyle=core;c.fillRect(0,0,W,H);
+  /* one distant spiral galaxy, upper right: a jewel, not a cartoon */
+  (function(){var gx=W*0.80,gy=H*0.24,gr=W*0.020;c.save();c.translate(gx,gy);c.rotate(-0.5);c.scale(1,0.42);
+    for(var aI=0;aI<900;aI++){var arm=aI%2,tt=Math.pow(Math.random(),0.7),ang=arm*Math.PI+tt*4.4,rad=tt*gr;
+      var px2=Math.cos(ang)*rad+(Math.random()-0.5)*gr*0.14,py2=Math.sin(ang)*rad+(Math.random()-0.5)*gr*0.14;
+      c.fillStyle='rgba('+(200+Math.random()*55|0)+','+(195+Math.random()*45|0)+','+(215+Math.random()*40|0)+','+(0.14+Math.random()*0.5).toFixed(2)+')';
+      c.fillRect(px2,py2,1.8,1.8);}
+    var cg=c.createRadialGradient(0,0,0,0,0,gr*0.30);cg.addColorStop(0,'rgba(255,246,220,0.9)');cg.addColorStop(1,'rgba(0,0,0,0)');
+    c.fillStyle=cg;c.beginPath();c.arc(0,0,gr*0.30,0,7);c.fill();c.restore();})();
+  /* star field over everything */
+  for(var stI=0;stI<6000;stI++){
+    var sx=Math.random()*W,sy=Math.random()*H,sb=Math.random();
+    var tint=sb<0.12?'190,210,255':(sb<0.2?'255,230,190':'255,255,255');
+    c.fillStyle='rgba('+tint+','+(0.25+sb*0.75).toFixed(2)+')';
+    var sr=sb<0.94?1.8:(sb<0.99?3:4.4);c.fillRect(sx,sy,sr,sr);
+    if(sb>0.995){c.fillStyle='rgba(255,255,255,0.35)';c.fillRect(sx-5,sy+1,12,1);c.fillRect(sx+1,sy-5,1,12);}
+  }
+  var tex=new THREE.CanvasTexture(s[0]);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;
+  var sky=new THREE.Mesh(new THREE.SphereGeometry(140,48,32),new THREE.MeshBasicMaterial({map:tex,side:THREE.BackSide,depthWrite:false,fog:false}));
+  sky.name='skySphere';scene.add(sky);window.__skySphere=sky;
+  /* 3D star layers for real parallax depth */
+  function starLayer(n,rMin,rMax,size,op){
+    var g2=new THREE.BufferGeometry();var pos=new Float32Array(n*3);
+    for(var i2=0;i2<n;i2++){var th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),rr=rMin+Math.random()*(rMax-rMin);
+      pos[i2*3]=rr*Math.sin(ph)*Math.cos(th);pos[i2*3+1]=rr*Math.cos(ph)*0.7;pos[i2*3+2]=rr*Math.sin(ph)*Math.sin(th);}
+    g2.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    var pts=new THREE.Points(g2,new THREE.PointsMaterial({color:0xffffff,size:size,transparent:true,opacity:op,sizeAttenuation:true,depthWrite:false}));
+    scene.add(pts);return pts;
+  }
+  window.__starLayers=[starLayer(900,40,110,0.55,0.85),starLayer(500,18,38,0.34,0.7),starLayer(160,9,16,0.22,0.55)];
+}
+var skyImg=new Image();
+skyImg.onload=function(){setTimeout(function(){skySphereFrom(skyImg);},350);};
+skyImg.onerror=function(){skySphereFrom(null);};
+skyImg.src='asset-be760e44a3ca.jpg';
+setTimeout(function(){if(!window.__skySphere)skySphereFrom(null);},3500);
+scene.add(new THREE.AmbientLight(0x8890a8,0.5));
+/* metal reflections, generated AFTER first paint so load never blocks on it */
+setTimeout(function(){try{var pmEnv=new THREE.PMREMGenerator(renderer);scene.environment=pmEnv.fromScene(new THREE.RoomEnvironment(),0.06).texture;pmEnv.dispose();}catch(e){}},2600);
+var moonLight=new THREE.DirectionalLight(0xffffff,1.3);moonLight.position.set(6,3,5);scene.add(moonLight);
+var fillLight=new THREE.DirectionalLight(0xdfe8ff,0.32);fillLight.position.set(-3,2,4);scene.add(fillLight);
+var goldLocal=new THREE.PointLight(0xffc84d,1.5,8,1.6);goldLocal.position.set(-1.2,0.4,2.4);scene.add(goldLocal);
+var sunEdge=new THREE.PointLight(0xff7a26,1.5,7,1.5);sunEdge.position.set(-6.5,-3.2,0.5);scene.add(sunEdge);
+/* Sin Luna, sin Sol y sin Tierra de dibujos en la escena: el Webb esta en L2,
+   a 1,5 M km de casa, y lo que tiene detras es el espacio profundo. Las luces
+   (la clave blanca, el relleno frio y el filo ambar) quedan: iluminan la nave
+   sin necesidad de pintar ningun astro de mentira. */
+/* colourful nebula depth — blue, ember orange, red, like the user's own wallpaper sky */
+function nebSprite(rgba,op){var s=cnv(256,256),c=s[1];for(var i=0;i<170;i++){var x=30+Math.random()*196,y=30+Math.random()*196,r=14+Math.random()*66;var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();}var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(s[0]),transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));return sp;}
+var neb1=nebSprite('rgba(64,110,255,0.16)',0.55);neb1.scale.set(52,32,1);neb1.position.set(-17,6,-34);scene.add(neb1);
+var neb2=nebSprite('rgba(255,116,26,0.15)',0.5);neb2.scale.set(42,27,1);neb2.position.set(3,-4,-36);scene.add(neb2);
+var neb3=nebSprite('rgba(255,54,44,0.14)',0.45);neb3.scale.set(44,28,1);neb3.position.set(23,3,-35);scene.add(neb3);
+/* la banda alargada de la galaxia ya no es un plano rectangular pegado detras:
+   vive dentro de la esfera de cielo, a la altura de la nave, sin bordes */
+var dustGeo=new THREE.BufferGeometry();var dustN=260;var dustPos=new Float32Array(dustN*3);
+for(var di=0;di<dustN;di++){dustPos[di*3]=(Math.random()-0.5)*16;dustPos[di*3+1]=(Math.random()-0.5)*9;dustPos[di*3+2]=1+Math.random()*3;}
+dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPos,3));
+var dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xfff2cf,size:0.045,transparent:true,opacity:0.55,map:glowTexture('rgba(255,255,255,1)','rgba(255,255,255,0.3)'),depthWrite:false}));
+scene.add(dust);
+var streakGeo=new THREE.BufferGeometry();var streakN=240;var streakPos=new Float32Array(streakN*6);
+function resetStreak(i,far){var a=Math.random()*Math.PI*2,r=1.2+Math.random()*5.5;var x=Math.cos(a)*r,y=Math.sin(a)*r;var z=far?-30-Math.random()*40:Math.random()*-60+8;streakPos[i*6]=x;streakPos[i*6+1]=y;streakPos[i*6+2]=z;streakPos[i*6+3]=x;streakPos[i*6+4]=y;streakPos[i*6+5]=z-0.6;}
+for(var si=0;si<streakN;si++)resetStreak(si,false);
+streakGeo.setAttribute('position',new THREE.BufferAttribute(streakPos,3));
+var streaks=new THREE.LineSegments(streakGeo,new THREE.LineBasicMaterial({color:0xcfe0ff,transparent:true,opacity:0}));
+scene.add(streaks);
+var goldTex=goldFoilTexture();
+var goldMat=new THREE.MeshStandardMaterial({map:goldTex,color:0xffffff,metalness:0.92,roughness:0.34,envMapIntensity:1.25});
+var goldBright=new THREE.MeshStandardMaterial({map:goldTex,color:0xfff3d0,metalness:0.92,roughness:0.24,envMapIntensity:1.5});
+var hiMat=new THREE.MeshStandardMaterial({map:goldTex,color:0xffffff,metalness:0.9,roughness:0.2,envMapIntensity:1.8,emissive:0xcf8a00,emissiveIntensity:0.85});
+var darkMat=new THREE.MeshStandardMaterial({color:0x2a2f38,metalness:0.6,roughness:0.5,envMapIntensity:0.5});
+var trussMat=new THREE.MeshStandardMaterial({color:0x3a3f47,metalness:0.7,roughness:0.42,envMapIntensity:0.6});
+var silverMat=new THREE.MeshStandardMaterial({color:0xb9bec9,metalness:0.75,roughness:0.35,envMapIntensity:0.8});
+var foilTex=foilTexture();
+var shieldMats=[0,1,2,3,4].map(function(i){return new THREE.MeshStandardMaterial({map:foilTex,color:new THREE.Color().setHSL(0.08,0.05-i*0.008,0.72-i*0.055),metalness:0.85,roughness:0.46,envMapIntensity:0.9,side:THREE.DoubleSide,emissive:0x000000});});
+var webb=new THREE.Group();scene.add(webb);
+var webbProc=new THREE.Group();webb.add(webbProc);
+var mirrorGroup=new THREE.Group();webbProc.add(mirrorGroup);
+var segGeo=new THREE.CylinderGeometry(0.54,0.54,0.09,6);
+var rows=[{y:1.72,n:3},{y:0.86,n:4},{y:0,n:4},{y:-0.86,n:4},{y:-1.72,n:3}];
+var segments=[];var idx=0;
+rows.forEach(function(row){for(var i=0;i<row.n;i++){var x=(i-(row.n-1)/2)*0.98;var m=new THREE.Mesh(segGeo,idx%3===0?goldBright:goldMat);m.rotation.x=Math.PI/2;m.rotation.z=Math.PI/6;var deployed=new THREE.Vector3(x,row.y,0);var folded=new THREE.Vector3(x*0.38,row.y*0.38,0.22+(idx%3)*0.09);var dir=deployed.clone();if(dir.lengthSq()<0.01)dir.set(0.3,0.3,0);dir.normalize();m.userData={deployed:deployed,folded:folded,dir:dir,phase:idx*0.37,num:idx+1,origMat:m.material};m.position.copy(folded);mirrorGroup.add(m);segments.push(m);idx++;}});
+var back=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.55,0.22,6),darkMat);back.rotation.x=Math.PI/2;back.rotation.z=Math.PI/6;back.position.z=-0.22;mirrorGroup.add(back);
+function beam(p1,p2,r,mat){var d=p2.clone().sub(p1);var len=d.length();var b=new THREE.Mesh(new THREE.CylinderGeometry(r,r,len,8),mat);b.position.copy(p1).addScaledVector(d,0.5);b.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return b;}
+var truss=new THREE.Group();mirrorGroup.add(truss);
+[[-1.5,1.5],[1.5,1.5],[-1.5,-1.5],[1.5,-1.5]].forEach(function(cn){truss.add(beam(new THREE.Vector3(cn[0],cn[1],-0.3),new THREE.Vector3(cn[0]*0.82,cn[1]*0.82,-1.25),0.045,trussMat));});
+truss.add(beam(new THREE.Vector3(-1.23,1.23,-1.25),new THREE.Vector3(1.23,-1.23,-1.25),0.04,trussMat));
+truss.add(beam(new THREE.Vector3(-1.23,-1.23,-1.25),new THREE.Vector3(1.23,1.23,-1.25),0.04,trussMat));
+truss.add(beam(new THREE.Vector3(-1.5,1.5,-0.3),new THREE.Vector3(1.5,1.5,-0.3),0.04,trussMat));
+truss.add(beam(new THREE.Vector3(-1.5,-1.5,-0.3),new THREE.Vector3(1.5,-1.5,-0.3),0.04,trussMat));
+var mast=new THREE.Mesh(new THREE.CylinderGeometry(0.022,0.022,1.15,6),silverMat);mast.position.set(0.35,2.6,-0.7);mirrorGroup.add(mast);
+var mastBar=new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.018,0.55,6),silverMat);mastBar.rotation.z=Math.PI/2;mastBar.position.set(0.35,3.12,-0.7);mirrorGroup.add(mastBar);
+var tripod=new THREE.Group();mirrorGroup.add(tripod);
+var sec=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.07,6),goldBright);sec.rotation.x=Math.PI/2;sec.position.z=2.0;tripod.add(sec);
+for(var a=0;a<3;a++){var ang=a/3*Math.PI*2+0.5;tripod.add(beam(new THREE.Vector3(Math.cos(ang)*1.55,Math.sin(ang)*1.55,0.05),new THREE.Vector3(0,0,1.95),0.035,darkMat));}
+var bus=new THREE.Mesh(new THREE.BoxGeometry(1.15,0.85,0.8),silverMat);bus.position.set(0,-0.4,-0.85);webbProc.add(bus);
+var busDetail=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.4,0.5),darkMat);busDetail.position.set(0,-1.05,-0.85);webbProc.add(busDetail);
+var dish=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.12,0.3,20),silverMat);dish.position.set(0.85,-0.9,-0.8);dish.rotation.z=0.7;webbProc.add(dish);
+var shieldGroup=new THREE.Group();webbProc.add(shieldGroup);
+var kite=new THREE.Shape();kite.moveTo(0,2.1);kite.lineTo(3.1,0.5);kite.lineTo(1.4,-1.7);kite.lineTo(0,-2.4);kite.lineTo(-1.4,-1.7);kite.lineTo(-3.1,0.5);kite.closePath();
+var kiteGeo=new THREE.ShapeGeometry(kite);
+var shields=[];
+for(var li=0;li<5;li++){var sh=new THREE.Mesh(kiteGeo,shieldMats[li]);sh.position.set(0,-1.15-li*0.05,-0.75-li*0.09);sh.rotation.x=1.15;sh.scale.setScalar(0.28);sh.userData={layer:li+1};shieldGroup.add(sh);shields.push(sh);}
+webb.position.set(-1.15,-0.25,0);webb.rotation.set(0.06,0.38,0.02);
+/* ===== LA NAVE DE VERDAD: modelo 3D oficial de la NASA (dominio publico) =====
+   Descargado de NASA-3D-Resources («James Webb (B)»), sin compresion Draco para
+   cargarlo con el GLTFLoader clasico. Viene como UNA malla con 36 grupos de
+   material: aqui se separa en 36 piezas, una por material, para poder
+   resaltarlas y desarmar la nave pieza a pieza. Sus materiales llegan planos
+   (metalness 0): se les devuelve el metal — oro, Kapton, plata — en upgradeMaterial. */
+var webbReal=new THREE.Group();webbReal.visible=false;webb.add(webbReal);
+var poseGroup=new THREE.Group();webbReal.add(poseGroup);
+var centerGroup=new THREE.Group();poseGroup.add(centerGroup);
+var realParts=[],realActive=false;
+var CATINFO={
+ espejo:{t:'Espejo primario',d:'18 segmentos de berilio bañados en oro: solo 48,2 g de oro en todo el espejo. En el modelo oficial de la NASA son estas piezas doradas, con metal y reflejo de verdad.'},
+ parasol:{t:'Escudo termico · 5 capas',d:'Kapton del tamano de una pista de tenis (21,2 x 14,2 m). En el modelo real se distinguen las capas plateadas y la cara purpura inferior: +85 C fuera, -223 C dentro.'},
+ instrumentos:{t:'Instrumentos · el bus',d:'NIRCam, NIRSpec, FGS/NIRISS y MIRI, que trabaja a -266 C. En el modelo de la NASA es el bloque plateado que cuelga bajo el espejo.'},
+ panel:{t:'Panel solar',d:'Toda la energia del Webb sale de ahi: unos 2 kW, menos que un secador de pelo, para un observatorio de 6,5 metros.'},
+ estructura:{t:'Estructura',d:'El armazon que lo sostiene todo, pieza a pieza tal como volo en el Ariane 5 el 25 de diciembre de 2021.'}};
+function partCategory(name){name=(name||'').toLowerCase();
+ if(name.indexOf('gold')>-1||name.indexOf('topreflector')>-1||name.indexOf('mirror')>-1)return 'espejo';
+ if(name.indexOf('foil')>-1||name.indexOf('purpley')>-1)return 'parasol';
+ if(name.indexOf('solarpanel')>-1)return 'panel';
+ if(name.indexOf('silver')>-1||name.indexOf('instrument')>-1||name.indexOf('bronze')>-1)return 'instrumentos';
+ return 'estructura';}
+function upgradeMaterial(m,cat){if(!m)return m;m=m.clone();
+ if(cat==='espejo'){m.metalness=1.0;m.roughness=0.26;m.envMapIntensity=1.55;if(m.color&&m.color.r<0.42)m.color.setRGB(0.85,0.62,0.18);}
+ else if(cat==='parasol'){m.metalness=0.92;m.roughness=0.42;m.envMapIntensity=1.15;}
+ else if(cat==='panel'){m.metalness=0.55;m.roughness=0.3;m.envMapIntensity=1.3;}
+ else if(cat==='instrumentos'){m.metalness=0.9;m.roughness=0.38;m.envMapIntensity=1.1;}
+ else{m.metalness=0.55;m.roughness=0.52;m.envMapIntensity=0.8;}
+ m.needsUpdate=true;return m;}
+function loadRealModel(){
+ new THREE.GLTFLoader().load('jwst-nasa.glb',function(gltf){
+  var src=gltf.scene;
+  /* measure the box from the vertices that are actually drawn (the quantized
+     attribute space), not from accessor metadata — the two disagree and the
+     ship came out ten times too small */
+  var gmn=[1e9,1e9,1e9],gmx=[-1e9,-1e9,-1e9];
+  src.traverse(function(o){if(!o.isMesh)return;var pa=o.geometry.attributes.position;for(var vi2=0;vi2<pa.count;vi2++){var ax=pa.getX(vi2),ay=pa.getY(vi2),az=pa.getZ(vi2);if(ax<gmn[0])gmn[0]=ax;if(ay<gmn[1])gmn[1]=ay;if(az<gmn[2])gmn[2]=az;if(ax>gmx[0])gmx[0]=ax;if(ay>gmx[1])gmx[1]=ay;if(az>gmx[2])gmx[2]=az;}});
+  var center=new THREE.Vector3((gmn[0]+gmx[0])/2,(gmn[1]+gmx[1])/2,(gmn[2]+gmx[2])/2);
+  var size=new THREE.Vector3(gmx[0]-gmn[0],gmx[1]-gmn[1],gmx[2]-gmn[2]);
+  var sc=5.9/Math.max(size.x,size.y,size.z);
+  src.traverse(function(o){
+   if(!o.isMesh)return;
+   var geo=o.geometry;var groups=(geo.groups&&geo.groups.length)?geo.groups:[{start:0,count:geo.index?geo.index.count:geo.attributes.position.count,materialIndex:0}];
+   var mats=Array.isArray(o.material)?o.material:[o.material];
+   var posAttr=geo.attributes.position;
+   groups.forEach(function(gr){
+    var mat=mats[gr.materialIndex||0]||mats[0];var cat=partCategory(mat&&mat.name);
+    var g2=new THREE.BufferGeometry();
+    for(var an in geo.attributes)g2.setAttribute(an,geo.attributes[an]);
+    var sl=null;
+    if(geo.index){sl=geo.index.array.slice(gr.start,gr.start+gr.count);g2.setIndex(new THREE.BufferAttribute(sl,1));}
+    /* this part's own centre, from its index slice only */
+    var mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9],cnt=sl?sl.length:posAttr.count;
+    for(var vi=0;vi<cnt;vi++){var vx=sl?sl[vi]:vi;var px2=posAttr.getX(vx),py2=posAttr.getY(vx),pz2=posAttr.getZ(vx);if(px2<mn[0])mn[0]=px2;if(py2<mn[1])mn[1]=py2;if(pz2<mn[2])mn[2]=pz2;if(px2>mx[0])mx[0]=px2;if(py2>mx[1])mx[1]=py2;if(pz2>mx[2])mx[2]=pz2;}
+    var ctr=new THREE.Vector3((mn[0]+mx[0])/2,(mn[1]+mx[1])/2,(mn[2]+mx[2])/2);
+    var rad=Math.max(mx[0]-mn[0],mx[1]-mn[1],mx[2]-mn[2])/2+0.01;
+    g2.boundingSphere=new THREE.Sphere(ctr,rad);
+    var part=new THREE.Mesh(g2,upgradeMaterial(mat,cat));
+    part.frustumCulled=false;part.userData.cat=cat;part.userData.matName=mat?mat.name:'';part.userData.center=ctr;
+    centerGroup.add(part);realParts.push(part);
+   });
+  });
+  centerGroup.scale.setScalar(sc);
+  centerGroup.position.set(-center.x*sc,-center.y*sc,-center.z*sc);
+  var whole=new THREE.Box3();
+  realParts.forEach(function(p){whole.expandByPoint(p.userData.center);});
+  var wc=whole.getCenter(new THREE.Vector3());
+  realParts.forEach(function(p){var d=p.userData.center.clone().sub(wc);if(d.lengthSq()<0.04)d.set(0,1,0);d.normalize();p.userData.dir=d;});
+  realActive=true;webbReal.visible=true;webbProc.visible=false;
+  hint.innerHTML='<b>Esta es la nave de verdad:</b> el modelo 3D oficial de la NASA. <b>Pincha una pieza</b> para resaltarla, <b>Desarmar</b> para separarla pieza a pieza, <b>Pilotar</b> para viajar a un objetivo.';
+ },undefined,function(){realActive=false;webbReal.visible=false;webbProc.visible=true;});
+}
+if(document.readyState==='complete')setTimeout(loadRealModel,900);
+else window.addEventListener('load',function(){setTimeout(loadRealModel,900);});
+var destGroup=new THREE.Group();destGroup.visible=false;destGroup.position.set(2.6,0.5,-7.5);scene.add(destGroup);
+var destPlaneMat=new THREE.MeshBasicMaterial({transparent:true,side:THREE.DoubleSide,depthWrite:false});
+var destPlane=new THREE.Mesh(new THREE.PlaneGeometry(7.5,4.7),destPlaneMat);destGroup.add(destPlane);
+var destPlanetMat=new THREE.MeshStandardMaterial({map:planetTexture(),roughness:0.8,metalness:0,envMapIntensity:0.15});
+var destPlanet=new THREE.Mesh(new THREE.SphereGeometry(1.5,48,32),destPlanetMat);destPlanet.visible=false;destGroup.add(destPlanet);
+var destGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture('rgba(255,255,255,0.5)','rgba(255,255,255,0.14)'),transparent:true,depthWrite:false}));
+destGlow.scale.set(9,9,1);destGroup.add(destGlow);
+var DEST={
+ orion:{name:'◆ Nebulosa de Orión',dist:1344,img:'asset-630d1d7f55e4.jpg',tex:function(){return nebulaTexture('rgba(255,110,190,','rgba(190,80,220,','rgba(255,160,120,');},tint:'radial-gradient(ellipse at 70% 40%,rgba(190,60,160,.20),transparent 60%)',fact:'Una cuna de estrellas a 1.344 años luz: gas que brilla porque las estrellas jóvenes que nacen dentro lo ionizan. El Webb la atraviesa con su infrarrojo y ve los discos donde se están formando planetas.'},
+ pilares:{name:'▲ Pilares de la Creación',dist:6500,img:'asset-9ace065cabf2.jpg',tex:function(){return pillarsTexture();},tint:'radial-gradient(ellipse at 70% 40%,rgba(200,140,60,.16),transparent 60%)',fact:'Columnas de gas y polvo de la nebulosa del Águila (M16), de unos 4–5 años luz de altura. El Webb los fotografió en 2022 en infrarrojo y reveló miles de estrellas que el Hubble no podía ver a través del polvo.'},
+ kepler:{name:'● Kepler-186f',dist:582,planet:true,tint:'radial-gradient(ellipse at 70% 40%,rgba(220,120,60,.16),transparent 60%)',fact:'El primer planeta del tamaño de la Tierra encontrado en la zona habitable de otra estrella, a 582 años luz, en Cisne. Orbita una enana roja: su año dura 130 días y recibe de su estrella un tercio de la luz que la Tierra recibe del Sol.'},
+ profundo:{name:'■ Campo ultraprofundo',dist:13000000000,img:'asset-6ca765f9dc01.jpg',tex:function(){return galaxyTexture();},tint:'radial-gradient(ellipse at 70% 40%,rgba(120,140,255,.16),transparent 60%)',fact:'En un parche de cielo del tamaño de un grano de arena a un brazo de distancia hay unas 10.000 galaxias. La luz de las más lejanas salió hace 13.000 millones de años: mirarlas es mirar el universo cuando era un niño.'}
+};
+Object.keys(DEST).forEach(function(k){var d=DEST[k];if(d.img){texLoader.load(d.img,function(tx){tx.encoding=THREE.sRGBEncoding;tx.anisotropy=maxAniso;d._tex=tx;},undefined,function(){});}});
+var deploy=0,deployTarget=0,explode=0,explodeTarget=0;
+var velY=0,velX=0,dragging=false,lastX=0,lastY=0,downX=0,downY=0,downT=0,spin=false,shake=0,pushGlow=0;
+var parX=0,parY=0,lookX=0.5,lookGoal=0.5,baseLook=0.5,dolly=8.2,dollyTarget=8.2;
+var flying=false,warp=0,warpTarget=null,arrived=null,speedShow=0;
+var steerX=0,steerY=0,keys={};
+var focusMode=null,selectedSeg=null;
+var stDeploy=document.getElementById('stDeploy'),stMirror=document.getElementById('stMirror');
+var btnDeploy=document.getElementById('btnDeploy'),btnExplode=document.getElementById('btnExplode'),btnFly=document.getElementById('btnFly');
+var hud=document.getElementById('hud'),hudTgt=document.getElementById('hudTgt'),hudDist=document.getElementById('hudDist'),hudSpeed=document.getElementById('hudSpeed'),hudMode=document.getElementById('hudMode'),hudBar=document.getElementById('hudBar');
+var targetsBar=document.getElementById('targets'),destTint=document.getElementById('destTint'),hint=document.getElementById('hint');
+function fmt(n){if(n>=1e9)return (n/1e9).toFixed(2).replace('.',',')+' mil M';if(n>=1000)return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');return Math.max(0,Math.round(n)).toString();}
+function setDeployUI(){stDeploy.textContent=deployTarget===1?(explodeTarget===1?'Desarmado':'Desplegándose…'):'Plegado';btnDeploy.innerHTML=deployTarget===1?'<span class="ico">⬢</span> Plegar':'<span class="ico">⬢</span> Desplegar';}
+function clearSelection(){if(selectedSeg){selectedSeg.material=selectedSeg.userData.origMat;selectedSeg=null;}shieldMats.forEach(function(m){m.emissive.setHex(0x000000);});clearPart();}
+var selectedPart=null,highlighted=[];
+function restorePart(p){if(p&&p.material&&p.material.emissive)p.material.emissive.setHex(p.userData.em0||0x000000);}
+function clearPart(){restorePart(selectedPart);selectedPart=null;highlighted.forEach(restorePart);highlighted=[];}
+function markPart(p){if(p.material&&p.material.emissive){if(p.userData.em0===undefined)p.userData.em0=p.material.emissive.getHex();p.material.emissive.setHex(0xc07f00);}}
+function selectPart(part){clearSelection();markPart(part);selectedPart=part;var info=CATINFO[part.userData.cat]||CATINFO.estructura;if(deployTarget===0){deployTarget=1;setDeployUI();}hint.innerHTML='<b>'+info.t+' — resaltado en la nave real.</b> '+info.d;}
+function highlightCat(cat){clearSelection();realParts.forEach(function(p){if(p.userData.cat===cat){markPart(p);highlighted.push(p);}});var info=CATINFO[cat];if(info){if(deployTarget===0){deployTarget=1;setDeployUI();}hint.innerHTML='<b>'+info.t+' — resaltado en la nave real.</b> '+info.d;}}
+/* ---- pinch & travel: Moon / Earth / parts ---- */
+var panelToggles={};
+function selectSegment(mesh){clearSelection();selectedSeg=mesh;mesh.material=hiMat;if(deployTarget===0){deployTarget=1;setDeployUI();}stMirror.textContent='Espejo · segmento '+mesh.userData.num+' de 18 · resaltado';hint.innerHTML='<b>Segmento '+mesh.userData.num+' de 18 — resaltado en oro vivo.</b> Berilio pulido con una capa de oro de 100 nanómetros: más fina que un pelo. Cada segmento se mueve con 7 actuadores, con precisión de millonésimas de milímetro.';}
+function selectShield(mesh){clearSelection();shieldMats[mesh.userData.layer-1].emissive.setHex(0x8a6a1a);if(deployTarget===0){deployTarget=1;setDeployUI();}hint.innerHTML='<b>Parasol · capa '+mesh.userData.layer+' de 5 — resaltada.</b> Kapton aluminizado. Entre la capa que mira al Sol (+85 °C) y la que mira al espacio (−223 °C) hay unos 300 °C de diferencia en el grosor de una cometa.';}
+var raycaster=new THREE.Raycaster();var ndc=new THREE.Vector2();
+function pickAt(cx,cy){var r=canvas.getBoundingClientRect();ndc.x=((cx-r.left)/r.width)*2-1;ndc.y=-((cy-r.top)/r.height)*2+1;raycaster.setFromCamera(ndc,camera);
+  var hits;
+  if(webbReal.visible&&realParts.length){hits=raycaster.intersectObjects(realParts,false);if(hits.length){selectPart(hits[0].object);return true;}return false;}
+  hits=raycaster.intersectObjects(segments,false);if(hits.length){selectSegment(hits[0].object);return true;}
+  hits=raycaster.intersectObjects(shields,false);if(hits.length){selectShield(hits[0].object);return true;}
+  hits=raycaster.intersectObjects([bus,busDetail,dish],false);if(hits.length){clearSelection();hint.innerHTML='<b>El bus del Webb — resaltado.</b> Ahí dentro van los instrumentos: NIRCam, NIRSpec, FGS/NIRISS y MIRI, que trabaja a −266 °C, el objeto más frío jamás puesto en el espacio.';return true;}
+  return false;}
+canvas.addEventListener('pointerdown',function(e){if(openPanelId){closeAllPanels();return;}dragging=true;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;downT=performance.now();try{canvas.setPointerCapture(e.pointerId);}catch(err){}});
+canvas.addEventListener('pointermove',function(e){if(!dragging){parX=(e.clientX/window.innerWidth-0.5);parY=(e.clientY/window.innerHeight-0.5);return;}
+  var dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;
+  if(flying){steerX=Math.max(-1,Math.min(1,steerX+dx*0.006));steerY=Math.max(-1,Math.min(1,steerY-dy*0.006));}
+  else{velY=dx*0.005;velX=dy*0.005;webb.rotation.y+=velY;webb.rotation.x+=velX;}});
+function endDrag(e){if(dragging&&e&&e.clientX!==undefined){var moved=Math.hypot(e.clientX-downX,e.clientY-downY);if(moved<7&&performance.now()-downT<450){if(flying){steerX=Math.max(-1,Math.min(1,(e.clientX/window.innerWidth-0.5)*2));steerY=Math.max(-1,Math.min(1,-(e.clientY/window.innerHeight-0.5)*2));hint.innerHTML='<b>Apuntando donde has tocado.</b> La nave vira hacia ese punto: el Webb no dispara, mira — y mirar, aquí, es viajar.';}else pickAt(e.clientX,e.clientY);}}dragging=false;}
+canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',function(){dragging=false;});
+canvas.addEventListener('dblclick',function(){doPush();});
+canvas.addEventListener('wheel',function(e){e.preventDefault();dollyTarget=Math.max(5.2,Math.min(12.5,dollyTarget+e.deltaY*0.008));},{passive:false});
+window.addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=true;});
+window.addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;});
+function doPush(){velY+=(Math.random()>0.5?1:-1)*0.16;velX+=0.07;shake=reduced?0:0.5;pushGlow=1;if(explodeTarget===0&&deployTarget===0){deployTarget=1;setDeployUI();}}
+btnDeploy.addEventListener('click',function(){deployTarget=deployTarget===1?0:1;if(deployTarget===1)explodeTarget=0,btnExplode.innerHTML='<span class="ico">✦</span> Desarmar';setDeployUI();});
+btnExplode.addEventListener('click',function(){if(deployTarget===0){deployTarget=1;}explodeTarget=explodeTarget===1?0:1;this.innerHTML=explodeTarget===1?'<span class="ico">⬢</span> Recomponer':'<span class="ico">✦</span> Desarmar';setDeployUI();stMirror.textContent=explodeTarget===1?'Espejo · segmentos separados':'Espejo · 18 segmentos';});
+document.getElementById('btnPush').addEventListener('click',doPush);
+document.getElementById('btnZoomIn').addEventListener('click',function(){dollyTarget=Math.max(5.2,dollyTarget-1.1);});
+document.getElementById('btnZoomOut').addEventListener('click',function(){dollyTarget=Math.min(12.5,dollyTarget+1.1);});
+document.getElementById('btnReset').addEventListener('click',function(){closeAllPanels();velX=velY=0;steerX=steerY=0;focusMode=null;clearSelection();lookGoal=baseLook;webb.rotation.set(0.06,0.38,0.02);dollyTarget=camera.aspect<0.8?10.4:8.2;hint.innerHTML='<b>Arrastra el Webb</b> para girarlo · <b>Pincha una pieza</b> para resaltarla · <b>Pilotar</b> para viajar a un objetivo';});
+btnFly.addEventListener('click',function(){
+  flying=!flying;this.setAttribute('aria-pressed',flying?'true':'false');
+  this.innerHTML=flying?'<span class="ico">■</span> Parar':'<span class="ico">▶</span> Pilotar';
+  hud.classList.toggle('on',flying);targetsBar.classList.toggle('on',flying);
+  if(flying){if(deployTarget===0){deployTarget=1;setDeployUI();}hint.innerHTML='<b>Pilotas tú:</b> arrastra para virar · toca un punto del cielo para apuntar a él · <b>W A S D</b> en el teclado · elige un <b>objetivo</b> y la nave salta hasta él';hudMode.textContent='Vuelo libre';}
+  else{warpTarget=null;hint.innerHTML='<b>Arrastra el Webb</b> para girarlo · <b>Pincha una pieza</b> para resaltarla · <b>Pilotar</b> para viajar a un objetivo';}
+});
+var tgtBtns=targetsBar.querySelectorAll('button');
+function travelTo(key){var d=DEST[key];if(!d)return;if(!flying)btnFly.click();arrived=null;destGroup.visible=false;destTint.style.opacity=0;warpTarget={key:key,data:d,t:0,from:d.dist};for(var i=0;i<tgtBtns.length;i++)tgtBtns[i].setAttribute('aria-pressed',tgtBtns[i].getAttribute('data-tgt')===key?'true':'false');hudTgt.textContent=d.name+' — saltando…';hudMode.textContent='Salto espacio-temporal';}
+for(var tb=0;tb<tgtBtns.length;tb++){tgtBtns[tb].addEventListener('click',function(){travelTo(this.getAttribute('data-tgt'));});}
+function arrive(){var d=warpTarget.data;arrived=warpTarget.key;warpTarget=null;destPlanet.visible=!!d.planet;destPlane.visible=!d.planet;if(!d.planet){if(destPlaneMat.map)destPlaneMat.map.dispose();destPlaneMat.map=d._tex||d.tex();destPlaneMat.needsUpdate=true;}destGroup.visible=true;destGroup.scale.setScalar(0.6);destTint.style.background=d.tint;destTint.style.opacity=1;hudTgt.textContent=d.name+' — objetivo alcanzado';hudDist.textContent='0';hudMode.textContent='En órbita del objetivo';hudBar.style.width='100%';hint.innerHTML='<b>'+d.name.replace(/^[◆▲●■]\s*/,'')+':</b> '+d.fact;}
+/* wormhole: the ship fires through it */
+var wormEl=document.getElementById('wormhole');
+function fireWormhole(){wormEl.classList.remove('on');void wormEl.offsetWidth;wormEl.classList.add('on');shake=reduced?0:0.9;setTimeout(function(){travelTo('profundo');},reduced?60:650);}
+document.getElementById('btnWorm').addEventListener('click',fireWormhole);
+window.__fireWormhole=fireWormhole;
+window.__travelTo=travelTo;
+document.getElementById('hsMirror').addEventListener('click',function(){if(deployTarget===0){deployTarget=1;setDeployUI();}if(webbReal.visible){highlightCat('espejo');}else{selectSegment(segments[9]);}panelToggles.panelWebb(true);});
+[['lbMirror','espejo'],['lbShield','parasol'],['lbInst','instrumentos']].forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.addEventListener('click',function(){if(webbReal.visible){highlightCat(pair[1]);panelToggles.panelWebb(true);}else if(pair[1]==='espejo'){selectSegment(segments[9]);panelToggles.panelWebb(true);}else if(pair[1]==='parasol'){selectShield(shields[2]);panelToggles.panelWebb(true);}else{panelToggles.panelWebb(true);}});});
+var flightWarp=0,openPanelId=null,savedView=null,panelTimer=null;
+function flyToRoom(panelId){heroEl.setAttribute('data-flight',panelId);
+  if(!savedView)savedView={dolly:dollyTarget,look:lookGoal};
+  flightWarp=reduced?0:1;shake=reduced?0:0.35;
+  if(panelId==='panelWebb'){dollyTarget=camera.aspect<0.8?8.6:6.0;lookGoal=camera.aspect<0.8?0:-1.05;velY+=0.045;}
+  else{dollyTarget=camera.aspect<0.8?10.2:9.6;lookGoal=camera.aspect<0.8?0:1.05;velY-=0.045;}
+  hint.classList.add('dim');
+}
+function flyBackHome(){heroEl.setAttribute('data-flight','home');
+  flightWarp=reduced?0:0.85;shake=reduced?0:0.25;
+  if(savedView){dollyTarget=savedView.dolly;lookGoal=savedView.look;savedView=null;}
+  else{dollyTarget=camera.aspect<0.8?10.4:8.2;lookGoal=baseLook;}
+  hint.classList.remove('dim');
+}
+function bindPanel(btnId,panelId,hiddenClass){var b=document.getElementById(btnId),p=document.getElementById(panelId);
+  function toggle(force){var open=force!==undefined?force:p.classList.contains(hiddenClass);
+    if(panelTimer){clearTimeout(panelTimer);panelTimer=null;}
+    if(open){
+      if(openPanelId&&openPanelId!==panelId){var other=document.getElementById(openPanelId);other.classList.add(openPanelId==='panelWebb'?'hiddenL':'hiddenR','off');}
+      openPanelId=panelId;p.classList.remove('off');flyToRoom(panelId);
+      b.setAttribute('aria-expanded','true');
+      var show=function(){p.classList.remove(hiddenClass);var bk=p.querySelector('.backbtn');if(bk&&window.innerWidth>760)bk.focus({preventScroll:true});};
+      if(reduced)show();else panelTimer=setTimeout(show,620);
+    }else{
+      p.classList.add(hiddenClass);b.setAttribute('aria-expanded','false');
+      panelTimer=setTimeout(function(){if(openPanelId!==panelId)p.classList.add('off');},580);
+      if(openPanelId===panelId){openPanelId=null;flyBackHome();}
+    }}
+  b.addEventListener('click',function(){toggle();});panelToggles[panelId]=toggle;return toggle;}
+function closeAllPanels(){if(openPanelId&&panelToggles[openPanelId])panelToggles[openPanelId](false);}
+window.__closePanels=closeAllPanels;
+window.addEventListener('keydown',function(e){if(e.key==='Escape')closeAllPanels();});
+bindPanel('btnPanelWebb','panelWebb','hiddenL');
+bindPanel('btnPanelMoon','panelTargets','hiddenR');
+window.__openTargets=function(){panelToggles.panelTargets(true);};
+Array.prototype.forEach.call(document.querySelectorAll('[data-close]'),function(btn){btn.addEventListener('click',function(){var t=panelToggles[btn.getAttribute('data-close')];if(t)t(false);});});
+var intro=document.getElementById('intro'),introVideo=document.getElementById('introVideo'),introDone=false;
+var heroStill=document.getElementById('herostill'),revealStart=-1;
+function endIntro(){if(introDone)return;introDone=true;deployTarget=1;setDeployUI();heroStill.style.opacity='1';intro.classList.add('done');revealStart=clock.elapsedTime;setTimeout(function(){heroStill.style.opacity='0';},500);setTimeout(function(){intro.style.display='none';if(introVideo)introVideo.pause();},1100);}
+if(reduced){intro.style.display='none';introDone=true;}
+else{introVideo.addEventListener('ended',endIntro);introVideo.addEventListener('error',endIntro);intro.addEventListener('pointerdown',function(e){if(e.target.id!=='btnSkip'){var pp=introVideo.play();if(pp&&pp.catch)pp.catch(function(){endIntro();});}});document.getElementById('btnSkip').addEventListener('click',endIntro);setTimeout(endIntro,11500);var pr=introVideo.play();if(pr&&pr.catch)pr.catch(function(){});}
+var baseWebbX=0.15,baseWebbS=1,matchX=0.3;
+function resize(){var w=heroEl.clientWidth||window.innerWidth,h=heroEl.clientHeight||window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
+  camera.fov=camera.aspect<0.8?64:(camera.aspect<1.2?52:42);
+  if(camera.aspect<0.8){if(!focusMode&&!openPanelId)dollyTarget=10.4;baseWebbX=0;baseWebbS=0.92;matchX=0.1;webb.position.x=baseWebbX;webb.scale.setScalar(baseWebbS);destGroup.position.set(0.9,1.5,-8);baseLook=0;if(!focusMode&&!openPanelId)lookGoal=0;}
+  else{if(!focusMode&&!openPanelId)dollyTarget=8.2;baseWebbX=0.15;baseWebbS=1.02;matchX=0.3;webb.position.x=baseWebbX;webb.scale.setScalar(baseWebbS);destGroup.position.set(2.6,0.5,-7.5);baseLook=0.1;if(!focusMode&&!openPanelId)lookGoal=0.1;}
+  lookX=lookGoal;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);resize();dolly=dollyTarget;
+var clock=new THREE.Clock();
+var heroVisible=true,fpsAcc=0,fpsN=0,fpsT=0;
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){heroVisible=es[0].isIntersecting;if(heroVisible)clock.getDelta();},{threshold:0.02}).observe(heroEl);}
+function frame(){
+  requestAnimationFrame(frame);
+  if(!heroVisible||document.hidden||!introDone)return;
+  try{
+    var dt=Math.min(clock.getDelta(),0.05);var t=clock.elapsedTime;
+    deploy+=(deployTarget-deploy)*Math.min(1,dt*2.2);
+    explode+=(explodeTarget-explode)*Math.min(1,dt*2.6);
+    if(Math.abs(deployTarget-deploy)<0.02&&deployTarget===1&&explodeTarget===0)stDeploy.textContent='Desplegado';
+    var ease=deploy*deploy*(3-2*deploy);
+    if(webbReal.visible){
+      /* real NASA model: deploy = stowed tilt swings into its working pose; explode = the 36 parts separate */
+      poseGroup.rotation.z=(1-ease)*0.8;poseGroup.rotation.x=(1-ease)*0.45;poseGroup.position.y=(1-ease)*-0.4;
+      for(var pi=0;pi<realParts.length;pi++){var pp=realParts[pi];var dd=pp.userData.dir;if(!dd)continue;var kk=explode*(pp.userData.cat==='espejo'?3.0:(pp.userData.cat==='parasol'?2.2:1.8));pp.position.set(dd.x*kk,dd.y*kk,dd.z*kk);}
+    }else{
+    segments.forEach(function(m){var p=m.userData.folded.clone().lerp(m.userData.deployed,ease);p.add(m.userData.dir.clone().multiplyScalar(explode*1.5));p.z+=Math.sin(t*1.4+m.userData.phase)*0.02*(0.4+explode);m.position.copy(p);m.rotation.z=Math.PI/6+(1-ease)*0.9+explode*Math.sin(m.userData.phase)*0.5;});
+    back.scale.set(0.42+0.58*ease,0.42+0.58*ease,1);
+    shields.forEach(function(sh,i){var s=0.28+0.72*ease;s*=1+explode*0.12*i*0.2;sh.scale.set(s,s*(0.9+0.1*ease),1);sh.position.y=-1.15-i*0.05-explode*i*0.12;});
+    tripod.scale.set(0.45+0.55*ease,0.45+0.55*ease,0.15+0.85*ease);tripod.position.z=(1-ease)*-0.4;
+    bus.position.y=-0.4-explode*0.5;busDetail.position.y=-1.05-explode*0.7;
+    }
+    var warpNow=0;
+    if(warpTarget){warpTarget.t+=dt/(reduced?0.8:3.8);var wt=Math.min(1,warpTarget.t);warpNow=wt*wt;var remain=warpTarget.from*(1-wt)*(1-wt);hudDist.textContent=fmt(remain);hudBar.style.width=(wt*100).toFixed(1)+'%';speedShow=warpNow*299792;if(wt>=1)arrive();}
+    else if(flying){speedShow=keys['w']||keys['arrowup']?920:140;if(!arrived){hudDist.textContent='—';}}
+    else speedShow*=0.9;
+    warp+=(warpNow-warp)*Math.min(1,dt*3);
+    flightWarp*=Math.pow(0.22,dt);
+    var effWarp=Math.max(warp,flightWarp*0.6);
+    if(flying&&!warpTarget){
+      if(keys['a']||keys['arrowleft'])steerX=Math.max(-1,steerX-dt*1.6);
+      if(keys['d']||keys['arrowright'])steerX=Math.min(1,steerX+dt*1.6);
+      if(keys['w']||keys['arrowup'])steerY=Math.min(1,steerY+dt*1.6);
+      if(keys['s']||keys['arrowdown'])steerY=Math.max(-1,steerY-dt*1.6);
+      if(!dragging){steerX*=0.985;steerY*=0.985;}
+      webb.position.x+=((baseWebbX+steerX*2.4)-webb.position.x)*Math.min(1,dt*3);
+      webb.position.y+=((-0.25+steerY*1.5)-webb.position.y)*Math.min(1,dt*3);
+      webb.rotation.z+=((-steerX*0.55)-webb.rotation.z)*Math.min(1,dt*4);
+      webb.rotation.y+=((0.38+steerX*0.5)-webb.rotation.y)*Math.min(1,dt*3);
+    }
+    if(!dragging&&!flying){webb.rotation.y+=velY;webb.rotation.x+=velX;velY*=0.94;velX*=0.94;if(spin&&!reduced)webb.rotation.y+=dt*0.35;if(!reduced){webb.rotation.y+=Math.sin(t*0.3)*0.0006;webb.position.y=-0.25+Math.sin(t*0.7)*0.07;}}
+    var rp=revealStart<0?1:Math.min(1,(t-revealStart)/3.4);var rpe=rp*rp*(3-2*rp);
+    if(rp<1&&!flying){webb.position.x=matchX+(baseWebbX-matchX)*rpe;webb.position.y=-0.3+0.05*rpe+Math.sin(t*0.7)*0.07*rpe;webb.scale.setScalar(baseWebbS*(1.22-0.22*rpe));}
+    webb.rotation.x=Math.max(-1.1,Math.min(1.1,webb.rotation.x));
+    if(flying)hudSpeed.textContent=(speedShow>=1000?fmt(Math.round(speedShow))+' km/s equiv.':speedShow.toFixed(1).replace('.',',')+' c');
+    if(destGroup.visible){var ds=destGroup.scale.x+(1-destGroup.scale.x)*Math.min(1,dt*1.6);destGroup.scale.setScalar(ds);destGroup.rotation.y=Math.sin(t*0.12)*0.14;destPlanet.rotation.y=t*0.05;}
+    /* the sky itself breathes: the sphere turns almost imperceptibly and the
+       star layers drift at different rates — parallax when you move */
+    if(window.__skySphere&&!reduced)window.__skySphere.rotation.y=t*0.004;
+    if(window.__starLayers&&!reduced){window.__starLayers[0].rotation.y=t*0.006;window.__starLayers[1].rotation.y=-t*0.009;window.__starLayers[2].rotation.y=t*0.014;}
+    var dustPos=dust.geometry.attributes.position.array;
+    for(var dxi=0;dxi<dustPos.length;dxi+=3){dustPos[dxi]+=0.0016*(1+warp*7);if(dustPos[dxi]>8.5)dustPos[dxi]=-8.5;}
+    dust.geometry.attributes.position.needsUpdate=true;
+    var sp=streaks.geometry.attributes.position.array;
+    var spd=(flying?0.55:0)+(effWarp*7);
+    streaks.material.opacity=flying||effWarp>0.03?Math.min(0.9,0.25+effWarp*0.75):Math.max(0,streaks.material.opacity-dt);
+    if(streaks.material.opacity>0.01){for(var j=0;j<streakN;j++){var dz=spd*dt*8;sp[j*6+2]+=dz;sp[j*6+5]=sp[j*6+2]-(0.5+effWarp*3.2);if(sp[j*6+2]>9){resetStreak(j,true);sp[j*6+5]=sp[j*6+2]-(0.5+effWarp*3.2);}}streaks.geometry.attributes.position.needsUpdate=true;}
+    dolly+=(dollyTarget-dolly)*Math.min(1,dt*4);
+    lookX+=(lookGoal-lookX)*Math.min(1,dt*2.4);
+    shake*=0.9;pushGlow*=0.96;
+    var shx=(Math.random()-0.5)*(shake+effWarp*0.3)*0.14,shy=(Math.random()-0.5)*(shake+effWarp*0.3)*0.14;
+    camera.position.z=dolly-effWarp*1.4;
+    camera.position.x+=(((parX*0.7)+shx)-camera.position.x)*0.04;
+    camera.position.y+=(((0.6-parY*0.5)+shy)-camera.position.y)*0.04;
+    var fovT=(camera.aspect<0.8?64:(camera.aspect<1.2?52:42))+effWarp*26;
+    if(Math.abs(camera.fov-fovT)>0.05){camera.fov+=(fovT-camera.fov)*Math.min(1,dt*5);camera.updateProjectionMatrix();}
+    camera.lookAt(lookX,0.1,0);
+    renderer.render(scene,camera);
+    /* adaptive sharpness: stay crisp, step down only if the phone is struggling */
+    fpsAcc+=dt;fpsN++;fpsT+=dt;
+    if(fpsT>2.5){var avg=fpsAcc/Math.max(1,fpsN);fpsAcc=0;fpsN=0;fpsT=0;
+      if(avg>0.034&&curPR>1.15){curPR=Math.max(1.15,curPR-0.35);renderer.setPixelRatio(curPR);resize();}
+      else if(avg<0.017&&curPR<maxPR){curPR=Math.min(maxPR,curPR+0.25);renderer.setPixelRatio(curPR);resize();}}
+  }catch(e){window.onerror(e.message);}
+}
+frame();
+})();
+</script>
+<footer>
+  <div class="wrap">
+    <div>James Webb · Escena principal y viaje completo — despliegue, órbita L2, la mini-nave, mundos y Big Bang.<br>Nave: modelo 3D oficial de la NASA «James Webb (B)» (NASA-3D-Resources, dominio público). Imágenes: Vía Láctea (ESO/S. Brunier) · Orión y Pilares (NASA/ESA, Hubble) · Campo profundo SMACS 0723 (NASA/ESA/CSA/STScI).</div>
+    <div>RA 17h 45m / DEC −28° · L2 · −223 °C</div>
+  </div>
+</footer>
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---- reveals & space-time curtains ---- */
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:0.18});
+document.querySelectorAll('.reveal,.world').forEach(function(el){io.observe(el);});
+/* ---- horizontal deployment strip ---- */
+var hwrap=document.getElementById('hwrap');
+function hStep(dir){if(hwrap)hwrap.scrollBy({left:dir*360,behavior:reduced?'auto':'smooth'});}
+document.getElementById('hNext').addEventListener('click',function(){hStep(1);});
+document.getElementById('hPrev').addEventListener('click',function(){hStep(-1);});
+/* ---- orbit game ---- */
+var rngVel=document.getElementById('rngVel'),rngAng=document.getElementById('rngAng');
+var velVal=document.getElementById('velVal'),angVal=document.getElementById('angVal');
+var ship=document.getElementById('shipDot'),traj=document.getElementById('trajPath');
+var msg=document.getElementById('gameMsg'),attVal=document.getElementById('attVal'),winVal=document.getElementById('winVal');
+var attempts=0,wins=0,animId=null;
+var roDv=document.getElementById('roDv'),roDa=document.getElementById('roDa'),roWin=document.getElementById('roWin'),attemptLog=document.getElementById('attemptLog');
+function updLabels(){var v=parseFloat(rngVel.value),a=parseFloat(rngAng.value);
+  velVal.textContent=v.toFixed(1).replace('.',',');angVal.textContent=rngAng.value;
+  var dv=(v-10.8)*1000,da=a-28;
+  if(roDv)roDv.innerHTML=(dv>0?'+':'')+Math.round(dv).toLocaleString('es-ES')+' <em>m/s</em>';
+  if(roDa)roDa.innerHTML=(da>0?'+':'')+da.toFixed(0)+' <em>°</em>';
+  if(roWin)roWin.textContent=(Math.abs(v-10.8)<=0.45&&Math.abs(da)<=8)?'En ventana':((v>11.6||v<10.0||Math.abs(da)>16)?'Fuera de ventana':'Marginal');}
+rngVel.addEventListener('input',updLabels);rngAng.addEventListener('input',updLabels);updLabels();
+function placeShip(x,y){ship.setAttribute('transform','translate('+x+','+y+')');}
+placeShip(124,190);
+document.getElementById('btnLaunch').addEventListener('click',function(){
+  if(animId)cancelAnimationFrame(animId);
+  attempts++;attVal.textContent=attempts;
+  var v=parseFloat(rngVel.value),a=parseFloat(rngAng.value)*Math.PI/180;
+  var dv=v-10.8,da=parseFloat(rngAng.value)-28;
+  var outcome='win';
+  if(v>11.6)outcome='fast';else if(v<10.0)outcome='slow';else if(Math.abs(da)>16)outcome='angle';else if(Math.abs(dv)>0.45||Math.abs(da)>8)outcome='near';
+  /* build a trajectory: from Earth (124,190) bending by angle, stretched by velocity error */
+  var ex=outcome==='slow'?300+ v*8:600, ey=190-Math.sin(a)*(outcome==='slow'?60:150)+(outcome==='fast'?-70:0);
+  if(outcome==='fast'){ex=660;ey=60-Math.sin(a)*40;}
+  if(outcome==='angle'){ey=190-Math.sin(a)*260;}
+  var cx=340,cy=190-Math.sin(a)*120;
+  var d='M124,190 Q'+cx+','+cy+' '+ex+','+ey;
+  traj.setAttribute('d',d);traj.setAttribute('opacity','0.9');
+  var len=traj.getTotalLength?600:600;
+  var start=performance.now(),dur=reduced?200:2100;
+  msg.innerHTML='Maniobra en curso. Crucero de 29 días comprimido: la gravedad del Sol y de la Tierra están decidiendo si el equilibrio te recoge o te expulsa.';
+  function step(now){var p=Math.min(1,(now-start)/dur);var e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;var pt=traj.getPointAtLength(e*traj.getTotalLength());placeShip(pt.x,pt.y);
+    if(outcome==='win'&&p>0.82){var wob=performance.now()/280;placeShip(600+Math.sin(wob)*4,190+Math.cos(wob*0.8)*30*(1-p)+ (p>=1?0:0));}
+    if(p<1){animId=requestAnimationFrame(step);}else{
+      var verdict={win:'INSERCIÓN CORRECTA',fast:'ESCAPE',slow:'RECAÍDA',angle:'RECHAZO POR GEOMETRÍA',near:'PASO SIN CAPTURA'}[outcome];
+      if(attemptLog)attemptLog.innerHTML='Registro · intento '+attempts+': <b>'+v.toFixed(1).replace('.',',')+' km/s a '+Math.round(parseFloat(rngAng.value))+'°</b> → '+verdict+(attempts>1?' · '+wins+' inserciones correctas de '+attempts:'');
+      if(outcome==='win'){wins++;winVal.textContent=wins;placeShip(600,160);msg.innerHTML='<b>Inserción correcta.</b> El Webb queda capturado en su órbita de halo alrededor de L2: ~800.000 km de ancho, una vuelta cada 6 meses, correcciones cada 21 días. La precisión del Ariane 5 fue tan buena que ahorró tanto combustible que la misión pasó de 10 años previstos a más de 20 posibles.';}
+      else if(outcome==='fast'){msg.innerHTML='<b>Escape.</b> A '+v.toFixed(1).replace('.',',')+' km/s superas la energía del equilibrio: L2 es inestable y cualquier exceso te expulsa hacia una órbita heliocéntrica. El presupuesto total de corrección del Webb es de unos pocos cientos de m/s en toda su vida; no hay forma de volver.';}
+      else if(outcome==='slow'){msg.innerHTML='<b>Recaída.</b> Con déficit de velocidad, la gravedad terrestre gana el pulso y el observatorio cae de vuelta hacia una órbita terrestre alta inservible. Por eso la inserción real se calculó y se verificó al metro por segundo durante 29 días.';}
+      else if(outcome==='angle'){msg.innerHTML='<b>Rechazo por geometría.</b> Llegas a la vecindad de L2 con la inclinación equivocada: la órbita de halo solo captura trayectorias que entran con la geometría justa; el resto atraviesa la zona y se pierde. En la misión real, ese ángulo venía fijado desde el lanzamiento.';}
+      else{msg.innerHTML='<b>Paso sin captura.</b> Has rozado el equilibrio, pero rozar no basta: en un punto inestable, estar cerca no es estar capturado. Afina Δv y ángulo hasta entrar en ventana.';}
+    }}
+  animId=requestAnimationFrame(step);
+});
+/* ---- scroll-scrubbed video ---- */
+var scrubSec=document.getElementById('scrubsec'),scrubVid=document.getElementById('scrubVideo');
+var scrubN=document.getElementById('scrubN'),scrubTxt=document.getElementById('scrubTxt'),scrubProg=document.getElementById('scrubProg');
+var scrubReady=false,scrubTarget=0,scrubShown=-1,scrubFailed=false;
+var scrubStill=document.getElementById('scrubStill'),scrubStill2=document.getElementById('scrubStill2');
+scrubVid.addEventListener('loadedmetadata',function(){scrubReady=true;scrubVid.pause();});
+scrubVid.addEventListener('error',function(){scrubFailed=true;scrubVid.style.opacity='0';},true);
+if('IntersectionObserver' in window){var scrubIO=new IntersectionObserver(function(es){if(es[0].isIntersecting){scrubVid.preload='auto';try{scrubVid.load();}catch(e){}scrubIO.disconnect();
+  setTimeout(function(){if(!scrubReady){scrubFailed=true;scrubVid.style.opacity='0';}},7000);}},{rootMargin:'900px 0px'});scrubIO.observe(scrubSec);}
+var scrubTexts=[[0,'Sigue bajando: el vídeo avanza contigo, fotograma a fotograma.'],[0.34,'El parasol se tensa. Cinco capas separando el fuego del hielo.'],[0.67,'Las alas de oro se abren: 18 espejos que encajan como una sola superficie.'],[0.92,'Y así queda: un ojo de 6,5 metros mirando 13.500 millones de años atrás.']];
+function scrubUpdate(){
+  if(!scrubSec)return;
+  var r=scrubSec.getBoundingClientRect();
+  var total=scrubSec.offsetHeight-window.innerHeight;
+  var p=total>0?Math.min(1,Math.max(0,-r.top/total)):0;
+  scrubProg.style.width=(p*100).toFixed(1)+'%';
+  scrubN.textContent='Tu scroll es el motor · '+Math.round(p*100)+'%';
+  for(var i=scrubTexts.length-1;i>=0;i--){if(p>=scrubTexts[i][0]){if(scrubTxt.textContent!==scrubTexts[i][1])scrubTxt.textContent=scrubTexts[i][1];break;}}
+  if(scrubStill){scrubStill.style.transform='scale('+(1.18-p*0.16)+')';scrubStill.style.opacity=scrubFailed?String(1-Math.max(0,(p-0.55)/0.4)):'0.35';}
+  if(scrubStill2){scrubStill2.style.opacity=scrubFailed?String(Math.max(0,(p-0.55)/0.4)):'0';scrubStill2.style.transform='scale('+(1.3-p*0.28)+')';}
+  if(scrubReady&&scrubVid.duration){scrubTarget=p*scrubVid.duration;
+    if(Math.abs(scrubVid.currentTime-scrubTarget)>0.04&&Math.abs(scrubShown-scrubTarget)>0.01){try{scrubVid.currentTime=scrubTarget;scrubShown=scrubTarget;}catch(e){}}}
+}
+/* ---- tetris side columns: each layer scrolls at its own speed ---- */
+var tetL=document.querySelector('.tetris.left'),tetR=document.querySelector('.tetris.right');
+var mundos=document.getElementById('mundos');
+function tetrisUpdate(){
+  if(!tetL||!mundos||reduced)return;
+  var r=mundos.getBoundingClientRect();
+  if(r.bottom<0||r.top>window.innerHeight)return;
+  var prog=-r.top;
+  tetL.style.transform='translateY('+(prog*0.16)+'px)';
+  tetR.style.transform='translateY('+(prog*0.30)+'px)';
+}
+var ticking=false;
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){scrubUpdate();tetrisUpdate();ticking=false;});}},{passive:true});
+scrubUpdate();
+/* ---- interactive vortex background: spins, vibrates, follows your hand ---- */
+var vc=document.getElementById('vortexCanvas'),vx=vc.getContext('2d');
+var VW=0,VH=0,spin=0.006,spinGoal=0.006,vib=0,px=0.5,py=0.5,hasP=false,bhT=0;
+function vSize(){VW=vc.clientWidth;VH=vc.clientHeight;var dpr=Math.min(window.devicePixelRatio||1,1.75);vc.width=VW*dpr;vc.height=VH*dpr;vx.setTransform(dpr,0,0,dpr,0,0);}
+vSize();window.addEventListener('resize',vSize);
+/* accretion disk: inner matter orbits faster than outer matter (Kepler) */
+var disk=[];for(var i=0;i<620;i++){var rr=Math.pow(Math.random(),0.72);disk.push({a:Math.random()*Math.PI*2,r:0.16+rr*0.84,s:0.7+Math.random()*2.1,w:Math.random()});}
+/* relativistic jets: particles born at the poles, twisting away */
+var jets=[];for(var j2=0;j2<130;j2++){jets.push({t:Math.random(),side:Math.random()<0.5?-1:1,ph:Math.random()*Math.PI*2,sp:0.0022+Math.random()*0.004});}
+/* background stars being lensed around it */
+var bgStars=[];for(var k2=0;k2<240;k2++){bgStars.push({x:Math.random(),y:Math.random(),s:Math.random()<0.92?1:2,a:0.25+Math.random()*0.7});}
+function vPointer(e){var r=vc.getBoundingClientRect();var cx2=(e.touches?e.touches[0].clientX:e.clientX);var cy2=(e.touches?e.touches[0].clientY:e.clientY);px=(cx2-r.left)/r.width;py=(cy2-r.top)/r.height;hasP=true;spinGoal=0.006+Math.abs(px-0.5)*0.075;vib=Math.min(8,2+Math.abs(px-0.5)*11);}
+vc.addEventListener('pointermove',vPointer);vc.addEventListener('touchmove',vPointer,{passive:true});
+vc.addEventListener('pointerleave',function(){hasP=false;spinGoal=0.006;});
+var vortexVisible=true;
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){vortexVisible=es[0].isIntersecting;},{threshold:0.03}).observe(vc);}
+function vFrame(){
+  requestAnimationFrame(vFrame);
+  if(!VW||!vortexVisible||document.hidden)return;
+  bhT+=0.016;spin+=(spinGoal-spin)*0.05;vib*=0.96;
+  vx.fillStyle='rgba(1,1,8,0.30)';vx.fillRect(0,0,VW,VH);
+  var cx=VW*(hasP?0.5+(px-0.5)*0.18:0.5),cy=VH*0.52;
+  var R=Math.min(VW*0.44,VH*0.62);
+  var jx=(Math.random()-0.5)*vib,jy=(Math.random()-0.5)*vib;
+  cx+=jx;cy+=jy;
+  /* lensed background stars */
+  for(var si2=0;si2<bgStars.length;si2++){var st=bgStars[si2];var sx=st.x*VW,sy=st.y*VH;var dx=sx-cx,dy=(sy-cy)*1.6;var dd=Math.sqrt(dx*dx+dy*dy);if(dd<R*0.34){var push=(R*0.34-dd)*0.55;sx+=dx/(dd+1)*push;sy+=dy/(dd+1)*push*0.6;}vx.fillStyle='rgba(255,255,255,'+st.a+')';vx.fillRect(sx,sy,st.s,st.s);}
+  /* jets first (behind the disk) */
+  for(var ji=0;ji<jets.length;ji++){var jp=jets[ji];jp.t+=jp.sp*(1+spin*26);if(jp.t>1){jp.t=0;jp.ph=Math.random()*Math.PI*2;}
+    var jy2=jp.t*VH*0.46;var jw=Math.sin(jp.t*9+bp(jp))* (2+jp.t*26)+Math.cos(jp.t*5.3+jp.ph)*3;
+    var jxx=cx+jw*0.7, jyy=cy+jp.side*jy2;
+    var ja=(1-jp.t)*0.85;
+    vx.fillStyle=jp.t<0.2?'rgba(210,230,255,'+ja+')':'rgba(110,160,255,'+(ja*0.8)+')';
+    vx.fillRect(jxx,jyy,1.6+jp.t*2.2,1.6+jp.t*2.2);}
+  function bp(p){return p.ph;}
+  /* the disk: far side, then the black heart, then the near side over it — light bent around the hole */
+  function drawDisk(far){
+    for(var di2=0;di2<disk.length;di2++){var p=disk[di2];p.a+=spin*(1.55/Math.pow(p.r+0.32,1.5))*(far?1:1);
+      var ca=Math.cos(p.a),sa=Math.sin(p.a);if(far&&sa>0)continue;if(!far&&sa<=0)continue;
+      var rx=p.r*R,ry=rx*0.335;
+      var x=cx+ca*rx,y=cy+sa*ry+Math.sin(p.a*3+bhT*0.7)*1.1;
+      var heat=1-p.r;
+      var col=p.w<0.14?'rgba(255,246,224,0.95)':(heat>0.62?'rgba(255,196,92,0.92)':(heat>0.3?'rgba(255,128,36,0.85)':'rgba(198,66,22,0.7)'));
+      vx.fillStyle=col;vx.fillRect(x,y,p.s,p.s);}
+  }
+  drawDisk(true);
+  /* photon ring + event horizon */
+  var glow=vx.createRadialGradient(cx,cy,R*0.10,cx,cy,R*0.42);glow.addColorStop(0,'rgba(255,170,60,0.30)');glow.addColorStop(0.55,'rgba(255,110,26,0.12)');glow.addColorStop(1,'rgba(0,0,0,0)');vx.fillStyle=glow;vx.beginPath();vx.arc(cx,cy,R*0.42,0,7);vx.fill();
+  vx.fillStyle='#000';vx.beginPath();vx.arc(cx,cy,R*0.155,0,7);vx.fill();
+  vx.strokeStyle='rgba(255,214,140,0.95)';vx.lineWidth=2.2;vx.beginPath();vx.arc(cx,cy,R*0.165,0,7);vx.stroke();
+  vx.strokeStyle='rgba(255,140,50,0.4)';vx.lineWidth=5;vx.beginPath();vx.arc(cx,cy,R*0.175,0,7);vx.stroke();
+  drawDisk(false);
+}
+if(!reduced)vFrame();else{vx.fillStyle='#010108';vx.fillRect(0,0,vc.clientWidth,vc.clientHeight);vx.strokeStyle='rgba(255,214,140,0.9)';vx.lineWidth=2;vx.beginPath();vx.arc(vc.clientWidth/2,vc.clientHeight/2,Math.min(vc.clientWidth,vc.clientHeight)*0.14,0,7);vx.stroke();vx.fillStyle='#000';vx.beginPath();vx.arc(vc.clientWidth/2,vc.clientHeight/2,Math.min(vc.clientWidth,vc.clientHeight)*0.13,0,7);vx.fill();}
+document.getElementById('btnWorm2').addEventListener('click',function(){
+  if(window.__fireWormhole)window.__fireWormhole();
+  window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+});
+/* ---- scroll rail: current zone lit ---- */
+var railLinks=document.querySelectorAll('#rail a');
+if('IntersectionObserver' in window&&railLinks.length){
+  var zoneIO=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){railLinks.forEach(function(a){a.classList.toggle('on',a.getAttribute('data-zone')===en.target.id);});var rail=document.getElementById('rail');if(rail)rail.classList.toggle('dim',en.target.id==='hero');}
+  });},{rootMargin:'-42% 0px -52% 0px'});
+  ['hero','despliegue','orbita','mininave','scrubsec','mundos','vortice','bigbang'].forEach(function(id){var el=document.getElementById(id);if(el)zoneIO.observe(el);});
+}
+/* ---- telemetry: real days since launch, computed, not invented ---- */
+var telDays=document.getElementById('telDays');
+if(telDays){var launched=Date.UTC(2021,11,25);var days=Math.floor((Date.now()-launched)/86400000);telDays.textContent=days.toLocaleString('es-ES');}
+/* ---- right panel: travel straight to a target ---- */
+Array.prototype.forEach.call(document.querySelectorAll('[data-dest]'),function(btn){
+  btn.addEventListener('click',function(){
+    if(window.__closePanels)window.__closePanels();
+    window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+    setTimeout(function(){if(window.__travelTo)window.__travelTo(btn.getAttribute('data-dest'));},reduced?60:420);
+  });
+});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var cv=document.getElementById('miniCanvas');if(!cv)return;
+var ctx=cv.getContext('2d');
+var scoreEl=document.getElementById('miniScore'),shieldEl=document.getElementById('miniShield'),goalEl=document.getElementById('miniGoal'),factEl=document.getElementById('miniFact');
+var W=0,H=0,DPR=1,running=false,over=false,lastT=0,shakeT=0;
+var ship={x:0,y:0,vx:0,vy:0,ang:-Math.PI/2,shield:100,invuln:0,obs:0};
+window.__miniShip=ship;window.__miniState=function(){return{running:running,over:over,W:W,H:H};};
+var ptr={x:0,y:0,has:false};
+var keys={};
+var target=null,prog=0,rocks=[],parts=[],stars=[],nebs=[];
+var FACTS=[
+ ['Nebulosa de Orión','1.344 años luz. La luz que acabas de «observar» salió de allí en el año 681, cuando en la Tierra se construían las primeras catedrales góticas que aún no existían: salió antes de que existiera casi todo lo que conoces.'],
+ ['Pilares de la Creación','Torres de gas de 4–5 años luz en la nebulosa del Águila. El Webb las ve en infrarrojo y cuenta estrellas que el Hubble jamás pudo ver a través del polvo.'],
+ ['Kepler-186f','Un planeta del tamaño de la Tierra en la zona habitable de una enana roja, a 582 años luz. Su año dura 130 días y nadie lo ha fotografiado nunca: solo sabemos que existe porque su estrella parpadea.'],
+ ['Campo profundo SMACS 0723','La primera imagen del Webb: miles de galaxias en un parche de cielo del tamaño de un grano de arena sostenido con el brazo extendido.'],
+ ['Galaxia GN-z11','Una de las galaxias más lejanas confirmadas: la vemos como era cuando el universo tenía unos 430 millones de años, el 3 % de su edad actual.'],
+ ['El parasol','Cinco capas de Kapton separan +85 °C de −223 °C en el grosor de una cometa. Sin él, el calor del Sol cegaría los instrumentos infrarrojos.'],
+ ['El oro del espejo','Los 18 segmentos de berilio llevan en total 48,2 g de oro: una capa de 100 nanómetros, más fina que un pelo, porque el oro refleja el infrarrojo mejor que casi nada.'],
+ ['Órbita de halo','El Webb no está quieto en L2: lo rodea en una órbita de halo de unos 800.000 km de ancho, una vuelta cada ~6 meses, corrigiendo cada 21 días.']
+];
+var factIdx=0;
+function sizeCanvas(){
+  DPR=Math.min(window.devicePixelRatio||1,1.5);
+  W=cv.clientWidth;H=cv.clientHeight;
+  cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+  stars=[];for(var i=0;i<190;i++)stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()<0.93?1:2,a:0.25+Math.random()*0.7,tw:Math.random()*7});
+  nebs=[];var cols=['64,110,255','255,116,26','150,80,220','40,140,190'];
+  for(var n=0;n<7;n++)nebs.push({x:Math.random()*W,y:Math.random()*H,r:90+Math.random()*170,c:cols[n%4],a:0.05+Math.random()*0.06});
+  if(!ship.x){ship.x=W*0.5;ship.y=H*0.62;ptr.x=ship.x;ptr.y=ship.y;}
+}
+function spawnTarget(){
+  var f=FACTS[factIdx%FACTS.length];
+  target={x:60+Math.random()*Math.max(60,W-120),y:60+Math.random()*Math.max(60,H-120),r:26,name:f[0],fact:f[1],seed:Math.random()*7};
+  prog=0;goalEl.textContent=f[0];
+}
+function spawnRock(){
+  var edge=Math.random()<0.5;
+  var x=edge?(Math.random()<0.5?-30:W+30):Math.random()*W;
+  var y=edge?Math.random()*H:(Math.random()<0.5?-30:H+30);
+  var a=Math.atan2(H/2-y+ (Math.random()-0.5)*160,W/2-x+(Math.random()-0.5)*160);
+  var sp=34+Math.random()*55;
+  var pts=[];var n=8;for(var i=0;i<n;i++){var an=i/n*Math.PI*2;var rr=0.65+Math.random()*0.55;pts.push([Math.cos(an)*rr,Math.sin(an)*rr]);}
+  rocks.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:11+Math.random()*10,rot:Math.random()*7,vr:(Math.random()-0.5)*1.4,pts:pts});
+}
+function burst(x,y,col,n){
+  for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,sp=26+Math.random()*90;parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,col:col,s:1.4+Math.random()*2});}
+}
+function reset(){
+  ship.x=W*0.5;ship.y=H*0.62;ship.vx=0;ship.vy=0;ship.shield=100;ship.invuln=0;ship.obs=0;
+  rocks=[];parts=[];over=false;factIdx=0;scoreEl.textContent='0';shieldEl.textContent='100%';spawnTarget();
+  factEl.innerHTML='<b>Patrulla en curso.</b> Guía la mini-nave hasta el objeto que brilla y quédate sobre él hasta cerrar la observación. Los grises son micrometeoritos: ni los roces.';
+}
+function drawShip(){
+  if(window.__mini3dReady)return; /* the real NASA model flies instead of the drawing */
+  ctx.save();ctx.translate(ship.x,ship.y);ctx.rotate(ship.ang+Math.PI/2);
+  var bank=Math.max(-0.5,Math.min(0.5,ship.vx*0.0022));ctx.rotate(bank);
+  if(ship.invuln>0&&Math.floor(ship.invuln*14)%2===0)ctx.globalAlpha=0.35;
+  /* thruster glow */
+  var th=6+Math.min(14,Math.hypot(ship.vx,ship.vy)*0.05)+(reduced?0:Math.random()*3);
+  var tg=ctx.createRadialGradient(0,20,0,0,20,th*2.1);
+  tg.addColorStop(0,'rgba(140,190,255,0.85)');tg.addColorStop(1,'rgba(140,190,255,0)');
+  ctx.fillStyle=tg;ctx.beginPath();ctx.arc(0,20,th*2.1,0,7);ctx.fill();
+  /* sunshield: silver kite under everything */
+  ctx.beginPath();ctx.moveTo(0,-16);ctx.lineTo(21,4);ctx.lineTo(12,20);ctx.lineTo(0,25);ctx.lineTo(-12,20);ctx.lineTo(-21,4);ctx.closePath();
+  var sg=ctx.createLinearGradient(-21,0,21,0);sg.addColorStop(0,'#8f96a5');sg.addColorStop(0.5,'#d7dbe3');sg.addColorStop(1,'#9aa0ad');
+  ctx.fillStyle=sg;ctx.fill();ctx.strokeStyle='rgba(20,24,34,0.55)';ctx.lineWidth=1;ctx.stroke();
+  ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(17,4);ctx.lineTo(9,17);ctx.lineTo(0,21);ctx.lineTo(-9,17);ctx.lineTo(-17,4);ctx.closePath();
+  ctx.fillStyle='rgba(176,164,205,0.75)';ctx.fill();
+  /* bus */
+  ctx.fillStyle='#c9cdd6';ctx.fillRect(-5,-4,10,9);ctx.strokeStyle='rgba(20,24,34,0.5)';ctx.strokeRect(-5,-4,10,9);
+  /* tripod + secondary */
+  ctx.strokeStyle='#2c313c';ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(-9,-12);ctx.lineTo(0,-24);ctx.moveTo(9,-12);ctx.lineTo(0,-24);ctx.moveTo(0,-13);ctx.lineTo(0,-24);ctx.stroke();
+  ctx.fillStyle='#f4d67c';ctx.beginPath();ctx.arc(0,-25,3.4,0,7);ctx.fill();
+  /* primary mirror: 7 gold hexagons */
+  function hex(cx,cy,r){ctx.beginPath();for(var i=0;i<6;i++){var a=Math.PI/6+i*Math.PI/3;var px2=cx+Math.cos(a)*r,py2=cy+Math.sin(a)*r;if(i===0)ctx.moveTo(px2,py2);else ctx.lineTo(px2,py2);}ctx.closePath();}
+  var hg=ctx.createRadialGradient(0,-13,1,0,-13,13);hg.addColorStop(0,'#ffe9a3');hg.addColorStop(0.6,'#eec44a');hg.addColorStop(1,'#c08d14');
+  ctx.fillStyle=hg;ctx.strokeStyle='rgba(70,48,4,0.8)';ctx.lineWidth=0.8;
+  hex(0,-13,6.2);ctx.fill();ctx.stroke();
+  for(var k=0;k<6;k++){var an=k*Math.PI/3;hex(Math.cos(an)*10.6,-13+Math.sin(an)*10.6,5.6);ctx.fill();ctx.stroke();}
+  ctx.restore();
+}
+function drawTarget(t,now){
+  ctx.save();ctx.translate(t.x,t.y);
+  var pulse=1+Math.sin(now*2.4+t.seed)*0.07;ctx.scale(pulse,pulse);
+  /* spiral galaxy swirl */
+  ctx.save();ctx.rotate(now*0.12+t.seed);
+  for(var arm=0;arm<2;arm++){for(var i=0;i<26;i++){var tt=i/26,an=arm*Math.PI+tt*3.6,rad=tt*t.r;
+    ctx.fillStyle='rgba(255,232,170,'+(0.75-tt*0.5)+')';ctx.fillRect(Math.cos(an)*rad-1.1,Math.sin(an)*rad-1.1,2.2,2.2);}}
+  ctx.restore();
+  var cg=ctx.createRadialGradient(0,0,0,0,0,10);cg.addColorStop(0,'rgba(255,248,220,1)');cg.addColorStop(1,'rgba(255,248,220,0)');
+  ctx.fillStyle=cg;ctx.beginPath();ctx.arc(0,0,10,0,7);ctx.fill();
+  /* observation ring */
+  ctx.strokeStyle='rgba(255,255,255,0.22)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,t.r+13,0,7);ctx.stroke();
+  if(prog>0){ctx.strokeStyle='#e8b32a';ctx.beginPath();ctx.arc(0,0,t.r+13,-Math.PI/2,-Math.PI/2+prog*Math.PI*2);ctx.stroke();}
+  ctx.fillStyle='rgba(245,243,234,0.92)';ctx.font='800 10px Inter,system-ui,sans-serif';ctx.textAlign='center';
+  ctx.fillText(t.name.toUpperCase(),0,t.r+32);
+  ctx.restore();
+}
+function drawRock(r){
+  ctx.save();ctx.translate(r.x,r.y);ctx.rotate(r.rot);
+  ctx.beginPath();r.pts.forEach(function(p,i){var x=p[0]*r.r,y=p[1]*r.r;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.closePath();
+  var g=ctx.createRadialGradient(-r.r*0.3,-r.r*0.3,1,0,0,r.r*1.2);g.addColorStop(0,'#9aa0ab');g.addColorStop(1,'#4a4f59');
+  ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(0,0,0,0.5)';ctx.lineWidth=1;ctx.stroke();
+  ctx.fillStyle='rgba(0,0,0,0.28)';ctx.beginPath();ctx.arc(r.r*0.25,r.r*0.15,r.r*0.22,0,7);ctx.fill();
+  ctx.restore();
+}
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!W)return;
+  var dt=Math.min(0.05,(now-lastT)/1000||0.016);lastT=now;
+  var rect=cv.getBoundingClientRect();
+  var visible=rect.bottom>0&&rect.top<window.innerHeight;
+  if(!visible||document.hidden)return;
+  /* background always breathes, game only runs when started and visible */
+  ctx.fillStyle='#01020a';ctx.fillRect(0,0,W,H);
+  nebs.forEach(function(nb){var g=ctx.createRadialGradient(nb.x,nb.y,0,nb.x,nb.y,nb.r);g.addColorStop(0,'rgba('+nb.c+','+nb.a+')');g.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=g;ctx.fillRect(nb.x-nb.r,nb.y-nb.r,nb.r*2,nb.r*2);});
+  var tsec=now/1000;
+  stars.forEach(function(st){ctx.fillStyle='rgba(255,255,255,'+(st.a*(0.7+0.3*Math.sin(tsec*1.4+st.tw))).toFixed(2)+')';ctx.fillRect(st.x,st.y,st.s,st.s);});
+  if(!visible)return;
+  if(running&&!over){
+    /* steering: pointer is the helm (mouse or finger), keys nudge too */
+    var tx=ptr.x,ty=ptr.y;
+    if(keys['arrowleft']||keys['a'])tx=ship.x-130; if(keys['arrowright']||keys['d'])tx=ship.x+130;
+    if(keys['arrowup']||keys['w'])ty=ship.y-130; if(keys['arrowdown']||keys['s'])ty=ship.y+130;
+    var ax=(tx-ship.x)*3.4,ay=(ty-ship.y)*3.4;
+    ship.vx+=ax*dt;ship.vy+=ay*dt;
+    ship.vx*=Math.pow(0.12,dt);ship.vy*=Math.pow(0.12,dt);
+    var sp=Math.hypot(ship.vx,ship.vy),max=330;
+    if(sp>max){ship.vx*=max/sp;ship.vy*=max/sp;}
+    ship.x+=ship.vx*dt;ship.y+=ship.vy*dt;
+    ship.x=Math.max(24,Math.min(W-24,ship.x));ship.y=Math.max(24,Math.min(H-24,ship.y));
+    if(sp>12)ship.ang=Math.atan2(ship.vy,ship.vx);
+    ship.invuln=Math.max(0,ship.invuln-dt);
+    /* observation */
+    if(target){var d=Math.hypot(ship.x-target.x,ship.y-target.y);
+      if(d<target.r+26){prog+=dt/1.15;
+        if(Math.random()<0.3)parts.push({x:target.x+(Math.random()-0.5)*30,y:target.y+(Math.random()-0.5)*30,vx:(Math.random()-0.5)*22,vy:-14-Math.random()*20,life:0.8,col:'255,224,138',s:1.6});
+        if(prog>=1){ship.obs++;scoreEl.textContent=ship.obs;burst(target.x,target.y,'255,224,138',26);
+          factEl.innerHTML='<b>'+target.name+' — observación cerrada.</b> '+target.fact;
+          factIdx++;spawnTarget();}
+      }else prog=Math.max(0,prog-dt*1.6);}
+    /* rocks */
+    if(Math.random()<dt*0.55&&rocks.length<7)spawnRock();
+    rocks=rocks.filter(function(r){return r.x>-60&&r.x<W+60&&r.y>-60&&r.y<H+60;});
+    rocks.forEach(function(r){r.x+=r.vx*dt;r.y+=r.vy*dt;r.rot+=r.vr*dt;
+      if(ship.invuln<=0&&Math.hypot(ship.x-r.x,ship.y-r.y)<r.r+17){
+        ship.shield-=25;ship.invuln=1.6;shakeT=reduced?0:0.35;burst(ship.x,ship.y,'200,205,215',20);
+        shieldEl.textContent=Math.max(0,ship.shield)+'%';
+        ship.vx=-r.vx*1.6;ship.vy=-r.vy*1.6;
+        if(ship.shield<=0){over=true;factEl.innerHTML='<b>Patrulla terminada.</b> El parasol ha aguantado lo que ha podido: '+ship.obs+' observaciones cerradas. El Webb de verdad no tiene botón de reinicio — por eso en L2 se esquiva todo durante años. Pulsa «Reiniciar» y vuelve a salir.';}
+        else factEl.innerHTML='<b>¡Impacto de micrometeorito!</b> Escudo al '+ship.shield+' %. El Webb real recibió uno en mayo de 2022 que le dejó un segmento marcado para siempre: aquí, al menos, te avisa.';
+      }});
+    /* particles */
+    parts=parts.filter(function(p){return p.life>0;});
+    parts.forEach(function(p){p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt*0.9;});
+  }
+  if(target)drawTarget(target,tsec);
+  rocks.forEach(drawRock);
+  parts.forEach(function(p){ctx.fillStyle='rgba('+p.col+','+Math.max(0,p.life).toFixed(2)+')';ctx.fillRect(p.x,p.y,p.s,p.s);});
+  if(shakeT>0){shakeT-=dt;ctx.save();ctx.translate((Math.random()-0.5)*7,(Math.random()-0.5)*7);}
+  drawShip();
+  if(shakeT>0)ctx.restore();
+  if(!running&&!over){
+    ctx.fillStyle='rgba(1,2,10,0.55)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#ffe08a';ctx.font='900 15px Inter,system-ui,sans-serif';ctx.textAlign='center';
+    ctx.fillText('LA MINI-NAVE ESPERA ÓRDENES',W/2,H/2-8);
+    ctx.fillStyle='rgba(245,243,234,0.85)';ctx.font='600 12.5px Inter,system-ui,sans-serif';
+    ctx.fillText('Ratón, dedo o flechas: tú llevas el timón',W/2,H/2+16);
+  }
+  if(over){
+    ctx.fillStyle='rgba(1,2,10,0.5)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#ffe08a';ctx.font='900 16px Inter,system-ui,sans-serif';ctx.textAlign='center';
+    ctx.fillText('ESCUDO AGOTADO · '+ship.obs+' OBSERVACIONES',W/2,H/2);
+  }
+}
+function setPtr(e){var r=cv.getBoundingClientRect();var cx2=e.touches?e.touches[0].clientX:e.clientX;var cy2=e.touches?e.touches[0].clientY:e.clientY;ptr.x=cx2-r.left;ptr.y=cy2-r.top;ptr.has=true;}
+cv.addEventListener('pointermove',setPtr);
+cv.addEventListener('pointerdown',function(e){setPtr(e);if(!running){startPatrol();}});
+cv.addEventListener('touchmove',setPtr,{passive:true});
+window.addEventListener('keydown',function(e){var k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright'].indexOf(k)>-1){var r=cv.getBoundingClientRect();if(r.bottom>0&&r.top<window.innerHeight)e.preventDefault();}});
+window.addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;});
+function startPatrol(){if(over||ship.shield<=0)reset();running=true;document.getElementById('btnMiniStart').innerHTML='❚❚ Pausar patrulla';}
+document.getElementById('btnMiniStart').addEventListener('click',function(){
+  if(running){running=false;this.innerHTML='▶ Reanudar patrulla';}
+  else startPatrol();
+});
+document.getElementById('btnMiniReset').addEventListener('click',function(){reset();if(!running)startPatrol();});
+window.addEventListener('resize',sizeCanvas);
+sizeCanvas();reset();running=false;
+requestAnimationFrame(frame);
+})();
+</script>
+
+<script>
+/* ===== LA MINI-NAVE ES EL MODELO REAL =====
+   El mismo GLB oficial de la NASA de la portada, reescalado en pequeno sobre el
+   juego 2D (que sigue llevando objetivos, micrometeoritos y particulas). Al ir
+   tan reducido se renderiza ligero: pixelRatio contenido y solo cuando la
+   seccion esta en pantalla. Si el modelo no carga, queda el dibujo 2D. */
+(function(){
+"use strict";
+if(!window.THREE||!window.__miniShip)return;
+var stage=document.getElementById('miniStage');if(!stage)return;
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var cv=document.createElement('canvas');cv.id='mini3d';cv.setAttribute('aria-hidden','true');
+stage.appendChild(cv);
+var renderer;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});}
+catch(e){cv.remove();return;}
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+var scene=new THREE.Scene();
+var camera=new THREE.PerspectiveCamera(40,1,0.1,60);camera.position.set(0,0,10);
+scene.add(new THREE.AmbientLight(0x9aa6c0,0.55));
+var key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(4,5,6);scene.add(key);
+var goldLight=new THREE.PointLight(0xffc84d,2.2,9,1.4);scene.add(goldLight);
+var rim=new THREE.PointLight(0x6fa8ff,1.4,10,1.5);rim.position.set(-5,-3,3);scene.add(rim);
+setTimeout(function(){try{var pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(new THREE.RoomEnvironment(),0.06).texture;pm.dispose();}catch(e){}},900);
+/* soft golden halo under the ship: the shine that lifts it off the starfield */
+function haloTex(){var c=document.createElement('canvas');c.width=c.height=256;var x=c.getContext('2d');
+  var g=x.createRadialGradient(128,128,0,128,128,128);
+  g.addColorStop(0,'rgba(255,214,120,0.55)');g.addColorStop(0.4,'rgba(255,180,70,0.18)');g.addColorStop(1,'rgba(255,180,70,0)');
+  x.fillStyle=g;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(c);}
+var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:haloTex(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+halo.scale.set(3.4,3.4,1);scene.add(halo);
+var shipG=new THREE.Group();shipG.visible=false;scene.add(shipG);
+function catOf(name){name=(name||'').toLowerCase();
+  if(name.indexOf('gold')>-1||name.indexOf('topreflector')>-1||name.indexOf('mirror')>-1)return 'espejo';
+  if(name.indexOf('foil')>-1||name.indexOf('purpley')>-1)return 'parasol';
+  if(name.indexOf('solarpanel')>-1)return 'panel';
+  if(name.indexOf('silver')>-1||name.indexOf('instrument')>-1||name.indexOf('bronze')>-1)return 'instrumentos';
+  return 'estructura';}
+var miniLoadStarted=false;
+function loadMiniModel(){if(miniLoadStarted)return;miniLoadStarted=true;
+new THREE.GLTFLoader().load('jwst-nasa.glb',function(gltf){
+  var src=gltf.scene;
+  src.traverse(function(o){
+    if(!o.isMesh)return;o.frustumCulled=false;
+    var mats=Array.isArray(o.material)?o.material:[o.material];
+    var up=mats.map(function(m){if(!m)return m;m=m.clone();var cat=catOf(m.name);
+      if(cat==='espejo'){m.metalness=1;m.roughness=0.2;m.envMapIntensity=1.9;if(m.color&&m.color.r<0.42)m.color.setRGB(0.9,0.65,0.18);}
+      else if(cat==='parasol'){m.metalness=0.92;m.roughness=0.36;m.envMapIntensity=1.35;}
+      else if(cat==='panel'){m.metalness=0.55;m.roughness=0.26;m.envMapIntensity=1.5;}
+      else if(cat==='instrumentos'){m.metalness=0.9;m.roughness=0.32;m.envMapIntensity=1.3;}
+      else{m.metalness=0.55;m.roughness=0.48;m.envMapIntensity=0.95;}
+      m.needsUpdate=true;return m;});
+    o.material=Array.isArray(o.material)?up:up[0];
+  });
+  var box=new THREE.Box3().setFromObject(src);
+  var center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());
+  var sc=1.65/Math.max(size.x,size.y,size.z);
+  src.scale.setScalar(sc);
+  src.position.set(-center.x*sc,-center.y*sc,-center.z*sc);
+  shipG.add(src);shipG.visible=true;window.__mini3dReady=true;
+},undefined,function(){cv.remove();window.__mini3dReady=false;});
+}
+if('IntersectionObserver' in window){var miniIO=new IntersectionObserver(function(es){if(es[0].isIntersecting){loadMiniModel();miniIO.disconnect();}},{rootMargin:'700px 0px'});miniIO.observe(stage);}
+else loadMiniModel();
+function sizeIt(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',sizeIt);sizeIt();
+var visible=false;
+if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible)sizeIt();},{threshold:0.03}).observe(stage);}
+else visible=true;
+var ship=window.__miniShip,t0=performance.now();
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function frame(now){
+  requestAnimationFrame(frame);
+  if(!visible||document.hidden||!shipG.visible)return;
+  var st=window.__miniState?window.__miniState():{W:stage.clientWidth,H:stage.clientHeight};
+  var W=st.W||stage.clientWidth,H=st.H||stage.clientHeight;if(!W||!H)return;
+  var viewH=2*Math.tan(camera.fov*Math.PI/360)*camera.position.z;
+  var viewW=viewH*camera.aspect;
+  var x=(ship.x/W-0.5)*viewW,y=(0.5-ship.y/H)*viewH;
+  shipG.position.x+=(x-shipG.position.x)*0.35;
+  shipG.position.y+=(y-shipG.position.y)*0.35;
+  var t=(now-t0)/1000;
+  var bob=reduced?0:Math.sin(t*1.7)*0.045;
+  shipG.position.y+=bob*0.35;
+  /* bank and pitch from velocity: it flies, it does not spin like a toy plane */
+  var bank=clamp(-ship.vx*0.0011,-0.55,0.55);
+  var pitch=clamp(ship.vy*0.00085,-0.4,0.4);
+  shipG.rotation.z+=(bank-shipG.rotation.z)*0.12;
+  shipG.rotation.x+=((-0.52+pitch)-shipG.rotation.x)*0.12;
+  shipG.rotation.y+=((0.38+clamp(ship.vx*0.0012,-0.5,0.5))-shipG.rotation.y)*0.12;
+  shipG.visible=!(ship.invuln>0&&Math.floor(ship.invuln*14)%2===0);
+  halo.position.set(shipG.position.x,shipG.position.y,-0.6);
+  var hs=3.2+Math.min(1.1,Math.hypot(ship.vx,ship.vy)*0.003)+(reduced?0:Math.sin(t*2.6)*0.14);
+  halo.scale.set(hs,hs,1);
+  goldLight.position.set(shipG.position.x-1.2,shipG.position.y+1.1,3.2);
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
