@@ -2590,5 +2590,23 @@ reset();sizeCanvas();draw(0);
 })();
 </script>
 
+
+<!-- Musica: cancion de Elena, puesta por Santiago (15/12/2026, por ahora) -->
+<audio id="elenaSong" src="elena.mp3" loop preload="auto"></audio>
+<button id="musicBtn" type="button" aria-label="Reproducir o pausar la cancion de Elena" style="position:fixed;right:14px;top:14px;z-index:9999;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,224,138,.55);background:rgba(4,6,14,.72);color:#ffe08a;font:800 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(0,0,0,.45)"><span id="musicIcon" aria-hidden="true">♪</span><span id="musicLabel">Elena</span></button>
+<script>
+(function(){
+ var a=document.getElementById('elenaSong'),b=document.getElementById('musicBtn'),
+     ic=document.getElementById('musicIcon'),lb=document.getElementById('musicLabel'),started=false;
+ a.volume=0;
+ function fade(to){var step=(to-a.volume)/30,n=0;var t=setInterval(function(){n++;a.volume=Math.max(0,Math.min(1,a.volume+step));if(n>=30)clearInterval(t);},60);}
+ function play(){a.play().then(function(){started=true;ic.textContent='❚❚';lb.textContent='Elena · sonando';fade(.85);}).catch(function(){});}
+ function pause(){fade(0);setTimeout(function(){a.pause();},400);ic.textContent='♪';lb.textContent='Elena';}
+ b.addEventListener('click',function(e){e.stopPropagation();if(a.paused)play();else pause();});
+ // Los navegadores no dejan sonar sin un gesto: arranca en el primer toque o clic en la pagina.
+ function first(){if(!started&&a.paused)play();document.removeEventListener('pointerdown',first);}
+ document.addEventListener('pointerdown',first);
+})();
+</script>
 </body>
 </html>
