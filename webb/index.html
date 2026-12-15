@@ -15,10 +15,14 @@ img{max-width:100%}
 ::selection{background:var(--gold);color:#111}
 
 /* ============ HERO ============ */
-#hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#000}
-#scene{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#hero{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#01020a;--skyx:0px;--skyy:0px}
+#skyPhoto{position:absolute;inset:-4%;z-index:0;background:url(asset-be760e44a3ca.jpg) center 46%/cover no-repeat;filter:brightness(.92) contrast(1.1) saturate(.82);transform:translate3d(var(--skyx),var(--skyy),0) scale(1.05);will-change:transform;transition:filter .8s ease}
+#skyShade{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 58% 48%,transparent 34%,rgba(0,0,5,.42) 78%,rgba(0,0,5,.78) 100%),linear-gradient(180deg,rgba(0,0,8,.62),transparent 30%,transparent 58%,rgba(0,0,8,.72))}
+#hero.mission #skyPhoto{filter:brightness(.52) contrast(1.18) saturate(.72)}
+#scene{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #scene:active{cursor:grabbing}
-.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 68% 42%,transparent 40%,rgba(0,0,0,.55) 100%);z-index:2}
+#hero.mission #scene{cursor:crosshair}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 58% 44%,transparent 46%,rgba(0,0,0,.5) 100%);z-index:2}
 #destTint{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1.2s;z-index:1}
 #intro{position:fixed;inset:0;z-index:60;background:#000;display:flex;align-items:center;justify-content:center;transition:opacity 1s ease}
 #intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -38,10 +42,10 @@ h1 span{display:block}
 .pos{text-align:right;font-size:11px;line-height:1.65;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 8px #000;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .pos .pill{background:rgba(2,4,12,.72);border:1px solid var(--line);border-radius:999px;padding:7px 14px;backdrop-filter:blur(8px);white-space:nowrap}
 .pos b{color:var(--gold2);font-size:13px;letter-spacing:.02em;text-transform:none}
-.status{position:absolute;left:20px;top:47%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:5}
+.status{display:none}
 .status div{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.55);border:1px solid var(--line);padding:9px 12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;backdrop-filter:blur(8px)}
 .dot{width:10px;height:10px;background:var(--gold);flex:none} .dot.diamond{transform:rotate(45deg)} .dot.circle{border-radius:50%;background:#fff} .dot.tri{width:0;height:0;background:none;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid var(--blue)}
-.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:92px;background:rgba(2,4,12,.72);border:1px solid rgba(255,224,138,.35);border-radius:16px;padding:10px 18px;font-size:13px;letter-spacing:.03em;backdrop-filter:blur(10px);text-align:center;max-width:min(640px,92vw);z-index:5;line-height:1.55;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:opacity .35s,transform .35s}
+.hint{position:absolute;left:50%;transform:translateX(-50%);bottom:88px;background:rgba(2,4,12,.72);border:1px solid rgba(255,224,138,.35);border-radius:16px;padding:10px 18px;font-size:13px;letter-spacing:.03em;backdrop-filter:blur(10px);text-align:center;max-width:min(640px,92vw);z-index:5;line-height:1.55;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:opacity .35s,transform .35s}
 .hint.dim{opacity:0;transform:translateX(-50%) translateY(10px);pointer-events:none}
 .hint b{color:var(--gold2)}
 #hud{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:8;display:none;min-width:min(430px,92vw);background:rgba(2,4,12,.78);border:1px solid var(--line);backdrop-filter:blur(10px);padding:10px 16px 12px;text-align:center}
@@ -53,19 +57,22 @@ h1 span{display:block}
 #hud .row b{color:var(--ink)}
 #hud .bar{height:4px;background:rgba(255,255,255,.15);margin-top:8px}
 #hud .bar i{display:block;height:100%;width:0;background:var(--gold)}
-#targets{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;z-index:9;display:none;gap:8px;flex-wrap:wrap;justify-content:center;width:min(980px,96vw)}
+#targets{position:absolute;left:50%;transform:translateX(-50%);bottom:90px;z-index:9;display:none;gap:8px;flex-wrap:wrap;justify-content:center;width:min(980px,96vw)}
 #targets.on{display:flex}
 #targets button{background:rgba(2,4,12,.82);color:var(--ink);border:1px solid rgba(255,255,255,.35);padding:10px 13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:11px;cursor:pointer;backdrop-filter:blur(8px)}
 #targets button small{display:block;font-weight:600;color:var(--muted);letter-spacing:.08em;margin-top:2px;text-transform:none}
 #targets button[aria-pressed="true"]{background:var(--gold);color:#111;border-color:var(--gold)}
 #targets button[aria-pressed="true"] small{color:#333}
 #targets button:hover,#targets button:focus-visible{background:var(--ink);color:#000;outline:2px solid var(--gold)}
-.controls{position:absolute;left:50%;transform:translateX(-50%);bottom:max(14px, env(safe-area-inset-bottom));display:flex;gap:5px;flex-wrap:wrap;justify-content:center;width:fit-content;max-width:97vw;z-index:10;background:linear-gradient(180deg,rgba(16,20,36,.88),rgba(4,6,14,.92));border:1px solid rgba(255,224,138,.38);border-radius:999px;padding:7px;backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14);margin-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.controls{position:absolute;left:0;right:0;margin-inline:auto;bottom:max(14px, env(safe-area-inset-bottom));display:flex;gap:5px;flex-wrap:wrap;justify-content:center;width:fit-content;max-width:97vw;z-index:10;background:linear-gradient(180deg,rgba(16,20,36,.88),rgba(4,6,14,.92));border:1px solid rgba(255,224,138,.38);border-radius:999px;padding:7px;backdrop-filter:blur(16px);box-shadow:0 18px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14);margin-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 .controls button{pointer-events:auto;position:relative;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03));color:var(--ink);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:10px 16px 10px 11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:9px;white-space:nowrap;transition:transform .15s,background .2s,color .2s,border-color .2s}
 .controls button:active{transform:scale(.96)}
 .controls button:hover,.controls button:focus-visible{background:var(--ink);color:#000;outline:2px solid var(--gold);outline-offset:1px}
 .controls button.primary{background:linear-gradient(180deg,#ffd76a,#e8b32a 55%,#c99312);color:#171106;border-color:#ffe08a;box-shadow:0 6px 22px rgba(232,179,42,.35),inset 0 1px 0 rgba(255,255,255,.65)}
 .controls button.primary:hover{background:linear-gradient(180deg,#ffe08a,#f2c33c);color:#000}
+#btnFly{background:linear-gradient(180deg,#b8fbff,#22d3ee 55%,#0891b2);color:#03202b;border-color:#a5f3fc;box-shadow:0 6px 24px rgba(34,211,238,.38),inset 0 1px 0 rgba(255,255,255,.75)}
+#btnFly:hover,#btnFly:focus-visible{background:#fff;color:#000}
+#btnFly .ico{border-radius:7px;transform:rotate(45deg);font-size:10px}
 .controls button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
 .ico{font-size:13px;line-height:1;width:26px;height:26px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid currentColor;border-radius:50%;opacity:.92}
 .controls button.primary .ico{border-radius:7px;transform:rotate(45deg)}
@@ -98,14 +105,14 @@ h1 span{display:block}
 .legend{position:absolute;right:20px;bottom:118px;display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:right;z-index:5}
 .legend span{background:rgba(0,0,0,.5);padding:6px 9px;border:1px solid var(--line)}
 /* zone nav: the right side of the hero, developed into a route map of the page */
-.zonenav{position:absolute;right:20px;bottom:118px;z-index:6;display:flex;flex-direction:column;gap:2px;text-align:right}
+.zonenav{position:absolute;right:64px;bottom:104px;z-index:6;display:flex;flex-direction:column;gap:2px;text-align:right}
 .zonenav .zt{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2);font-weight:900;margin-bottom:8px}
 .zonenav a{color:var(--muted);text-decoration:none;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px 6px 14px;background:rgba(1,3,10,.55);border-right:2px solid rgba(232,179,42,.35);backdrop-filter:blur(8px);display:flex;align-items:center;gap:9px;justify-content:flex-end;min-height:32px}
 .zonenav a i{width:6px;height:6px;background:var(--gold);transform:rotate(45deg);flex:none;opacity:.55}
 .zonenav a:hover,.zonenav a:focus-visible{color:#111;background:var(--gold);outline:none}
 .zonenav a:hover i{background:#111;opacity:1}
 /* telemetry: the left side of the hero, live mission readouts */
-.telemetry{position:absolute;left:20px;bottom:118px;z-index:5;display:flex;flex-direction:column;gap:6px}
+.telemetry{position:absolute;left:20px;bottom:104px;z-index:5;display:flex;flex-direction:column;gap:6px}
 .telemetry div{background:rgba(1,3,10,.55);border:1px solid var(--line);border-left:2px solid var(--gold);padding:7px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);backdrop-filter:blur(8px)}
 .telemetry b{color:var(--gold2);font-size:13px;letter-spacing:.02em;margin-left:8px;font-variant-numeric:tabular-nums}
 /* target list inside the right panel */
@@ -140,7 +147,7 @@ h1 span{display:block}
 .hotspot i{position:absolute;inset:14px;border-radius:50%;background:rgba(255,224,138,.9);box-shadow:0 0 0 0 rgba(255,224,138,.55);animation:pulse 2.6s infinite;display:block}
 .hotspot.blue i{background:rgba(120,180,255,.95)}
 .hotspot.white i{background:rgba(255,255,255,.95)}
-.hotspot span{position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:rgba(0,0,0,.65);padding:4px 8px;border:1px solid var(--line);white-space:nowrap}
+.hotspot span{display:none;position:absolute;left:50%;top:calc(100% + 2px);transform:translateX(-50%);font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:rgba(0,0,0,.65);padding:4px 8px;border:1px solid var(--line);white-space:nowrap}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,224,138,.5)}70%{box-shadow:0 0 0 16px rgba(255,224,138,0)}100%{box-shadow:0 0 0 0 rgba(255,224,138,0)}}
 #hsMirror{left:47%;top:45%}
 .scrollcue{position:absolute;left:50%;transform:translateX(-50%);bottom:64px;z-index:4;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);text-align:center;pointer-events:none}
@@ -152,12 +159,49 @@ h1 span{display:block}
 .shiplabel i::after{content:"";width:5px;height:5px;background:var(--gold2)}
 .shiplabel::before{content:"";position:absolute;right:100%;top:50%;width:46px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,224,138,.8))}
 .shiplabel:hover,.shiplabel:focus-visible{background:var(--gold);color:#111;outline:none}
-#lbMirror{left:54%;top:26%} #lbShield{left:58%;top:57%} #lbInst{left:53%;top:74%}
+#lbMirror{left:57%;top:23%} #lbShield{left:61%;top:56%} #lbInst{left:56%;top:75%}
 @media(max-width:1180px){.shiplabels{display:none}}
 /* wormhole overlay */
 #wormhole{position:fixed;inset:0;z-index:55;pointer-events:none;opacity:0;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(140,170,255,.16) 0deg 6deg,transparent 6deg 14deg),radial-gradient(circle at 50% 50%,transparent 0 12%,rgba(90,60,200,.28) 34%,rgba(1,2,10,.94) 78%)}
 #wormhole.on{animation:worm 3.4s ease-in-out forwards}
 @keyframes worm{0%{opacity:0;transform:scale(1.6) rotate(0deg)}18%{opacity:1}55%{transform:scale(.55) rotate(150deg);opacity:1}82%{transform:scale(2.6) rotate(320deg);opacity:1}100%{opacity:0;transform:scale(3.4) rotate(400deg)}}
+
+
+/* ===== MODO VIAJE / MISION: nada se tapa con nada ===== */
+#hero.travel .topbar,#hero.travel .telemetry,#hero.travel .zonenav{opacity:.14}
+#hero.travel .sidebtn,#hero.travel .hint,#hero.travel .shiplabels,#hero.travel .hotspot,#hero.travel .scrollcue{opacity:0;pointer-events:none}
+#hero.mission .topbar,#hero.mission .telemetry,#hero.mission .zonenav,#hero.mission .sidebtn,#hero.mission .controls,#hero.mission .hint,#hero.mission #targets,#hero.mission #hud,#hero.mission .shiplabels,#hero.mission .hotspot,#hero.mission .scrollcue,#hero.mission .panel{display:none!important}
+#missionHud{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;right:12px;z-index:22;display:none;align-items:stretch;gap:8px;pointer-events:none}
+#hero.mission #missionHud{display:flex}
+#missionHud .mchip{flex:1 1 0;min-width:0;background:rgba(2,8,20,.78);border:1px solid rgba(103,232,249,.55);border-radius:14px;padding:8px 12px;backdrop-filter:blur(10px);box-shadow:0 0 18px rgba(34,211,238,.16),inset 0 1px 0 rgba(255,255,255,.12)}
+#missionHud .mchip small{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:#a5f3fc;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#missionHud .mchip b{display:block;font-size:clamp(17px,3.4vw,24px);line-height:1.12;font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap}
+#missionHud .mchip b em{font-style:normal;font-size:11px;color:#a5f3fc;letter-spacing:.08em}
+#btnMissionExit{pointer-events:auto;flex:none;background:rgba(2,8,20,.85);color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:14px;padding:8px 16px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;font-size:12px;cursor:pointer;backdrop-filter:blur(10px)}
+#btnMissionExit:hover,#btnMissionExit:focus-visible{background:#fff;color:#000;outline:2px solid #22d3ee}
+#missionMsg{position:absolute;top:calc(92px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%) translateY(-8px);z-index:22;width:min(620px,92vw);background:rgba(2,8,20,.84);border:1px solid rgba(103,232,249,.6);border-radius:16px;padding:12px 18px;text-align:center;font-size:14px;line-height:1.5;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;backdrop-filter:blur(10px);box-shadow:0 16px 44px rgba(0,0,0,.55)}
+#missionMsg.on{opacity:1;transform:translateX(-50%)}
+#missionMsg b{color:#a5f3fc}
+#missionControls{position:absolute;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:22;display:none;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#hero.mission #missionControls{display:flex}
+#missionControls .mleft{display:flex;gap:10px}
+#missionControls button{pointer-events:auto;width:64px;height:64px;border-radius:50%;background:rgba(2,8,20,.72);color:#fff;border:1.5px solid rgba(103,232,249,.75);font-size:24px;font-weight:900;cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 0 20px rgba(34,211,238,.22);touch-action:none;-webkit-tap-highlight-color:transparent}
+#missionControls button:active{background:#22d3ee;color:#03202b;transform:scale(.95)}
+#btnMissionJump{width:auto!important;border-radius:999px!important;padding:0 26px;font-size:15px!important;letter-spacing:.12em;background:linear-gradient(180deg,#b8fbff,#22d3ee 60%,#0891b2)!important;color:#03202b!important;border-color:#a5f3fc!important}
+#missionOver{position:absolute;inset:0;z-index:24;display:none;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at center,rgba(1,4,14,.28),rgba(1,4,14,.78))}
+#hero.mission.over #missionOver{display:flex}
+#missionOver .card{width:min(460px,94vw);background:linear-gradient(180deg,rgba(6,14,32,.96),rgba(2,5,16,.97));border:1px solid rgba(103,232,249,.65);border-radius:24px;padding:28px 26px 24px;text-align:center;box-shadow:0 34px 90px rgba(0,0,0,.7),0 0 34px rgba(34,211,238,.18)}
+#missionOver .k{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#a5f3fc;font-weight:900}
+#missionOver h2{font-family:var(--serif);font-size:clamp(28px,6vw,40px);margin:8px 0 6px;line-height:1.05;color:#fff}
+#missionOver p{color:var(--muted);line-height:1.6;font-size:14.5px;margin:0 0 18px}
+#missionOver .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
+#missionOver .stats div{background:rgba(255,255,255,.05);border:1px solid rgba(103,232,249,.3);border-radius:14px;padding:12px 6px}
+#missionOver .stats small{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:#a5f3fc;font-weight:900}
+#missionOver .stats b{font-size:22px;font-variant-numeric:tabular-nums}
+#missionOver .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#missionOver .row button{border-radius:999px;padding:14px 24px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;font-size:13px;cursor:pointer;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06);color:#fff}
+#missionOver .row button.primary{background:linear-gradient(180deg,#b8fbff,#22d3ee 60%,#0891b2);color:#03202b;border-color:#a5f3fc}
+#missionOver .row button:hover{background:#fff;color:#000}
 
 /* ============ JOURNEY SECTIONS ============ */
 /* scroll rail: where you are in the voyage, always visible, never in the way */
@@ -286,6 +330,88 @@ main{position:relative;background:var(--bg)}
 footer{padding:44px 20px calc(44px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);color:var(--muted);font-size:12px;line-height:1.7;background:#01020a}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
+
+/* ============ BUSCAMINAS ESPACIAL ============ */
+#buscaminas{background:radial-gradient(ellipse at 8% -10%,rgba(232,179,42,.15),transparent 52%),radial-gradient(ellipse at 96% 108%,rgba(34,211,238,.12),transparent 50%),#04030c}
+.minewrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);gap:28px;margin-top:40px;align-items:start}
+.mineboard-card{background:linear-gradient(180deg,rgba(14,18,38,.96),rgba(4,6,18,.97));border:1px solid rgba(255,224,138,.4);border-radius:24px;padding:18px;box-shadow:0 34px 90px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.1)}
+.mineconsole{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.mineconsole .read{background:#02040e;border:1px solid rgba(103,232,249,.4);border-radius:12px;padding:7px 14px;text-align:center;min-width:104px}
+.mineconsole .read small{display:block;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:#a5f3fc;font-weight:900}
+.mineconsole .read b{font-size:24px;font-variant-numeric:tabular-nums;color:#fff;line-height:1.1}
+#btnMineFace{width:62px;height:62px;flex:none;border-radius:50%;background:linear-gradient(180deg,#ffd76a,#e8b32a 58%,#b97f0e);border:2px solid #ffe08a;color:#241703;font-size:27px;cursor:pointer;box-shadow:0 10px 28px rgba(232,179,42,.35)}
+#btnMineFace:hover{background:#fff}
+#btnMineFace:active{transform:scale(.94)}
+#mineBoard{display:grid;gap:3px;width:100%;max-width:640px;margin:0 auto;touch-action:manipulation}
+.mcell{aspect-ratio:1;min-width:0;min-height:0;padding:0;border-radius:18%;cursor:pointer;position:relative;
+  background:linear-gradient(145deg,#3b4a73,#1c2747 55%,#111a33);border:1px solid rgba(165,243,252,.34);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -3px 6px rgba(0,0,0,.45);
+  color:#fff;font-weight:900;font-size:clamp(11px,2.4vw,19px);line-height:1;display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;transition:transform .08s,background .15s}
+.mcell::after{content:"";position:absolute;inset:34%;border:1.5px solid rgba(255,224,138,.5);transform:rotate(45deg);pointer-events:none}
+.mcell:hover{transform:translateY(-1px);border-color:#ffe08a}
+.mcell:active{transform:scale(.93)}
+.mcell.open{background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.16) 0 1.5px,transparent 2.5px),radial-gradient(circle at 74% 68%,rgba(165,243,252,.2) 0 1.5px,transparent 2.5px),linear-gradient(160deg,#0a1128,#05081a);border-color:rgba(255,255,255,.1);box-shadow:inset 0 2px 8px rgba(0,0,0,.65);cursor:default}
+.mcell.open::after{display:none}
+.mcell.open:hover{transform:none}
+.mcell.flag{background:linear-gradient(145deg,#6b4d08,#3d2c04 60%,#241a02);border-color:#ffe08a;color:#ffe08a}
+.mcell.flag::after{display:none}
+.mcell.mine{background:radial-gradient(circle,#7f1d2d,#2b0710 72%);border-color:#fda4af;color:#fff}
+.mcell.mine::after{display:none}
+.mcell.boom{background:radial-gradient(circle,#fff7ed,#f97316 38%,#991b1b 78%);border-color:#fff;color:#450a0a}
+.mcell.wrong{color:#fda4af;text-decoration:line-through}
+.mcell.n1{color:#7dd3fc}.mcell.n2{color:#86efac}.mcell.n3{color:#fda4af}.mcell.n4{color:#c4b5fd}
+.mcell.n5{color:#fcd34d}.mcell.n6{color:#67e8f9}.mcell.n7{color:#f0abfc}.mcell.n8{color:#fff}
+.minebar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.seg{display:flex;background:rgba(2,4,14,.85);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;color:var(--muted);border-radius:999px;padding:10px 16px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:11.5px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#171106}
+.seg.cyan button[aria-pressed="true"]{background:#22d3ee;color:#03202b}
+.minebar .spacer{flex:1}
+#mineMsg{margin-top:14px;background:rgba(5,8,20,.92);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:0 14px 14px 0;padding:15px 18px;font-size:15px;line-height:1.6;min-height:58px}
+#mineMsg b{color:var(--gold2)}
+.game-side{background:linear-gradient(180deg,rgba(10,16,34,.94),rgba(4,6,16,.95));border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.game-side h3{margin:0 0 12px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2)}
+.game-side ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:13px}
+.game-side li{color:var(--muted);line-height:1.6;font-size:14.5px;padding-left:30px;position:relative}
+.game-side li i{position:absolute;left:0;top:1px;width:20px;height:20px;border:1.5px solid var(--gold);transform:rotate(45deg);display:flex;align-items:center;justify-content:center;font-style:normal}
+.game-side li i::after{content:"";width:5px;height:5px;background:var(--gold2)}
+.game-side li b{color:var(--ink)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}
+.statgrid div{background:rgba(2,6,18,.85);border:1px solid rgba(255,224,138,.24);border-radius:14px;padding:11px 13px}
+.statgrid small{display:block;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:900}
+.statgrid b{font-size:19px;font-variant-numeric:tabular-nums;color:#fff}
+/* ============ SERPIENTE DEL WEBB ============ */
+#serpiente{background:radial-gradient(ellipse at 92% -10%,rgba(34,211,238,.16),transparent 52%),radial-gradient(ellipse at 4% 108%,rgba(232,121,249,.12),transparent 50%),#02040e}
+.snakewrap{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(280px,.82fr);gap:28px;margin-top:40px;align-items:start}
+#snakeStage{position:relative;border:1px solid rgba(103,232,249,.5);border-radius:24px;overflow:hidden;background:#01030d;box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 34px rgba(34,211,238,.14)}
+#snakeCanvas{display:block;width:100%;aspect-ratio:24/17;touch-action:none;cursor:crosshair}
+#snakeOverlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at center,rgba(1,4,14,.3),rgba(1,4,14,.8));text-align:center}
+#snakeOverlay.off{display:none}
+#snakeOverlay .card{max-width:430px}
+#snakeOverlay .k{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:#a5f3fc;font-weight:900}
+#snakeOverlay h3{font-family:var(--serif);font-size:clamp(27px,5vw,38px);margin:8px 0;color:#fff;line-height:1.05}
+#snakeOverlay p{color:var(--muted);line-height:1.6;font-size:14.5px;margin:0 0 18px}
+#snakeOverlay button{border-radius:999px;padding:15px 28px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;font-size:13px;cursor:pointer;border:1px solid #a5f3fc;background:linear-gradient(180deg,#b8fbff,#22d3ee 60%,#0891b2);color:#03202b}
+#snakeOverlay button:hover{background:#fff}
+.snakehud{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.snakehud .chip{flex:1 1 100px;background:rgba(2,8,20,.9);border:1px solid rgba(103,232,249,.4);border-radius:14px;padding:9px 14px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#a5f3fc;font-weight:900}
+.snakehud .chip b{display:block;color:#fff;font-size:21px;letter-spacing:0;font-variant-numeric:tabular-nums;line-height:1.15}
+.dpad{display:grid;grid-template-columns:repeat(3,62px);grid-template-rows:repeat(3,62px);gap:7px;justify-content:center;margin-top:22px}
+.dpad button{border-radius:18px;background:rgba(2,8,20,.85);color:#fff;border:1.5px solid rgba(103,232,249,.6);font-size:22px;font-weight:900;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.dpad button:active{background:#22d3ee;color:#03202b;transform:scale(.94)}
+.dpad .up{grid-column:2}.dpad .left{grid-column:1;grid-row:2}.dpad .mid{grid-column:2;grid-row:2;border-color:rgba(255,224,138,.55);color:var(--gold2);font-size:17px}
+.dpad .right{grid-column:3;grid-row:2}.dpad .down{grid-column:2;grid-row:3}
+@media(max-width:900px){.minewrap,.snakewrap{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .mineboard-card{padding:12px;border-radius:20px}
+ .mineconsole .read{min-width:86px;padding:6px 10px}.mineconsole .read b{font-size:20px}
+ #btnMineFace{width:54px;height:54px;font-size:23px}
+ #mineBoard{gap:2px}
+ .game-side{padding:20px}
+ .dpad{grid-template-columns:repeat(3,68px);grid-template-rows:repeat(3,68px)}
+}
+
 @media(max-width:1100px){.pos{display:none}}
 @media(max-width:860px){.game{grid-template-columns:1fr}.world{grid-template-columns:1fr}.world .ph{min-height:230px}.world.flip .ph{order:0}.tetris{display:none}}
 @media(max-width:1180px){.zonenav{display:none}}
@@ -294,25 +420,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
  .telemetry{display:none}
  h1{font-size:42px}.topbar{padding:14px 16px 30px}
  .sub{font-size:13.5px;line-height:1.5;max-width:94vw}
- .hint{bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12px;padding:9px 14px;border-radius:14px}
+ .hint{bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:12px;padding:9px 14px;border-radius:14px;max-height:96px;overflow:auto}
+ .sub{max-width:60vw}
  .hotspot span{display:none}
  #hsMirror{left:50%;top:52%}
  .legend{display:none}
- .sidebtn{top:auto;bottom:calc(222px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:none;min-height:0;padding:13px 16px;writing-mode:horizontal-tb;font-size:11px;letter-spacing:.1em}
- .sidebtn.left{left:10px;border:1px solid rgba(255,224,138,.5);border-radius:999px}
- .sidebtn.right{right:10px;border:1px solid rgba(255,224,138,.5);border-radius:999px}
+ .sidebtn{top:calc(12px + env(safe-area-inset-top,0px));bottom:auto;transform:none;min-height:46px;padding:11px 15px;writing-mode:horizontal-tb;font-size:11px;letter-spacing:.09em}
+ .sidebtn.left{left:auto;right:10px;border:1px solid rgba(255,224,138,.5);border-radius:999px}
+ .sidebtn.right{right:10px;top:calc(66px + env(safe-area-inset-top,0px));border:1px solid rgba(255,224,138,.5);border-radius:999px}
  .panel{top:12px;left:12px;right:12px;width:auto;max-height:calc(100% - 150px);border-radius:20px}
  #panelWebb,#panelTargets{left:12px;right:12px}
  #targets{bottom:calc(128px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:6px}
+ #hud{left:10px;right:10px;transform:none;min-width:0}
+ #missionHud{gap:6px;left:8px;right:8px}
+ #missionHud .mchip{padding:7px 8px;border-radius:12px}
+ #missionHud .mchip.hideS{display:none}
+ #btnMissionExit{padding:8px 11px;font-size:11px;border-radius:12px}
+ #missionMsg{top:calc(84px + env(safe-area-inset-top,0px));font-size:13px;padding:10px 14px}
+ #missionControls button{width:60px;height:60px}
  #targets button{flex:1 1 42%;padding:9px 8px;font-size:10.5px;border-radius:14px}
  .controls{bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-radius:24px;width:calc(100vw - 16px);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:8px;margin-bottom:0}
  .controls button{padding:9px 2px;font-size:10px;letter-spacing:0;justify-content:center;gap:5px;min-height:48px}
  .controls button .ico{width:20px;height:20px;font-size:10px}
- #btnWorm{grid-column:span 2}
- #btnReset{grid-column:2/span 2}
- #hud{top:8px}
  .scrollcue{display:none}
  .sec{padding:76px 16px}
+ .flylong{display:none}
+ #intro .loadmsg{left:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));font-size:10px;letter-spacing:.18em}
+ #btnSkip{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
 @media(prefers-reduced-motion:reduce){.panel,.reveal,.curtain,.world .ph img{transition:none}.hotspot i,.scrollcue::after{animation:none}html{scroll-behavior:auto}}
 </style>
@@ -323,22 +457,24 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <div id="intro" aria-hidden="true">
   <video id="introVideo" src="intro.mp4" poster="asset-6a53fc1c916b.jpg" autoplay muted playsinline preload="auto"></video>
-  <div class="loadmsg">La escena carga detrás del vídeo</div>
+  <div class="loadmsg">Cargando la escena</div>
   <button id="btnSkip" type="button">Saltar intro ▸</button>
 </div>
 <div id="herostill" aria-hidden="true"></div>
 
 <!-- ================= HERO ================= -->
 <section id="hero" aria-label="Escena principal interactiva del telescopio James Webb">
+<div id="skyPhoto" aria-hidden="true"></div>
+<div id="skyShade" aria-hidden="true"></div>
 <canvas id="scene" aria-label="Escena 3D interactiva con el modelo oficial de la NASA del telescopio James Webb, dorado y metálico, flotando sobre la banda alargada de la Vía Láctea en un cielo profundo de nebulosas y estrellas. Arrastra para girarlo; pincha una pieza de la nave para resaltarla o pilota hasta un objetivo."></canvas>
 <div id="destTint"></div>
 <div class="vignette"></div>
 
 <header class="topbar">
   <div>
-    <div class="kicker">Telescopio espacial · Escena principal</div>
+    <div class="kicker">Telescopio espacial · L2</div>
     <h1>James <span>Webb</span></h1>
-    <p class="sub"><strong>Mirar atrás en el tiempo.</strong> Esto no es un dibujo: es el <strong>modelo 3D oficial de la NASA</strong>, pieza a pieza, flotando sobre la banda alargada de la Vía Láctea. Agárralo, gíralo, desármalo. Y luego pilótalo: apunta a un objetivo a miles de años luz y atraviesa un agujero de gusano.</p>
+    <p class="sub"><strong>Mirar atrás en el tiempo.</strong> El <strong>modelo 3D oficial de la NASA</strong>, pieza a pieza, sobre la banda de la Vía Láctea. Gíralo, desármalo… o pulsa <strong>Pilotar misión</strong> y corre con él.</p>
   </div>
   <div class="pos">
     <span class="pill">Posición · <b>L2 · 1,5 M km</b> de la Tierra</span>
@@ -391,7 +527,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </dl>
   <h3>Por qué se esconde del Sol</h3>
   <p>Webb ve en infrarrojo: el calor es luz que lo ciega. El parasol separa un lado a unos +85 °C del lado frío a −223 °C. Su instrumento MIRI trabaja aún más frío: −266 °C, a solo 7 grados del cero absoluto.</p>
-  <p class="credit">La nave es el modelo 3D oficial de la NASA «James Webb (B)» (repositorio NASA-3D-Resources, dominio público), descargado de ese repositorio y optimizado para la web (compresión Draco decodificada, geometría soldada y cuantizada), con los materiales metálicos ajustados para esta escena: oro, Kapton plateado y púrpura, panel solar. Fondo de la escena: un cielo profundo generado para esta página a partir de la panorámica real de la Vía Láctea (ESO/S. Brunier): la banda alargada de la galaxia cruza detrás de la nave, en su mismo plano, rodeada de nebulosas azules, ámbar y rojas y de miles de estrellas con paralaje. Destinos: nebulosa de Orión y Pilares de la Creación (NASA/ESA, Hubble) y primer campo profundo del Webb, SMACS 0723 (NASA/ESA/CSA/STScI). Vídeo de intro: el que trajiste tú.</p>
+  <p class="credit">La nave es el modelo 3D oficial de la NASA «James Webb (B)» (repositorio NASA-3D-Resources, dominio público), descargado de ese repositorio y optimizado para la web (compresión Draco decodificada, geometría soldada y cuantizada), con los materiales metálicos ajustados para esta escena: oro, Kapton plateado y púrpura, panel solar. Fondo de la escena: la panorámica real de la Vía Láctea (ESO/S. Brunier) a pantalla completa, sin envolverla en una esfera que la amplíe y la pixele, con capas de estrellas 3D a distintas distancias que se mueven con paralaje al mover el ratón o el dedo. Destinos: nebulosa de Orión y Pilares de la Creación (NASA/ESA, Hubble) y primer campo profundo del Webb, SMACS 0723 (NASA/ESA/CSA/STScI). Vídeo de intro: el que trajiste tú.</p>
 </aside>
 
 <aside class="panel hiddenR off" id="panelTargets" aria-label="Objetivos de viaje del telescopio">
@@ -406,7 +542,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <button type="button" data-dest="profundo">■ Campo ultraprofundo<small>13.000 M años luz · las primeras galaxias</small></button>
   </div>
   <h3>Cómo se viaja</h3>
-  <p>Con <b style="color:var(--ink)">Pilotar</b> activado, arrastra para virar, toca un punto del cielo para apuntar a él, o usa W A S D. El botón <b style="color:var(--ink)">Agujero de gusano</b> dispara el salto directo al campo profundo: 13.000 millones de años luz en un parpadeo.</p>
+  <p>Al elegir un objetivo, la nave salta hasta él. El botón <b style="color:var(--ink)">Agujero de gusano</b> dispara el salto directo al campo profundo: 13.000 millones de años luz en un parpadeo. Y <b style="color:var(--ink)">Pilotar misión</b> convierte la portada en una pista: el Webb en pequeño, de frente, esquivando obstáculos.</p>
   <h3>Y la mini-nave</h3>
   <p>Más abajo, en la sección <b style="color:var(--ink)">La mini-nave</b>, el mismo modelo 3D de la NASA, en pequeño, se pilota como un videojuego: ratón o dedo, objetivos que observar y micrometeoritos que esquivar.</p>
 </aside>
@@ -422,11 +558,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <a href="#despliegue">El despliegue <i></i></a>
   <a href="#orbita">Órbita L2 · el juego <i></i></a>
   <a href="#mininave">La mini-nave <i></i></a>
+  <a href="#buscaminas">Buscaminas espacial <i></i></a>
+  <a href="#serpiente">Serpiente del Webb <i></i></a>
   <a href="#mundos">Mundos <i></i></a>
   <a href="#vortice">Agujero negro <i></i></a>
   <a href="#bigbang">Big Bang <i></i></a>
 </nav>
-<div class="hint" id="hint"><b>Arrastra el Webb</b> para girarlo · <b>Pincha una pieza</b> para resaltarla · <b>Pilotar</b> para viajar a un objetivo</div>
+<div class="hint" id="hint"><b>Arrastra el Webb</b> para girarlo · <b>Pincha una pieza</b> para resaltarla · <b>Pilotar misión</b>: esquiva, salta y recoge fotones</div>
 <div class="scrollcue" aria-hidden="true">Baja · hay mucho más</div>
 
 <div id="targets" role="group" aria-label="Objetivos de viaje">
@@ -436,10 +574,42 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <button data-tgt="profundo" aria-pressed="false">■ Campo ultraprofundo<small>13.000 M años luz · galaxias</small></button>
 </div>
 
+
+<div id="missionHud" role="status" aria-live="polite" aria-label="Marcador de la misión">
+  <div class="mchip"><small>Distancia</small><b><span id="mDist">0</span> <em>m</em></b></div>
+  <div class="mchip"><small>Fotones ◆</small><b id="mPhotons">0</b></div>
+  <div class="mchip hideS"><small>Velocidad</small><b><span id="mSpeed">0</span> <em>km/s</em></b></div>
+  <div class="mchip"><small>Escudo</small><b id="mShield">◆◆◆</b></div>
+  <button id="btnMissionExit" type="button">✕ Salir</button>
+</div>
+<div id="missionMsg" role="status" aria-live="polite"></div>
+<div id="missionControls" aria-label="Controles táctiles de la misión">
+  <div class="mleft">
+    <button id="btnMissionLeft" type="button" aria-label="Mover el Webb a la izquierda">◀</button>
+    <button id="btnMissionRight" type="button" aria-label="Mover el Webb a la derecha">▶</button>
+  </div>
+  <button id="btnMissionJump" type="button" aria-label="Saltar">↑ Saltar</button>
+</div>
+<div id="missionOver" role="dialog" aria-modal="false" aria-labelledby="mOverTitle">
+  <div class="card">
+    <div class="k">Misión terminada</div>
+    <h2 id="mOverTitle">El parasol ha aguantado lo suyo</h2>
+    <p id="mOverText">Tres impactos y el escudo dice basta. El Webb de verdad lleva desde 2022 esquivando micrometeoritos a 1,5 millones de km: tú has durado esto.</p>
+    <div class="stats">
+      <div><small>Distancia</small><b id="mFinalDist">0 m</b></div>
+      <div><small>Fotones</small><b id="mFinalPhotons">0</b></div>
+      <div><small>Puntos</small><b id="mFinalScore">0</b></div>
+    </div>
+    <div class="row">
+      <button id="btnMissionRetry" class="primary" type="button">↺ Otra misión</button>
+      <button id="btnMissionHome" type="button">Volver a la nave</button>
+    </div>
+  </div>
+</div>
 <nav class="controls" aria-label="Controles de la escena">
   <button id="btnDeploy" class="primary"><span class="ico">⬢</span> Desplegar</button>
-  <button id="btnFly" aria-pressed="false"><span class="ico">▶</span> Pilotar</button>
-  <button id="btnWorm"><span class="ico">◎</span> Agujero de gusano</button>
+  <button id="btnFly" aria-pressed="false" aria-label="Pilotar: iniciar la misión corredora con el Webb en pequeño"><span class="ico">▶</span> Pilotar<span class="flylong"> misión</span></button>
+  <button id="btnWorm" aria-label="Agujero de gusano: salto al campo profundo"><span class="ico">◎</span> <span class="flylong">Agujero de </span>gusano</button>
   <button id="btnExplode"><span class="ico">✦</span> Desarmar</button>
   <button id="btnPush"><span class="ico">➤</span> Empujón</button>
   <button id="btnZoomIn"><span class="ico">＋</span> Zoom</button>
@@ -453,6 +623,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <a href="#despliegue" data-zone="despliegue"><span>Despliegue</span><i></i></a>
   <a href="#orbita" data-zone="orbita"><span>Órbita L2</span><i></i></a>
   <a href="#mininave" data-zone="mininave"><span>Mini-nave</span><i></i></a>
+  <a href="#buscaminas" data-zone="buscaminas"><span>Buscaminas</span><i></i></a>
+  <a href="#serpiente" data-zone="serpiente"><span>Serpiente</span><i></i></a>
   <a href="#scrubsec" data-zone="scrubsec"><span>El vídeo</span><i></i></a>
   <a href="#mundos" data-zone="mundos"><span>Mundos</span><i></i></a>
   <a href="#vortice" data-zone="vortice"><span>Agujero negro</span><i></i></a>
@@ -552,6 +724,106 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
+
+<!-- ================= BUSCAMINAS ESPACIAL ================= -->
+<section class="sec" id="buscaminas" aria-label="Buscaminas espacial: campo de micrometeoritos">
+  <div class="ghost" aria-hidden="true">04</div>
+  <div class="wrap">
+    <div class="eyebrow">Sala de juegos · Para adultos · 04</div>
+    <h2>Buscaminas:<br>campo de micrometeoritos</h2>
+    <p class="lead">El clásico de siempre, con la lógica intacta y el tablero en grande: cada número cuenta los micrometeoritos que tocan esa casilla. Marca con una <strong style="color:var(--ink)">baliza ⚑</strong> donde creas que hay uno, despeja el resto y no toques ninguno. La primera casilla siempre abre un claro, como debe ser.</p>
+    <div class="minewrap">
+      <div class="mineboard-card">
+        <div class="mineconsole" role="status" aria-live="polite">
+          <div class="read"><small>✹ Por marcar</small><b id="mineLeft">036</b></div>
+          <button id="btnMineFace" type="button" aria-label="Nueva partida de buscaminas">⬢</button>
+          <div class="read"><small>Tiempo</small><b id="mineTime">000</b></div>
+        </div>
+        <div id="mineBoard" role="grid" aria-label="Tablero del buscaminas espacial"></div>
+        <div class="minebar">
+          <div class="seg" role="group" aria-label="Modo de toque">
+            <button id="btnMineReveal" type="button" aria-pressed="true">◎ Revelar</button>
+            <button id="btnMineFlag" type="button" aria-pressed="false">⚑ Baliza</button>
+          </div>
+          <div class="spacer"></div>
+          <div class="seg" role="group" aria-label="Dificultad">
+            <button type="button" data-mine-level="cadete" aria-pressed="false">Cadete</button>
+            <button type="button" data-mine-level="operador" aria-pressed="true">Operador</button>
+            <button type="button" data-mine-level="comandante" aria-pressed="false">Comandante</button>
+          </div>
+        </div>
+        <div id="mineMsg" role="status" aria-live="polite"><b>Tablero Operador:</b> 14 × 14 con 36 micrometeoritos. Toca una casilla para empezar; el primer claro está garantizado.</div>
+      </div>
+      <aside class="game-side" aria-label="Cómo se juega y marcador">
+        <h3>Reglas de adulto</h3>
+        <ul>
+          <li><i></i><b>El número manda.</b> Un 3 rodeado de tres balizas ya no esconde nada más: toca ese número y se abren de golpe todas sus vecinas sin marcar. Es el atajo de los que saben.</li>
+          <li><i></i><b>Balizas sin ratón.</b> Activa el modo ⚑, mantén pulsada una casilla o usa el botón derecho. En el móvil, el modo baliza es tu mejor amigo.</li>
+          <li><i></i><b>Densidad seria.</b> Comandante mete 54 micrometeoritos en 16 × 16: un 21 % del tablero. Ahí ya no se adivina, se deduce.</li>
+          <li><i></i><b>El Webb de verdad</b> sufrió un impacto de micrometeorito en un segmento en mayo de 2022 y siguió trabajando. Tú solo tienes una vida por partida.</li>
+        </ul>
+        <div class="statgrid" role="status" aria-live="polite">
+          <div><small>Despejado</small><b id="minePct">0 %</b></div>
+          <div><small>Balizas puestas</small><b id="mineFlags">0</b></div>
+          <div><small>Partidas ganadas</small><b id="mineWins">0</b></div>
+          <div><small>Mejor tiempo · sesión</small><b id="mineBest">—</b></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERPIENTE DEL WEBB ================= -->
+<section class="sec" id="serpiente" aria-label="La serpiente del Webb">
+  <div class="ghost" aria-hidden="true">05</div>
+  <div class="wrap">
+    <div class="eyebrow">Sala de juegos · Para adultos · 05</div>
+    <h2>La serpiente del Webb:<br>una estela de oro</h2>
+    <p class="lead">La serpiente de los móviles antiguos, crecida: el Webb en pequeño deja una estela de placas doradas y recoge fotones. Cada cinco fotones subes de nivel, la nave acelera y el campo se llena de asteroides. De vez en cuando aparece un <strong style="color:var(--ink)">paquete de datos</strong> que caduca en segundos: cógelo y suma 50 puntos aligerando la estela.</p>
+    <div class="snakewrap">
+      <div>
+        <div class="snakehud" role="status" aria-live="polite">
+          <span class="chip">Puntos<b id="snakeScore">0</b></span>
+          <span class="chip">Nivel<b id="snakeLevel">1</b></span>
+          <span class="chip">Estela<b id="snakeLen">4</b></span>
+          <span class="chip">Récord · sesión<b id="snakeBest">0</b></span>
+        </div>
+        <div id="snakeStage">
+          <canvas id="snakeCanvas" aria-label="Juego de la serpiente: el telescopio James Webb en pequeño deja una estela dorada, recoge fotones y esquiva asteroides y su propia estela"></canvas>
+          <div id="snakeOverlay">
+            <div class="card">
+              <div class="k" id="snakeOverK">La estela de oro</div>
+              <h3 id="snakeOverTitle">¿Listo para orbitar?</h3>
+              <p id="snakeOverText">Flechas o W A S D en el teclado; desliza el dedo o usa la cruceta en el móvil. Las paredes, los asteroides y tu propia estela acaban la partida.</p>
+              <button id="btnSnakeStart" type="button">▶ Empezar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="game-side" aria-label="Controles y reglas de la serpiente">
+        <h3>Consola de vuelo</h3>
+        <div class="seg cyan" role="group" aria-label="Velocidad inicial" style="margin-bottom:18px">
+          <button type="button" data-snake-speed="crucero" aria-pressed="false">Crucero</button>
+          <button type="button" data-snake-speed="orbita" aria-pressed="true">Órbita</button>
+          <button type="button" data-snake-speed="reentrada" aria-pressed="false">Reentrada</button>
+        </div>
+        <ul>
+          <li><i></i><b>Fotón ◆ = 10 puntos</b> y un segmento más de estela. Cada cinco, nivel nuevo: más velocidad y tres asteroides más.</li>
+          <li><i></i><b>Paquete de datos ▣ = 50 puntos</b> y te recorta dos segmentos. Dura seis segundos; si dudas, se pierde.</li>
+          <li><i></i><b>Sin red de seguridad:</b> las paredes matan, como en el original. La pausa es la tecla P o el botón central de la cruceta.</li>
+        </ul>
+        <div class="dpad" aria-label="Cruceta de dirección">
+          <button class="up" type="button" data-dir="0,-1" aria-label="Arriba">▲</button>
+          <button class="left" type="button" data-dir="-1,0" aria-label="Izquierda">◀</button>
+          <button class="mid" id="btnSnakePause" type="button" aria-label="Pausar o seguir">❚❚</button>
+          <button class="right" type="button" data-dir="1,0" aria-label="Derecha">▶</button>
+          <button class="down" type="button" data-dir="0,1" aria-label="Abajo">▼</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <!-- ================= VÍDEO QUE SE MUEVE CON TU SCROLL ================= -->
 <section id="scrubsec" aria-label="Vídeo controlado por el scroll">
   <div id="scrubSticky">
@@ -571,7 +843,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="tetris left" aria-hidden="true"><i class="sq g"></i><i class="ln b"></i><i class="tp m"></i><i class="sq w"></i><i class="ln g"></i><i class="sq b"></i><i class="tp w"></i><i class="ln m"></i><i class="sq g"></i><i class="tp b"></i></div>
   <div class="tetris right" aria-hidden="true"><i class="tp b"></i><i class="sq m"></i><i class="ln w"></i><i class="sq g"></i><i class="tp w"></i><i class="ln b"></i><i class="sq w"></i><i class="ln g"></i><i class="tp m"></i><i class="sq b"></i></div>
   <div class="wrap reveal">
-    <div class="eyebrow">Hacia abajo · Cortinas de espacio-tiempo · 04</div>
+    <div class="eyebrow">Hacia abajo · Cortinas de espacio-tiempo · 06</div>
     <h2>Mundos descubiertos.<br>Y mundos por descubrir.</h2>
     <p class="lead">Cada cortina que se abre es un salto en el tiempo: cuanto más lejos miras, más atrás ves. Los bloques de los lados caen a ritmos distintos porque aquí cada capa de la página viaja a su propia velocidad — como la luz de cada época.</p>
 
@@ -609,9 +881,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <!-- ================= FONDO QUE VIBRA Y GIRA ================= -->
 <section class="sec" id="vortice" aria-label="Fondo interactivo: el vórtice">
-  <div class="ghost" aria-hidden="true">05</div>
+  <div class="ghost" aria-hidden="true">07</div>
   <div class="wrap reveal">
-    <div class="eyebrow" style="justify-content:center">Generado con algoritmos · 05</div>
+    <div class="eyebrow" style="justify-content:center">Generado con algoritmos · 07</div>
     <h2>Un agujero negro, vivo,<br>hecho con algoritmos</h2>
     <p class="lead" style="margin:0 auto">Nada de vídeo pegado: el disco de acreción naranja gira en tiempo real — más rápido cerca del centro, como manda la física —, la luz se dobla en el anillo de fotones y los chorros azules salen retorciéndose por los polos, como en el vídeo que trajiste. Mueve el ratón o el dedo: el giro acelera, la materia cae y el espacio tiembla.</p>
   </div>
@@ -621,9 +893,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <!-- ================= BIG BANG · EL FONDO DE TODO ================= -->
 <section class="sec" id="bigbang" aria-label="El Big Bang y las teorías modernas">
-  <div class="ghost" aria-hidden="true">06</div>
+  <div class="ghost" aria-hidden="true">08</div>
   <div class="wrap reveal">
-    <div class="eyebrow">Al fondo de todo · 06</div>
+    <div class="eyebrow">Al fondo de todo · 08</div>
     <h2>Y al fondo de todo,<br>el principio de todo</h2>
     <p class="lead">Todo lo que has visto bajando — Orión, los Pilares, las galaxias del campo profundo — es una sola historia contada hacia atrás. Aquí está el primer capítulo, y las preguntas que la ciencia de hoy todavía no sabe cerrar.</p>
     <div class="timeline">
@@ -653,9 +925,10 @@ if(!window.THREE){errBox.style.display='block';errBox.textContent='No se pudo ca
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var heroEl=document.getElementById('hero');
 var canvas=document.getElementById('scene');
-var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
-var maxPR=Math.min(window.devicePixelRatio||1,2),curPR=maxPR;
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+var maxPR=Math.min(window.devicePixelRatio||1,2.5),curPR=maxPR;
 renderer.setPixelRatio(curPR);
+renderer.setClearColor(0x000000,0);
 var maxAniso=renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():4;
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
@@ -673,7 +946,7 @@ function pillarsTexture(){var s=cnv(1024,640),c=s[1];c.clearRect(0,0,1024,640);f
 function galaxyTexture(){var s=cnv(1024,640),c=s[1];c.clearRect(0,0,1024,640);for(var gI=0;gI<7;gI++){var gx=90+Math.random()*844,gy=70+Math.random()*500,gr=26+Math.random()*70,tilt=Math.random()*0.9+0.25;for(var p=0;p<380;p++){var ang=Math.random()*Math.PI*2,rad=Math.pow(Math.random(),0.6)*gr;var px=gx+Math.cos(ang)*rad,py=gy+Math.sin(ang)*rad*tilt;c.fillStyle='rgba('+(200+Math.random()*55|0)+','+(190+Math.random()*50|0)+','+(170+Math.random()*60|0)+','+(0.25+Math.random()*0.6)+')';c.fillRect(px,py,1.6,1.6);}var cg=c.createRadialGradient(gx,gy,0,gx,gy,gr*0.4);cg.addColorStop(0,'rgba(255,244,214,0.85)');cg.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=cg;c.beginPath();c.arc(gx,gy,gr*0.4,0,7);c.fill();}for(var st=0;st<260;st++){c.fillStyle='rgba(255,255,255,'+(0.3+Math.random()*0.7)+')';c.fillRect(Math.random()*1024,Math.random()*640,1,1);}return new THREE.CanvasTexture(s[0]);}
 function planetTexture(){var s=cnv(1024,512),c=s[1];var g=c.createLinearGradient(0,0,0,512);g.addColorStop(0,'#7a4a30');g.addColorStop(0.45,'#a8623c');g.addColorStop(0.55,'#8a4f30');g.addColorStop(1,'#5e3420');c.fillStyle=g;c.fillRect(0,0,1024,512);for(var i=0;i<2400;i++){c.fillStyle='rgba('+(60+Math.random()*120|0)+','+(30+Math.random()*60|0)+',20,'+(0.05+Math.random()*0.14)+')';c.beginPath();c.ellipse(Math.random()*1024,Math.random()*512,10+Math.random()*60,3+Math.random()*10,0,0,7);c.fill();}c.fillStyle='rgba(240,240,235,0.9)';c.beginPath();c.ellipse(512,6,560,17,0,0,7);c.fill();c.beginPath();c.ellipse(512,506,560,19,0,0,7);c.fill();for(var w=0;w<46;w++){var cx=Math.random()*1024,cy=30+Math.random()*452;c.fillStyle='rgba(255,250,240,'+(0.14+Math.random()*0.3)+')';c.beginPath();c.ellipse(cx,cy,26+Math.random()*60,4+Math.random()*8,0,0,7);c.fill();}return new THREE.CanvasTexture(s[0]);}
 function cloudAlphaTexture(){var s=cnv(1024,512),c=s[1];c.clearRect(0,0,1024,512);for(var w=0;w<130;w++){var cx=Math.random()*1024,cy=24+Math.random()*464;c.fillStyle='rgba(255,255,255,'+(0.12+Math.random()*0.4)+')';c.beginPath();c.ellipse(cx,cy,20+Math.random()*55,4+Math.random()*9,0,0,7);c.fill();}return new THREE.CanvasTexture(s[0]);}
-scene.background=new THREE.Color(0x01020a);
+scene.background=null;
 var texLoader=new THREE.TextureLoader();
 /* ===== EL ESPECTACULO DE FONDO =====
    Nada de parches cuadrados ni discos de dibujos: una esfera de cielo profundo
@@ -683,84 +956,64 @@ var texLoader=new THREE.TextureLoader();
    lienzo se suman nebulosas de color (azul, ambar, roja, como las de un buen
    fondo de pantalla) y una galaxia espiral lejana. Encima, tres capas de
    estrellas 3D con paralaje dan la profundidad que una foto plana no tiene. */
-function paintSkyBase(ctx,W,H){
-  ctx.fillStyle='#01020a';ctx.fillRect(0,0,W,H);
-  var base=ctx.createLinearGradient(0,0,0,H);
-  base.addColorStop(0,'rgba(8,12,34,0.55)');base.addColorStop(0.5,'rgba(2,3,12,0)');base.addColorStop(1,'rgba(10,6,20,0.5)');
-  ctx.fillStyle=base;ctx.fillRect(0,0,W,H);
+function starSpriteTexture(){
+  var s=cnv(128,128),c=s[1];var g=c.createRadialGradient(64,64,0,64,64,64);
+  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(0.22,'rgba(255,255,255,0.9)');
+  g.addColorStop(0.5,'rgba(210,228,255,0.28)');g.addColorStop(1,'rgba(210,228,255,0)');
+  c.fillStyle=g;c.fillRect(0,0,128,128);
+  c.strokeStyle='rgba(255,255,255,0.55)';c.lineWidth=2;
+  c.beginPath();c.moveTo(64,6);c.lineTo(64,122);c.moveTo(6,64);c.lineTo(122,64);c.stroke();
+  var t=new THREE.CanvasTexture(s[0]);t.encoding=THREE.sRGBEncoding;return t;
 }
-function skySphereFrom(img){
-  var W=4096,H=2048,s=cnv(W,H),c=s[1];c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';
-  paintSkyBase(c,W,H);
-  if(img){
-    /* the real Milky Way panorama, stretched full-bleed around the sphere */
-    c.globalAlpha=0.82;c.drawImage(img,0,0,W,H);c.globalAlpha=1;
-    /* deepen the blacks so the panorama reads as space, not as a photo pasted on */
-    var dk=c.createLinearGradient(0,0,0,H);
-    dk.addColorStop(0,'rgba(1,2,10,0.62)');dk.addColorStop(0.34,'rgba(1,2,10,0.30)');dk.addColorStop(0.58,'rgba(1,2,10,0.34)');dk.addColorStop(1,'rgba(1,2,10,0.68)');
-    c.fillStyle=dk;c.fillRect(0,0,W,H);
+var starTex=starSpriteTexture();
+var skyLayers=[];
+function makeStarLayer(n,zMin,zMax,size,opacity,parallax,bandBias){
+  var pos=new Float32Array(n*3),col=new Float32Array(n*3),cTmp=new THREE.Color();
+  for(var i=0;i<n;i++){
+    var x=(Math.random()-0.5)*150;
+    var bandY=x*0.055+(Math.random()+Math.random()+Math.random()-1.5)*7;
+    var y=(Math.random()<bandBias)?bandY:(Math.random()-0.5)*72;
+    pos[i*3]=x;pos[i*3+1]=y;pos[i*3+2]=zMin+Math.random()*(zMax-zMin);
+    var r=Math.random();
+    if(r<0.14)cTmp.setRGB(0.72,0.83,1);else if(r<0.26)cTmp.setRGB(1,0.88,0.68);else cTmp.setRGB(1,1,1);
+    var b=0.45+Math.random()*0.55;
+    col[i*3]=cTmp.r*b;col[i*3+1]=cTmp.g*b;col[i*3+2]=cTmp.b*b;
   }
-  /* colour nebulae, soft and huge, like the user's wallpaper sky */
-  var nebs=[[0.10,0.30,'64,110,255',0.20],[0.30,0.62,'38,90,200',0.16],[0.52,0.26,'255,116,26',0.13],[0.66,0.60,'255,70,44',0.13],[0.84,0.34,'150,80,220',0.12],[0.94,0.66,'40,140,190',0.13],[0.42,0.80,'24,70,160',0.12],[0.12,0.74,'200,90,40',0.09]];
-  nebs.forEach(function(nb){
-    for(var i=0;i<26;i++){
-      var x=nb[0]*W+(Math.random()-0.5)*W*0.20,y=nb[1]*H+(Math.random()-0.5)*H*0.30,r=(0.03+Math.random()*0.085)*W;
-      var g=c.createRadialGradient(x,y,0,x,y,r);
-      g.addColorStop(0,'rgba('+nb[2]+','+(nb[3]*(0.4+Math.random()*0.6)).toFixed(3)+')');g.addColorStop(1,'rgba(0,0,0,0)');
-      c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();
-    }
-  });
-  /* reinforce the elongated galactic band at ship height: dense star river + dark dust lanes */
-  var bandY=H*0.52;
-  for(var b=0;b<9000;b++){
-    var bx=Math.random()*W,by=bandY+(Math.random()+Math.random()+Math.random()-1.5)*H*0.055;
-    var bb=Math.random();
-    c.fillStyle='rgba('+(215+Math.random()*40|0)+','+(200+Math.random()*40|0)+','+(175+Math.random()*55|0)+','+(0.16+bb*0.6).toFixed(2)+')';
-    c.fillRect(bx,by,bb<0.92?2:3.2,bb<0.92?2:3.2);
-  }
-  for(var dI=0;dI<260;dI++){
-    var dx2=Math.random()*W,dy2=bandY+(Math.random()-0.5)*H*0.075,dw=40+Math.random()*230,dh=3+Math.random()*9;
-    c.fillStyle='rgba(2,2,8,'+(0.10+Math.random()*0.22).toFixed(2)+')';
-    c.beginPath();c.ellipse(dx2,dy2,dw,dh,(Math.random()-0.5)*0.06,0,7);c.fill();
-  }
-  var core=c.createRadialGradient(W*0.335,bandY,0,W*0.335,bandY,W*0.075);
-  core.addColorStop(0,'rgba(255,238,200,0.30)');core.addColorStop(0.5,'rgba(255,214,150,0.10)');core.addColorStop(1,'rgba(0,0,0,0)');
-  c.fillStyle=core;c.fillRect(0,0,W,H);
-  /* one distant spiral galaxy, upper right: a jewel, not a cartoon */
-  (function(){var gx=W*0.80,gy=H*0.24,gr=W*0.020;c.save();c.translate(gx,gy);c.rotate(-0.5);c.scale(1,0.42);
-    for(var aI=0;aI<900;aI++){var arm=aI%2,tt=Math.pow(Math.random(),0.7),ang=arm*Math.PI+tt*4.4,rad=tt*gr;
-      var px2=Math.cos(ang)*rad+(Math.random()-0.5)*gr*0.14,py2=Math.sin(ang)*rad+(Math.random()-0.5)*gr*0.14;
-      c.fillStyle='rgba('+(200+Math.random()*55|0)+','+(195+Math.random()*45|0)+','+(215+Math.random()*40|0)+','+(0.14+Math.random()*0.5).toFixed(2)+')';
-      c.fillRect(px2,py2,1.8,1.8);}
-    var cg=c.createRadialGradient(0,0,0,0,0,gr*0.30);cg.addColorStop(0,'rgba(255,246,220,0.9)');cg.addColorStop(1,'rgba(0,0,0,0)');
-    c.fillStyle=cg;c.beginPath();c.arc(0,0,gr*0.30,0,7);c.fill();c.restore();})();
-  /* star field over everything */
-  for(var stI=0;stI<6000;stI++){
-    var sx=Math.random()*W,sy=Math.random()*H,sb=Math.random();
-    var tint=sb<0.12?'190,210,255':(sb<0.2?'255,230,190':'255,255,255');
-    c.fillStyle='rgba('+tint+','+(0.25+sb*0.75).toFixed(2)+')';
-    var sr=sb<0.94?1.8:(sb<0.99?3:4.4);c.fillRect(sx,sy,sr,sr);
-    if(sb>0.995){c.fillStyle='rgba(255,255,255,0.35)';c.fillRect(sx-5,sy+1,12,1);c.fillRect(sx+1,sy-5,1,12);}
-  }
-  var tex=new THREE.CanvasTexture(s[0]);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=maxAniso;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;
-  var sky=new THREE.Mesh(new THREE.SphereGeometry(140,48,32),new THREE.MeshBasicMaterial({map:tex,side:THREE.BackSide,depthWrite:false,fog:false}));
-  sky.name='skySphere';scene.add(sky);window.__skySphere=sky;
-  /* 3D star layers for real parallax depth */
-  function starLayer(n,rMin,rMax,size,op){
-    var g2=new THREE.BufferGeometry();var pos=new Float32Array(n*3);
-    for(var i2=0;i2<n;i2++){var th=Math.random()*Math.PI*2,ph=Math.acos(2*Math.random()-1),rr=rMin+Math.random()*(rMax-rMin);
-      pos[i2*3]=rr*Math.sin(ph)*Math.cos(th);pos[i2*3+1]=rr*Math.cos(ph)*0.7;pos[i2*3+2]=rr*Math.sin(ph)*Math.sin(th);}
-    g2.setAttribute('position',new THREE.BufferAttribute(pos,3));
-    var pts=new THREE.Points(g2,new THREE.PointsMaterial({color:0xffffff,size:size,transparent:true,opacity:op,sizeAttenuation:true,depthWrite:false}));
-    scene.add(pts);return pts;
-  }
-  window.__starLayers=[starLayer(900,40,110,0.55,0.85),starLayer(500,18,38,0.34,0.7),starLayer(160,9,16,0.22,0.55)];
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  var mat=new THREE.PointsMaterial({size:size,map:starTex,vertexColors:true,transparent:true,opacity:opacity,depthWrite:false,sizeAttenuation:true,blending:THREE.AdditiveBlending});
+  var pts=new THREE.Points(geo,mat);pts.frustumCulled=false;scene.add(pts);
+  skyLayers.push({pts:pts,mat:mat,parallax:parallax,base:opacity,phase:Math.random()*6.28});
+  return pts;
 }
-var skyImg=new Image();
-skyImg.onload=function(){setTimeout(function(){skySphereFrom(skyImg);},350);};
-skyImg.onerror=function(){skySphereFrom(null);};
-skyImg.src='asset-be760e44a3ca.jpg';
-setTimeout(function(){if(!window.__skySphere)skySphereFrom(null);},3500);
+function galaxySprite(){
+  var s=cnv(1024,512),c=s[1];c.clearRect(0,0,1024,512);
+  c.save();c.translate(512,256);c.rotate(-0.42);c.scale(1,0.4);
+  for(var i=0;i<5200;i++){
+    var arm=i%2,tt=Math.pow(Math.random(),0.62),ang=arm*Math.PI+tt*4.6+(Math.random()-0.5)*0.55;
+    var rad=tt*430,px=Math.cos(ang)*rad+(Math.random()-0.5)*26,py=Math.sin(ang)*rad+(Math.random()-0.5)*26;
+    var warm=Math.random()<0.45;
+    c.fillStyle=warm?'rgba(255,232,190,'+(0.1+Math.random()*0.55)+')':'rgba(190,214,255,'+(0.1+Math.random()*0.55)+')';
+    c.beginPath();c.arc(px,py,Math.random()<0.92?1.5:2.8,0,7);c.fill();
+  }
+  var g=c.createRadialGradient(0,0,0,0,0,150);
+  g.addColorStop(0,'rgba(255,248,224,0.95)');g.addColorStop(0.35,'rgba(255,226,170,0.4)');g.addColorStop(1,'rgba(255,226,170,0)');
+  c.fillStyle=g;c.beginPath();c.arc(0,0,150,0,7);c.fill();c.restore();
+  var tex=new THREE.CanvasTexture(s[0]);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=maxAniso;
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,opacity:0.85,depthWrite:false}));
+  sp.scale.set(17,8.5,1);sp.position.set(19,9.5,-58);scene.add(sp);
+  skyLayers.push({pts:sp,mat:sp.material,parallax:0.5,base:0.85,phase:2.1,baseX:19,baseY:9.5});
+}
+function makeDeepSky(){
+  if(skyLayers.length)return;
+  makeStarLayer(2400,-95,-62,0.34,0.75,0.25,0.72);
+  makeStarLayer(1500,-60,-38,0.42,0.85,0.55,0.6);
+  makeStarLayer(750,-36,-20,0.5,0.9,1.0,0.42);
+  makeStarLayer(260,-18,-9,0.62,0.95,1.7,0.25);
+  galaxySprite();
+}
+makeDeepSky();
 scene.add(new THREE.AmbientLight(0x8890a8,0.5));
 /* metal reflections, generated AFTER first paint so load never blocks on it */
 setTimeout(function(){try{var pmEnv=new THREE.PMREMGenerator(renderer);scene.environment=pmEnv.fromScene(new THREE.RoomEnvironment(),0.06).texture;pmEnv.dispose();}catch(e){}},2600);
@@ -773,10 +1026,12 @@ var sunEdge=new THREE.PointLight(0xff7a26,1.5,7,1.5);sunEdge.position.set(-6.5,-
    (la clave blanca, el relleno frio y el filo ambar) quedan: iluminan la nave
    sin necesidad de pintar ningun astro de mentira. */
 /* colourful nebula depth — blue, ember orange, red, like the user's own wallpaper sky */
-function nebSprite(rgba,op){var s=cnv(256,256),c=s[1];for(var i=0;i<170;i++){var x=30+Math.random()*196,y=30+Math.random()*196,r=14+Math.random()*66;var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();}var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(s[0]),transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));return sp;}
-var neb1=nebSprite('rgba(64,110,255,0.16)',0.55);neb1.scale.set(52,32,1);neb1.position.set(-17,6,-34);scene.add(neb1);
-var neb2=nebSprite('rgba(255,116,26,0.15)',0.5);neb2.scale.set(42,27,1);neb2.position.set(3,-4,-36);scene.add(neb2);
-var neb3=nebSprite('rgba(255,54,44,0.14)',0.45);neb3.scale.set(44,28,1);neb3.position.set(23,3,-35);scene.add(neb3);
+function nebSprite(rgba,op){var s=cnv(512,512),c=s[1];for(var i=0;i<300;i++){var x=60+Math.random()*392,y=60+Math.random()*392,r=26+Math.random()*130;var g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill();}
+c.globalCompositeOperation='destination-in';var mask=c.createRadialGradient(256,256,40,256,256,256);mask.addColorStop(0,'rgba(0,0,0,1)');mask.addColorStop(0.62,'rgba(0,0,0,0.85)');mask.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=mask;c.fillRect(0,0,512,512);c.globalCompositeOperation='source-over';var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(s[0]),transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending}));return sp;}
+var neb1=nebSprite('rgba(56,96,235,0.13)',0.34);neb1.scale.set(46,29,1);neb1.position.set(-19,8,-44);scene.add(neb1);
+var neb2=nebSprite('rgba(20,130,190,0.11)',0.3);neb2.scale.set(38,24,1);neb2.position.set(16,-7,-40);scene.add(neb2);
+var neb3=nebSprite('rgba(120,70,200,0.10)',0.26);neb3.scale.set(34,22,1);neb3.position.set(24,10,-48);scene.add(neb3);
+var nebSprites=[{sp:neb1,x:-19,y:8,par:0.8},{sp:neb2,x:16,y:-7,par:1.15},{sp:neb3,x:24,y:10,par:0.6}];
 /* la banda alargada de la galaxia ya no es un plano rectangular pegado detras:
    vive dentro de la esfera de cielo, a la altura de la nave, sin bordes */
 var dustGeo=new THREE.BufferGeometry();var dustN=260;var dustPos=new Float32Array(dustN*3);
@@ -897,7 +1152,7 @@ function loadRealModel(){
   var wc=whole.getCenter(new THREE.Vector3());
   realParts.forEach(function(p){var d=p.userData.center.clone().sub(wc);if(d.lengthSq()<0.04)d.set(0,1,0);d.normalize();p.userData.dir=d;});
   realActive=true;webbReal.visible=true;webbProc.visible=false;
-  hint.innerHTML='<b>Esta es la nave de verdad:</b> el modelo 3D oficial de la NASA. <b>Pincha una pieza</b> para resaltarla, <b>Desarmar</b> para separarla pieza a pieza, <b>Pilotar</b> para viajar a un objetivo.';
+  hint.innerHTML='<b>Esta es la nave de verdad:</b> el modelo 3D oficial de la NASA. <b>Pincha una pieza</b> para resaltarla, <b>Desarmar</b> para separarla pieza a pieza, <b>Pilotar misión</b> para correr con la nave en pequeño.';
  },undefined,function(){realActive=false;webbReal.visible=false;webbProc.visible=true;});
 }
 if(document.readyState==='complete')setTimeout(loadRealModel,900);
@@ -947,15 +1202,26 @@ function pickAt(cx,cy){var r=canvas.getBoundingClientRect();ndc.x=((cx-r.left)/r
   hits=raycaster.intersectObjects(shields,false);if(hits.length){selectShield(hits[0].object);return true;}
   hits=raycaster.intersectObjects([bus,busDetail,dish],false);if(hits.length){clearSelection();hint.innerHTML='<b>El bus del Webb — resaltado.</b> Ahí dentro van los instrumentos: NIRCam, NIRSpec, FGS/NIRISS y MIRI, que trabaja a −266 °C, el objeto más frío jamás puesto en el espacio.';return true;}
   return false;}
-canvas.addEventListener('pointerdown',function(e){if(openPanelId){closeAllPanels();return;}dragging=true;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;downT=performance.now();try{canvas.setPointerCapture(e.pointerId);}catch(err){}});
-canvas.addEventListener('pointermove',function(e){if(!dragging){parX=(e.clientX/window.innerWidth-0.5);parY=(e.clientY/window.innerHeight-0.5);return;}
+canvas.addEventListener('pointerdown',function(e){
+  if(mission.active){dragging=true;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;downT=performance.now();try{canvas.setPointerCapture(e.pointerId);}catch(err){}
+    if(e.pointerType==='mouse')missionJump();return;}
+  if(openPanelId){closeAllPanels();return;}dragging=true;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;downT=performance.now();try{canvas.setPointerCapture(e.pointerId);}catch(err){}});
+canvas.addEventListener('pointermove',function(e){
+  parX=(e.clientX/window.innerWidth-0.5);parY=(e.clientY/window.innerHeight-0.5);
+  if(mission.active){
+    if(e.pointerType==='mouse'){var r=heroEl.getBoundingClientRect();mission.targetX=Math.max(-2.35,Math.min(2.35,((e.clientX-r.left)/r.width-0.5)*5.6));mission.lane=Math.round(mission.targetX/2.2);}
+    else if(dragging){var dxm=e.clientX-lastX;mission.targetX=Math.max(-2.35,Math.min(2.35,mission.targetX+dxm*(5.6/Math.max(320,heroEl.clientWidth))*1.5));mission.lane=Math.round(mission.targetX/2.2);}
+    lastX=e.clientX;lastY=e.clientY;return;}
+  if(!dragging)return;
   var dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;
   if(flying){steerX=Math.max(-1,Math.min(1,steerX+dx*0.006));steerY=Math.max(-1,Math.min(1,steerY-dy*0.006));}
   else{velY=dx*0.005;velX=dy*0.005;webb.rotation.y+=velY;webb.rotation.x+=velX;}});
-function endDrag(e){if(dragging&&e&&e.clientX!==undefined){var moved=Math.hypot(e.clientX-downX,e.clientY-downY);if(moved<7&&performance.now()-downT<450){if(flying){steerX=Math.max(-1,Math.min(1,(e.clientX/window.innerWidth-0.5)*2));steerY=Math.max(-1,Math.min(1,-(e.clientY/window.innerHeight-0.5)*2));hint.innerHTML='<b>Apuntando donde has tocado.</b> La nave vira hacia ese punto: el Webb no dispara, mira — y mirar, aquí, es viajar.';}else pickAt(e.clientX,e.clientY);}}dragging=false;}
+function endDrag(e){
+  if(mission.active){if(dragging&&e&&e.pointerType!=='mouse'&&e.clientX!==undefined){var mv=Math.hypot(e.clientX-downX,e.clientY-downY);if(mv<14&&performance.now()-downT<300)missionJump();}dragging=false;return;}
+  if(dragging&&e&&e.clientX!==undefined){var moved=Math.hypot(e.clientX-downX,e.clientY-downY);if(moved<7&&performance.now()-downT<450){if(flying){steerX=Math.max(-1,Math.min(1,(e.clientX/window.innerWidth-0.5)*2));steerY=Math.max(-1,Math.min(1,-(e.clientY/window.innerHeight-0.5)*2));hint.innerHTML='<b>Apuntando donde has tocado.</b> La nave vira hacia ese punto: el Webb no dispara, mira — y mirar, aquí, es viajar.';}else pickAt(e.clientX,e.clientY);}}dragging=false;}
 canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',function(){dragging=false;});
-canvas.addEventListener('dblclick',function(){doPush();});
-canvas.addEventListener('wheel',function(e){e.preventDefault();dollyTarget=Math.max(5.2,Math.min(12.5,dollyTarget+e.deltaY*0.008));},{passive:false});
+canvas.addEventListener('dblclick',function(){if(!mission.active)doPush();});
+canvas.addEventListener('wheel',function(e){if(mission.active)return;e.preventDefault();dollyTarget=Math.max(5.2,Math.min(12.5,dollyTarget+e.deltaY*0.008));},{passive:false});
 window.addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=true;});
 window.addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;});
 function doPush(){velY+=(Math.random()>0.5?1:-1)*0.16;velX+=0.07;shake=reduced?0:0.5;pushGlow=1;if(explodeTarget===0&&deployTarget===0){deployTarget=1;setDeployUI();}}
@@ -964,16 +1230,17 @@ btnExplode.addEventListener('click',function(){if(deployTarget===0){deployTarget
 document.getElementById('btnPush').addEventListener('click',doPush);
 document.getElementById('btnZoomIn').addEventListener('click',function(){dollyTarget=Math.max(5.2,dollyTarget-1.1);});
 document.getElementById('btnZoomOut').addEventListener('click',function(){dollyTarget=Math.min(12.5,dollyTarget+1.1);});
-document.getElementById('btnReset').addEventListener('click',function(){closeAllPanels();velX=velY=0;steerX=steerY=0;focusMode=null;clearSelection();lookGoal=baseLook;webb.rotation.set(0.06,0.38,0.02);dollyTarget=camera.aspect<0.8?10.4:8.2;hint.innerHTML='<b>Arrastra el Webb</b> para girarlo · <b>Pincha una pieza</b> para resaltarla · <b>Pilotar</b> para viajar a un objetivo';});
-btnFly.addEventListener('click',function(){
-  flying=!flying;this.setAttribute('aria-pressed',flying?'true':'false');
-  this.innerHTML=flying?'<span class="ico">■</span> Parar':'<span class="ico">▶</span> Pilotar';
-  hud.classList.toggle('on',flying);targetsBar.classList.toggle('on',flying);
-  if(flying){if(deployTarget===0){deployTarget=1;setDeployUI();}hint.innerHTML='<b>Pilotas tú:</b> arrastra para virar · toca un punto del cielo para apuntar a él · <b>W A S D</b> en el teclado · elige un <b>objetivo</b> y la nave salta hasta él';hudMode.textContent='Vuelo libre';}
-  else{warpTarget=null;hint.innerHTML='<b>Arrastra el Webb</b> para girarlo · <b>Pincha una pieza</b> para resaltarla · <b>Pilotar</b> para viajar a un objetivo';}
-});
+document.getElementById('btnReset').addEventListener('click',function(){closeAllPanels();setFlying(false);velX=velY=0;steerX=steerY=0;focusMode=null;clearSelection();lookGoal=baseLook;webb.rotation.set(0.06,0.38,0.02);dollyTarget=camera.aspect<0.8?10.4:8.2;hint.innerHTML='<b>Arrastra el Webb</b> para girarlo · <b>Pincha una pieza</b> para resaltarla · <b>Pilotar misión</b>: esquiva, salta y recoge fotones';});
+function setFlying(on){
+  flying=on;
+  hud.classList.toggle('on',on);targetsBar.classList.toggle('on',on);
+  heroEl.classList.toggle('travel',on);
+  if(on){if(deployTarget===0){deployTarget=1;setDeployUI();}hudMode.textContent='Vuelo libre';}
+  else{warpTarget=null;}
+}
+btnFly.addEventListener('click',function(){if(mission.active)exitMission();else startMission();});
 var tgtBtns=targetsBar.querySelectorAll('button');
-function travelTo(key){var d=DEST[key];if(!d)return;if(!flying)btnFly.click();arrived=null;destGroup.visible=false;destTint.style.opacity=0;warpTarget={key:key,data:d,t:0,from:d.dist};for(var i=0;i<tgtBtns.length;i++)tgtBtns[i].setAttribute('aria-pressed',tgtBtns[i].getAttribute('data-tgt')===key?'true':'false');hudTgt.textContent=d.name+' — saltando…';hudMode.textContent='Salto espacio-temporal';}
+function travelTo(key){var d=DEST[key];if(!d)return;if(mission.active)exitMission();if(!flying)setFlying(true);arrived=null;destGroup.visible=false;destTint.style.opacity=0;warpTarget={key:key,data:d,t:0,from:d.dist};for(var i=0;i<tgtBtns.length;i++)tgtBtns[i].setAttribute('aria-pressed',tgtBtns[i].getAttribute('data-tgt')===key?'true':'false');hudTgt.textContent=d.name+' — saltando…';hudMode.textContent='Salto espacio-temporal';}
 for(var tb=0;tb<tgtBtns.length;tb++){tgtBtns[tb].addEventListener('click',function(){travelTo(this.getAttribute('data-tgt'));});}
 function arrive(){var d=warpTarget.data;arrived=warpTarget.key;warpTarget=null;destPlanet.visible=!!d.planet;destPlane.visible=!d.planet;if(!d.planet){if(destPlaneMat.map)destPlaneMat.map.dispose();destPlaneMat.map=d._tex||d.tex();destPlaneMat.needsUpdate=true;}destGroup.visible=true;destGroup.scale.setScalar(0.6);destTint.style.background=d.tint;destTint.style.opacity=1;hudTgt.textContent=d.name+' — objetivo alcanzado';hudDist.textContent='0';hudMode.textContent='En órbita del objetivo';hudBar.style.width='100%';hint.innerHTML='<b>'+d.name.replace(/^[◆▲●■]\s*/,'')+':</b> '+d.fact;}
 /* wormhole: the ship fires through it */
@@ -1015,11 +1282,299 @@ function bindPanel(btnId,panelId,hiddenClass){var b=document.getElementById(btnI
   b.addEventListener('click',function(){toggle();});panelToggles[panelId]=toggle;return toggle;}
 function closeAllPanels(){if(openPanelId&&panelToggles[openPanelId])panelToggles[openPanelId](false);}
 window.__closePanels=closeAllPanels;
-window.addEventListener('keydown',function(e){if(e.key==='Escape')closeAllPanels();});
+window.addEventListener('keydown',function(e){if(e.key==='Escape'){if(mission.active)exitMission();else closeAllPanels();}});
 bindPanel('btnPanelWebb','panelWebb','hiddenL');
 bindPanel('btnPanelMoon','panelTargets','hiddenR');
 window.__openTargets=function(){panelToggles.panelTargets(true);};
 Array.prototype.forEach.call(document.querySelectorAll('[data-close]'),function(btn){btn.addEventListener('click',function(){var t=panelToggles[btn.getAttribute('data-close')];if(t)t(false);});});
+
+/* ================================================================
+   PILOTAR MISION — el Webb en pequeno, de frente, sobre una pista
+   fluorescente. Ratón a izquierda/derecha para esquivar, clic para
+   saltar; con el dedo, arrastrar para moverse y tocar para saltar.
+   Barrera baja rayada = salta. Bloque/asteroide = esquiva.
+   Barra alta = NO saltes. Fotones dorados = puntos.
+   ================================================================ */
+var mission={active:false,over:false,paused:false,x:0,targetX:0,lane:0,y:0,vy:0,grounded:true,
+  speed:13,dist:0,photons:0,shield:3,invuln:0,spawnT:1.5,elapsed:0,msgT:0,built:false};
+var missionGroup=null,missionObstacles=[],missionPickups=[],missionRings=[],missionTrackTex=null;
+var mDist=document.getElementById('mDist'),mPhotons=document.getElementById('mPhotons'),
+    mSpeed=document.getElementById('mSpeed'),mShield=document.getElementById('mShield'),
+    missionMsg=document.getElementById('missionMsg');
+var LANES=[-2.2,0,2.2];
+function missionSay(html,secs){missionMsg.innerHTML=html;missionMsg.classList.add('on');mission.msgT=secs||3;}
+function stripeTexture(bg,stripe,symbol,symColor){
+  var s=cnv(256,128),c=s[1];c.fillStyle=bg;c.fillRect(0,0,256,128);
+  c.fillStyle=stripe;for(var i=-2;i<7;i++){c.save();c.translate(i*56,0);c.rotate(0.6);c.fillRect(0,-40,26,220);c.restore();}
+  c.fillStyle='rgba(0,0,10,0.55)';c.beginPath();c.arc(128,64,40,0,7);c.fill();
+  c.strokeStyle=symColor;c.lineWidth=5;c.beginPath();c.arc(128,64,40,0,7);c.stroke();
+  c.fillStyle=symColor;c.font='900 52px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+  c.fillText(symbol,128,68);
+  var t=new THREE.CanvasTexture(s[0]);t.encoding=THREE.sRGBEncoding;t.anisotropy=maxAniso;return t;
+}
+function trackTexture(){
+  var s=cnv(512,1024),c=s[1];
+  c.fillStyle='#03071c';c.fillRect(0,0,512,1024);
+  var g=c.createLinearGradient(0,0,512,0);
+  g.addColorStop(0,'rgba(34,211,238,0.20)');g.addColorStop(0.5,'rgba(34,211,238,0.03)');g.addColorStop(1,'rgba(232,121,249,0.18)');
+  c.fillStyle=g;c.fillRect(0,0,512,1024);
+  /* transverse seams */
+  for(var y=0;y<1024;y+=128){c.fillStyle='rgba(103,232,249,0.30)';c.fillRect(0,y,512,3);
+    c.fillStyle='rgba(232,121,249,0.16)';c.fillRect(0,y+7,512,2);}
+  /* lane separators, dashed */
+  [171,341].forEach(function(x){for(var yy=18;yy<1024;yy+=96){c.fillStyle='rgba(224,242,254,0.75)';c.fillRect(x-3,yy,6,52);}});
+  /* centre guide dots */
+  for(var cy=42;cy<1024;cy+=128){c.fillStyle='rgba(255,224,138,0.8)';c.beginPath();c.arc(256,cy,6,0,7);c.fill();}
+  /* glowing edges */
+  c.shadowBlur=22;c.shadowColor='#22d3ee';c.fillStyle='#67e8f9';c.fillRect(6,0,9,1024);
+  c.shadowColor='#e879f9';c.fillStyle='#f0abfc';c.fillRect(497,0,9,1024);
+  c.shadowBlur=0;
+  var t=new THREE.CanvasTexture(s[0]);t.encoding=THREE.sRGBEncoding;t.anisotropy=maxAniso;
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,9);return t;
+}
+function buildMission(){
+  if(mission.built)return;mission.built=true;
+  missionGroup=new THREE.Group();missionGroup.visible=false;scene.add(missionGroup);
+  missionTrackTex=trackTexture();
+  var track=new THREE.Mesh(new THREE.PlaneGeometry(7.2,150),
+    new THREE.MeshBasicMaterial({map:missionTrackTex,transparent:true,opacity:0.97}));
+  track.rotation.x=-Math.PI/2;track.position.set(0,-2.05,-68);missionGroup.add(track);
+  var glow=new THREE.Mesh(new THREE.PlaneGeometry(10.5,150),
+    new THREE.MeshBasicMaterial({color:0x0e7490,transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false}));
+  glow.rotation.x=-Math.PI/2;glow.position.set(0,-2.12,-68);missionGroup.add(glow);
+  function rail(x,y,color){var r=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.09,150),
+    new THREE.MeshBasicMaterial({color:color}));r.position.set(x,y,-68);missionGroup.add(r);}
+  rail(-3.68,-1.84,0x22d3ee);rail(3.68,-1.84,0xe879f9);rail(-4.05,-2.0,0x155e75);rail(4.05,-2.0,0x86198f);
+  var ringGeo=new THREE.TorusGeometry(4.55,0.045,8,56,Math.PI);
+  for(var i=0;i<9;i++){
+    var ring=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:i%2?0xe879f9:0x22d3ee,transparent:true,opacity:0.85}));
+    ring.position.set(0,-2.05,-10-i*13);missionGroup.add(ring);missionRings.push(ring);
+    [-4.55,4.55].forEach(function(px){
+      var post=new THREE.Mesh(new THREE.BoxGeometry(0.12,1.5,0.12),
+        new THREE.MeshBasicMaterial({color:px<0?0x22d3ee:0xe879f9}));
+      post.position.set(px,-1.3,-10-i*13);missionGroup.add(post);missionRings.push(post);
+    });
+  }
+}
+var missionMats=null;
+function getMissionMats(){
+  if(missionMats)return missionMats;
+  missionMats={
+    low:new THREE.MeshBasicMaterial({map:stripeTexture('#3a2a02','#e8b32a','↑','#ffe08a')}),
+    lowSide:new THREE.MeshStandardMaterial({color:0x57400a,metalness:0.4,roughness:0.6}),
+    tall:new THREE.MeshBasicMaterial({map:stripeTexture('#2b0a33','#a21caf','✕','#f0abfc')}),
+    tallSide:new THREE.MeshStandardMaterial({color:0x341040,metalness:0.5,roughness:0.5}),
+    high:new THREE.MeshBasicMaterial({map:stripeTexture('#330d12','#e11d48','↓','#fda4af')}),
+    rock:new THREE.MeshStandardMaterial({color:0x8a8f9c,metalness:0.25,roughness:0.92,flatShading:true}),
+    rockEdge:new THREE.LineBasicMaterial({color:0xf0abfc}),
+    photon:new THREE.MeshBasicMaterial({color:0xffd76a})
+  };
+  return missionMats;
+}
+function makeObstacle(type,x,z){
+  var M=getMissionMats(),g=new THREE.Group(),mesh;
+  if(type==='low'){
+    mesh=new THREE.Mesh(new THREE.BoxGeometry(1.78,0.78,0.36),
+      [M.lowSide,M.lowSide,M.lowSide,M.lowSide,M.low,M.low]);
+    mesh.position.y=-1.66;g.add(mesh);
+    var lip=new THREE.Mesh(new THREE.BoxGeometry(1.86,0.07,0.44),new THREE.MeshBasicMaterial({color:0xffe08a}));
+    lip.position.y=-1.24;g.add(lip);
+  }else if(type==='tall'){
+    mesh=new THREE.Mesh(new THREE.BoxGeometry(1.6,2.75,0.7),
+      [M.tallSide,M.tallSide,M.tallSide,M.tallSide,M.tall,M.tall]);
+    mesh.position.y=-0.68;g.add(mesh);
+    var edges=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),M.rockEdge);
+    edges.position.copy(mesh.position);g.add(edges);
+  }else if(type==='high'){
+    mesh=new THREE.Mesh(new THREE.BoxGeometry(1.86,0.5,0.36),
+      [M.tallSide,M.tallSide,M.tallSide,M.tallSide,M.high,M.high]);
+    mesh.position.y=0.62;g.add(mesh);
+    [-0.8,0.8].forEach(function(px){
+      var leg=new THREE.Mesh(new THREE.BoxGeometry(0.09,2.45,0.09),new THREE.MeshBasicMaterial({color:0xe11d48}));
+      leg.position.set(px,-0.85,0);g.add(leg);
+    });
+  }else{ /* asteroid */
+    mesh=new THREE.Mesh(new THREE.IcosahedronGeometry(0.92,0),M.rock);
+    mesh.position.y=-0.78;mesh.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);g.add(mesh);
+    var eg=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),new THREE.LineBasicMaterial({color:0x67e8f9,transparent:true,opacity:0.55}));
+    eg.position.copy(mesh.position);eg.rotation.copy(mesh.rotation);g.add(eg);
+    g.userData.spin=(Math.random()-0.5)*1.6;
+  }
+  g.position.set(x,0,z);missionGroup.add(g);
+  missionObstacles.push({g:g,x:x,type:type,hit:false,passed:false});
+}
+function makePhoton(x,y,z){
+  var M=getMissionMats();
+  var m=new THREE.Mesh(new THREE.OctahedronGeometry(0.3,0),M.photon);
+  m.position.set(x,y,z);missionGroup.add(m);
+  var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture('rgba(255,215,106,0.85)','rgba(255,170,40,0.25)'),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+  halo.scale.set(1.5,1.5,1);halo.position.copy(m.position);missionGroup.add(halo);
+  missionPickups.push({m:m,halo:halo,x:x,y:y,taken:false});
+}
+function spawnMissionRow(){
+  var z=-72,order=[0,1,2].sort(function(){return Math.random()-0.5;});
+  var two=mission.elapsed>16&&Math.random()<0.42;
+  var blocked=order.slice(0,two?2:1),free=order.slice(two?2:1);
+  blocked.forEach(function(li){
+    var r=Math.random(),type=r<0.4?'low':(r<0.64?'tall':(r<0.84?'rock':'high'));
+    makeObstacle(type,LANES[li],z);
+    if(type==='low'&&Math.random()<0.55)makePhoton(LANES[li],0.45,z);
+  });
+  if(Math.random()<0.72){
+    var fl=free[Math.floor(Math.random()*free.length)];
+    for(var i=0;i<3;i++)makePhoton(LANES[fl],-0.9,z-3.2*i);
+  }
+}
+function clearMissionField(){
+  missionObstacles.forEach(function(o){missionGroup.remove(o.g);});missionObstacles=[];
+  missionPickups.forEach(function(p){missionGroup.remove(p.m);missionGroup.remove(p.halo);});missionPickups=[];
+}
+function missionScore(){return Math.floor(mission.dist/10)+mission.photons*50;}
+function updateMissionHud(){
+  mDist.textContent=fmt(Math.floor(mission.dist));
+  mPhotons.textContent=mission.photons;
+  mSpeed.textContent=mission.speed.toFixed(0);
+  mShield.textContent='◆'.repeat(Math.max(0,mission.shield))+'◇'.repeat(Math.max(0,3-mission.shield));
+}
+function resetMission(){
+  clearMissionField();
+  mission.over=false;mission.paused=false;mission.x=0;mission.targetX=0;mission.lane=0;
+  mission.y=0;mission.vy=0;mission.grounded=true;mission.speed=reduced?11:13;
+  mission.dist=0;mission.photons=0;mission.shield=3;mission.invuln=0;
+  mission.spawnT=0.8;mission.elapsed=0;
+  heroEl.classList.remove('over');webb.visible=true;
+  updateMissionHud();
+}
+function startMission(){
+  if(mission.active)return;
+  closeAllPanels();setFlying(false);warpTarget=null;arrived=null;destGroup.visible=false;destTint.style.opacity=0;
+  buildMission();resetMission();
+  mission.active=true;missionGroup.visible=true;
+  deployTarget=1;explodeTarget=0;btnExplode.innerHTML='<span class="ico">✦</span> Desarmar';setDeployUI();
+  heroEl.classList.add('mission');
+  btnFly.setAttribute('aria-pressed','true');
+  btnFly.innerHTML='<span class="ico">■</span> Salir de la misión';
+  hint.classList.add('dim');
+  missionSay('<b>Misión:</b> mueve el ratón o arrastra el dedo para esquivar · <b>clic o toque para saltar</b> la barrera rayada ↑ · ante la barra ↓, quédate abajo · recoge los fotones ◆',5.5);
+  if(heroEl.scrollIntoView)heroEl.scrollIntoView({behavior:reduced?'auto':'smooth',block:'start'});
+}
+function exitMission(){
+  if(!mission.active)return;
+  mission.active=false;mission.over=false;mission.paused=false;
+  if(missionGroup)missionGroup.visible=false;
+  clearMissionField();webb.visible=true;
+  heroEl.classList.remove('mission','over');
+  missionMsg.classList.remove('on');
+  btnFly.setAttribute('aria-pressed','false');
+  btnFly.innerHTML='<span class="ico">▶</span> Pilotar<span class="flylong"> misión</span>';
+  webb.position.set(baseWebbX,-0.25,0);webb.scale.setScalar(baseWebbS);
+  webb.rotation.set(0.06,0.38,0.02);velX=velY=0;
+  dollyTarget=camera.aspect<0.8?10.4:8.2;lookGoal=baseLook;
+  hint.classList.remove('dim');
+  hint.innerHTML='<b>Arrastra el Webb</b> para girarlo · <b>Pincha una pieza</b> para resaltarla · <b>Pilotar misión</b>: esquiva, salta y recoge fotones';
+  resize();
+}
+function missionJump(){
+  if(!mission.active||mission.over||mission.paused)return;
+  if(mission.grounded){mission.vy=7.7;mission.grounded=false;}
+}
+function missionMove(dir){
+  if(!mission.active||mission.over)return;
+  mission.lane=Math.max(-1,Math.min(1,mission.lane+dir));
+  mission.targetX=LANES[mission.lane+1];
+}
+function missionHit(o){
+  o.hit=true;mission.shield--;mission.invuln=1.5;shake=reduced?0:0.85;
+  updateMissionHud();
+  if(mission.shield<=0){missionGameOver();return;}
+  var what=o.type==='low'?'la barrera':(o.type==='high'?'la barra alta — ahí no había que saltar':(o.type==='rock'?'un micrometeorito':'el bloque'));
+  missionSay('<b>Impacto con '+what+'.</b> Escudo al '+mission.shield+' de 3. El parasol aguanta… de momento.',2.6);
+}
+function missionGameOver(){
+  mission.over=true;heroEl.classList.add('over');webb.visible=true;
+  document.getElementById('mFinalDist').textContent=fmt(Math.floor(mission.dist))+' m';
+  document.getElementById('mFinalPhotons').textContent=mission.photons;
+  document.getElementById('mFinalScore').textContent=fmt(missionScore());
+  missionMsg.classList.remove('on');
+}
+function updateMission(dt,t){
+  if(mission.paused)return;
+  if(!mission.over){
+    mission.elapsed+=dt;
+    var cap=reduced?19:27;
+    mission.speed=Math.min(cap,(reduced?11:13)+mission.elapsed*0.24);
+    mission.dist+=mission.speed*dt*8;
+    mission.spawnT-=dt;
+    if(mission.spawnT<=0){spawnMissionRow();mission.spawnT=Math.max(0.74,17/mission.speed)*(0.85+Math.random()*0.4);}
+  }else{
+    mission.speed=Math.max(0,mission.speed-dt*16);
+  }
+  if(mission.msgT>0){mission.msgT-=dt;if(mission.msgT<=0)missionMsg.classList.remove('on');}
+  /* steering + jump physics */
+  var prevX=mission.x;
+  mission.x+=(mission.targetX-mission.x)*Math.min(1,dt*7.5);
+  if(!mission.grounded||mission.y>0){
+    mission.vy-=19.5*dt;mission.y+=mission.vy*dt;
+    if(mission.y<=0){mission.y=0;mission.vy=0;mission.grounded=true;}
+  }
+  var shipScale=camera.aspect<0.8?0.3:0.35;
+  webb.position.set(mission.x,-0.95+mission.y+(mission.grounded&&!reduced?Math.sin(t*3.2)*0.03:0),0);
+  webb.scale.setScalar(shipScale);
+  webb.rotation.y=0.16+(mission.targetX-mission.x)*-0.1;
+  webb.rotation.z=Math.max(-0.5,Math.min(0.5,-(mission.x-prevX)*2.4));
+  webb.rotation.x=-0.42-Math.max(-0.3,Math.min(0.3,mission.vy*0.028));
+  if(mission.invuln>0){mission.invuln-=dt;webb.visible=reduced?true:(Math.floor(t*14)%2===0);}
+  else webb.visible=true;
+  /* world rushes toward the ship */
+  var dz=mission.speed*dt;
+  if(missionTrackTex)missionTrackTex.offset.y=(missionTrackTex.offset.y+dz/16.7)%1;
+  missionRings.forEach(function(r){r.position.z+=dz;if(r.position.z>9)r.position.z-=117;});
+  for(var i=missionObstacles.length-1;i>=0;i--){
+    var o=missionObstacles[i];o.g.position.z+=dz;
+    if(o.g.userData.spin)o.g.rotation.y+=o.g.userData.spin*dt;
+    var oz=o.g.position.z;
+    if(!mission.over&&!o.hit&&mission.invuln<=0&&oz>-0.55&&oz<0.8&&Math.abs(mission.x-o.x)<0.98){
+      var crash=o.type==='low'?mission.y<0.74:(o.type==='high'?mission.y>0.42:true);
+      if(crash){missionHit(o);missionGroup.remove(o.g);missionObstacles.splice(i,1);continue;}
+    }
+    if(!o.passed&&oz>1.2){o.passed=true;
+      if(!mission.over&&Math.abs(mission.x-o.x)>=0.98&&Math.abs(mission.x-o.x)<1.7&&o.type!=='low'&&o.type!=='high')
+        missionSay('<b>¡Por los pelos!</b> Eso, en L2, se llama un martes.',1.6);}
+    if(oz>10){missionGroup.remove(o.g);missionObstacles.splice(i,1);}
+  }
+  for(var j=missionPickups.length-1;j>=0;j--){
+    var pk=missionPickups[j];pk.m.position.z+=dz;pk.halo.position.z+=dz;
+    pk.m.rotation.y+=dt*4;pk.m.rotation.x+=dt*1.6;
+    var pz=pk.m.position.z,shipY=-0.95+mission.y;
+    if(!mission.over&&pz>-0.7&&pz<0.9&&Math.abs(mission.x-pk.x)<0.85&&Math.abs(shipY-pk.y)<1.0){
+      mission.photons++;updateMissionHud();
+      missionGroup.remove(pk.m);missionGroup.remove(pk.halo);missionPickups.splice(j,1);continue;
+    }
+    if(pz>10){missionGroup.remove(pk.m);missionGroup.remove(pk.halo);missionPickups.splice(j,1);}
+  }
+  updateMissionHud();
+}
+document.getElementById('btnMissionExit').addEventListener('click',exitMission);
+document.getElementById('btnMissionHome').addEventListener('click',exitMission);
+document.getElementById('btnMissionRetry').addEventListener('click',function(){
+  resetMission();missionSay('<b>Otra misión.</b> Ratón o dedo a los lados, clic o toque para saltar.',3);});
+[['btnMissionLeft',-1],['btnMissionRight',1]].forEach(function(pair){
+  var b=document.getElementById(pair[0]);
+  b.addEventListener('pointerdown',function(e){e.preventDefault();e.stopPropagation();missionMove(pair[1]);});
+});
+document.getElementById('btnMissionJump').addEventListener('pointerdown',function(e){
+  e.preventDefault();e.stopPropagation();missionJump();});
+window.addEventListener('keydown',function(e){
+  if(!mission.active)return;
+  var k=e.key.toLowerCase();
+  if(k==='arrowleft'||k==='a'){e.preventDefault();missionMove(-1);}
+  else if(k==='arrowright'||k==='d'){e.preventDefault();missionMove(1);}
+  else if(k===' '||k==='arrowup'||k==='w'){e.preventDefault();if(!e.repeat)missionJump();}
+  else if(k==='p'){mission.paused=!mission.paused;
+    missionSay(mission.paused?'<b>Pausa.</b> Pulsa P para seguir.':'<b>Seguimos.</b>',mission.paused?30:1.2);}
+});
+window.__startMission=startMission;window.__exitMission=exitMission;
+
 var intro=document.getElementById('intro'),introVideo=document.getElementById('introVideo'),introDone=false;
 var heroStill=document.getElementById('herostill'),revealStart=-1;
 function endIntro(){if(introDone)return;introDone=true;deployTarget=1;setDeployUI();heroStill.style.opacity='1';intro.classList.add('done');revealStart=clock.elapsedTime;setTimeout(function(){heroStill.style.opacity='0';},500);setTimeout(function(){intro.style.display='none';if(introVideo)introVideo.pause();},1100);}
@@ -1028,8 +1583,8 @@ else{introVideo.addEventListener('ended',endIntro);introVideo.addEventListener('
 var baseWebbX=0.15,baseWebbS=1,matchX=0.3;
 function resize(){var w=heroEl.clientWidth||window.innerWidth,h=heroEl.clientHeight||window.innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;
   camera.fov=camera.aspect<0.8?64:(camera.aspect<1.2?52:42);
-  if(camera.aspect<0.8){if(!focusMode&&!openPanelId)dollyTarget=10.4;baseWebbX=0;baseWebbS=0.92;matchX=0.1;webb.position.x=baseWebbX;webb.scale.setScalar(baseWebbS);destGroup.position.set(0.9,1.5,-8);baseLook=0;if(!focusMode&&!openPanelId)lookGoal=0;}
-  else{if(!focusMode&&!openPanelId)dollyTarget=8.2;baseWebbX=0.15;baseWebbS=1.02;matchX=0.3;webb.position.x=baseWebbX;webb.scale.setScalar(baseWebbS);destGroup.position.set(2.6,0.5,-7.5);baseLook=0.1;if(!focusMode&&!openPanelId)lookGoal=0.1;}
+  if(camera.aspect<0.8){if(!focusMode&&!openPanelId&&!mission.active)dollyTarget=10.4;baseWebbX=0;baseWebbS=0.92;matchX=0.1;if(!mission.active){webb.position.x=baseWebbX;webb.scale.setScalar(baseWebbS);}destGroup.position.set(0.9,1.5,-8);baseLook=0;if(!focusMode&&!openPanelId)lookGoal=0;}
+  else{if(!focusMode&&!openPanelId&&!mission.active)dollyTarget=8.2;baseWebbX=0.15;baseWebbS=1.02;matchX=0.3;if(!mission.active){webb.position.x=baseWebbX;webb.scale.setScalar(baseWebbS);}destGroup.position.set(2.6,0.5,-7.5);baseLook=0.1;if(!focusMode&&!openPanelId)lookGoal=0.1;}
   lookX=lookGoal;camera.updateProjectionMatrix();}
 window.addEventListener('resize',resize);resize();dolly=dollyTarget;
 var clock=new THREE.Clock();
@@ -1059,10 +1614,11 @@ function frame(){
     if(warpTarget){warpTarget.t+=dt/(reduced?0.8:3.8);var wt=Math.min(1,warpTarget.t);warpNow=wt*wt;var remain=warpTarget.from*(1-wt)*(1-wt);hudDist.textContent=fmt(remain);hudBar.style.width=(wt*100).toFixed(1)+'%';speedShow=warpNow*299792;if(wt>=1)arrive();}
     else if(flying){speedShow=keys['w']||keys['arrowup']?920:140;if(!arrived){hudDist.textContent='—';}}
     else speedShow*=0.9;
+    if(mission.active)updateMission(dt,t);
     warp+=(warpNow-warp)*Math.min(1,dt*3);
     flightWarp*=Math.pow(0.22,dt);
     var effWarp=Math.max(warp,flightWarp*0.6);
-    if(flying&&!warpTarget){
+    if(flying&&!warpTarget&&!mission.active){
       if(keys['a']||keys['arrowleft'])steerX=Math.max(-1,steerX-dt*1.6);
       if(keys['d']||keys['arrowright'])steerX=Math.min(1,steerX+dt*1.6);
       if(keys['w']||keys['arrowup'])steerY=Math.min(1,steerY+dt*1.6);
@@ -1073,39 +1629,54 @@ function frame(){
       webb.rotation.z+=((-steerX*0.55)-webb.rotation.z)*Math.min(1,dt*4);
       webb.rotation.y+=((0.38+steerX*0.5)-webb.rotation.y)*Math.min(1,dt*3);
     }
-    if(!dragging&&!flying){webb.rotation.y+=velY;webb.rotation.x+=velX;velY*=0.94;velX*=0.94;if(spin&&!reduced)webb.rotation.y+=dt*0.35;if(!reduced){webb.rotation.y+=Math.sin(t*0.3)*0.0006;webb.position.y=-0.25+Math.sin(t*0.7)*0.07;}}
+    if(!dragging&&!flying&&!mission.active){webb.rotation.y+=velY;webb.rotation.x+=velX;velY*=0.94;velX*=0.94;if(spin&&!reduced)webb.rotation.y+=dt*0.35;if(!reduced){webb.rotation.y+=Math.sin(t*0.3)*0.0006;webb.position.y=-0.25+Math.sin(t*0.7)*0.07;}}
     var rp=revealStart<0?1:Math.min(1,(t-revealStart)/3.4);var rpe=rp*rp*(3-2*rp);
-    if(rp<1&&!flying){webb.position.x=matchX+(baseWebbX-matchX)*rpe;webb.position.y=-0.3+0.05*rpe+Math.sin(t*0.7)*0.07*rpe;webb.scale.setScalar(baseWebbS*(1.22-0.22*rpe));}
+    if(rp<1&&!flying&&!mission.active){webb.position.x=matchX+(baseWebbX-matchX)*rpe;webb.position.y=-0.3+0.05*rpe+Math.sin(t*0.7)*0.07*rpe;webb.scale.setScalar(baseWebbS*(1.22-0.22*rpe));}
     webb.rotation.x=Math.max(-1.1,Math.min(1.1,webb.rotation.x));
-    if(flying)hudSpeed.textContent=(speedShow>=1000?fmt(Math.round(speedShow))+' km/s equiv.':speedShow.toFixed(1).replace('.',',')+' c');
+    if(flying&&!mission.active)hudSpeed.textContent=(speedShow>=1000?fmt(Math.round(speedShow))+' km/s equiv.':speedShow.toFixed(1).replace('.',',')+' c');
     if(destGroup.visible){var ds=destGroup.scale.x+(1-destGroup.scale.x)*Math.min(1,dt*1.6);destGroup.scale.setScalar(ds);destGroup.rotation.y=Math.sin(t*0.12)*0.14;destPlanet.rotation.y=t*0.05;}
     /* the sky itself breathes: the sphere turns almost imperceptibly and the
        star layers drift at different rates — parallax when you move */
-    if(window.__skySphere&&!reduced)window.__skySphere.rotation.y=t*0.004;
-    if(window.__starLayers&&!reduced){window.__starLayers[0].rotation.y=t*0.006;window.__starLayers[1].rotation.y=-t*0.009;window.__starLayers[2].rotation.y=t*0.014;}
+    var skyPX=mission.active?mission.x*0.22:parX,skyPY=mission.active?0:parY;
+    for(var li=0;li<skyLayers.length;li++){var L=skyLayers[li];
+      L.pts.position.x=(L.baseX||0)-skyPX*L.parallax*2.6;
+      L.pts.position.y=(L.baseY||0)+skyPY*L.parallax*1.7;
+      if(!reduced)L.mat.opacity=L.base*(0.86+0.14*Math.sin(t*1.3+L.phase));}
+    nebSprites.forEach(function(n){n.sp.position.x=n.x-skyPX*n.par*2.2;n.sp.position.y=n.y+skyPY*n.par*1.4;});
+    heroEl.style.setProperty('--skyx',(-skyPX*16)+'px');
+    heroEl.style.setProperty('--skyy',(skyPY*10)+'px');
     var dustPos=dust.geometry.attributes.position.array;
     for(var dxi=0;dxi<dustPos.length;dxi+=3){dustPos[dxi]+=0.0016*(1+warp*7);if(dustPos[dxi]>8.5)dustPos[dxi]=-8.5;}
     dust.geometry.attributes.position.needsUpdate=true;
     var sp=streaks.geometry.attributes.position.array;
-    var spd=(flying?0.55:0)+(effWarp*7);
-    streaks.material.opacity=flying||effWarp>0.03?Math.min(0.9,0.25+effWarp*0.75):Math.max(0,streaks.material.opacity-dt);
+    var spd=(flying?0.55:0)+(effWarp*7)+(mission.active?mission.speed*0.14:0);
+    streaks.material.opacity=(flying||mission.active)||effWarp>0.03?Math.min(0.9,0.25+effWarp*0.75+(mission.active?0.3:0)):Math.max(0,streaks.material.opacity-dt);
     if(streaks.material.opacity>0.01){for(var j=0;j<streakN;j++){var dz=spd*dt*8;sp[j*6+2]+=dz;sp[j*6+5]=sp[j*6+2]-(0.5+effWarp*3.2);if(sp[j*6+2]>9){resetStreak(j,true);sp[j*6+5]=sp[j*6+2]-(0.5+effWarp*3.2);}}streaks.geometry.attributes.position.needsUpdate=true;}
     dolly+=(dollyTarget-dolly)*Math.min(1,dt*4);
     lookX+=(lookGoal-lookX)*Math.min(1,dt*2.4);
     shake*=0.9;pushGlow*=0.96;
     var shx=(Math.random()-0.5)*(shake+effWarp*0.3)*0.14,shy=(Math.random()-0.5)*(shake+effWarp*0.3)*0.14;
-    camera.position.z=dolly-effWarp*1.4;
-    camera.position.x+=(((parX*0.7)+shx)-camera.position.x)*0.04;
-    camera.position.y+=(((0.6-parY*0.5)+shy)-camera.position.y)*0.04;
-    var fovT=(camera.aspect<0.8?64:(camera.aspect<1.2?52:42))+effWarp*26;
-    if(Math.abs(camera.fov-fovT)>0.05){camera.fov+=(fovT-camera.fov)*Math.min(1,dt*5);camera.updateProjectionMatrix();}
-    camera.lookAt(lookX,0.1,0);
+    if(mission.active){
+      var mFov=(camera.aspect<0.8?70:58)+Math.min(8,mission.speed*0.22);
+      if(Math.abs(camera.fov-mFov)>0.05){camera.fov+=(mFov-camera.fov)*Math.min(1,dt*4);camera.updateProjectionMatrix();}
+      camera.position.x+=((mission.x*0.38+shx)-camera.position.x)*Math.min(1,dt*5);
+      camera.position.y+=((2.55+mission.y*0.2+shy)-camera.position.y)*Math.min(1,dt*5);
+      camera.position.z+=(7.6-camera.position.z)*Math.min(1,dt*4);
+      camera.lookAt(mission.x*0.62,-0.55,-14);
+    }else{
+      camera.position.z=dolly-effWarp*1.4;
+      camera.position.x+=(((parX*1.15)+shx)-camera.position.x)*0.045;
+      camera.position.y+=(((0.6-parY*0.75)+shy)-camera.position.y)*0.045;
+      var fovT=(camera.aspect<0.8?64:(camera.aspect<1.2?52:42))+effWarp*26;
+      if(Math.abs(camera.fov-fovT)>0.05){camera.fov+=(fovT-camera.fov)*Math.min(1,dt*5);camera.updateProjectionMatrix();}
+      camera.lookAt(lookX,0.1,0);
+    }
     renderer.render(scene,camera);
     /* adaptive sharpness: stay crisp, step down only if the phone is struggling */
     fpsAcc+=dt;fpsN++;fpsT+=dt;
     if(fpsT>2.5){var avg=fpsAcc/Math.max(1,fpsN);fpsAcc=0;fpsN=0;fpsT=0;
-      if(avg>0.034&&curPR>1.15){curPR=Math.max(1.15,curPR-0.35);renderer.setPixelRatio(curPR);resize();}
-      else if(avg<0.017&&curPR<maxPR){curPR=Math.min(maxPR,curPR+0.25);renderer.setPixelRatio(curPR);resize();}}
+      if(avg>0.045&&curPR>1.6){curPR=Math.max(1.6,curPR-0.25);renderer.setPixelRatio(curPR);resize();}
+      else if(avg<0.02&&curPR<maxPR){curPR=Math.min(maxPR,curPR+0.25);renderer.setPixelRatio(curPR);resize();}}
   }catch(e){window.onerror(e.message);}
 }
 frame();
@@ -1113,7 +1684,7 @@ frame();
 </script>
 <footer>
   <div class="wrap">
-    <div>James Webb · Escena principal y viaje completo — despliegue, órbita L2, la mini-nave, mundos y Big Bang.<br>Nave: modelo 3D oficial de la NASA «James Webb (B)» (NASA-3D-Resources, dominio público). Imágenes: Vía Láctea (ESO/S. Brunier) · Orión y Pilares (NASA/ESA, Hubble) · Campo profundo SMACS 0723 (NASA/ESA/CSA/STScI).</div>
+    <div>James Webb · Escena principal y viaje completo — despliegue, órbita L2, la mini-nave, buscaminas espacial, serpiente del Webb, mundos y Big Bang.<br>Nave: modelo 3D oficial de la NASA «James Webb (B)» (NASA-3D-Resources, dominio público). Imágenes: Vía Láctea (ESO/S. Brunier) · Orión y Pilares (NASA/ESA, Hubble) · Campo profundo SMACS 0723 (NASA/ESA/CSA/STScI).</div>
     <div>RA 17h 45m / DEC −28° · L2 · −223 °C</div>
   </div>
 </footer>
@@ -1591,5 +2162,433 @@ function frame(now){
 requestAnimationFrame(frame);
 })();
 </script>
+
+<script>
+/* ================= BUSCAMINAS ESPACIAL ================= */
+(function(){
+"use strict";
+var board=document.getElementById('mineBoard');if(!board)return;
+var LEVELS={cadete:{n:10,mines:14,label:'Cadete'},operador:{n:14,mines:36,label:'Operador'},comandante:{n:16,mines:54,label:'Comandante'}};
+var level='operador',N=14,MINES=36,cells=[],started=false,over=false,won=false,flags=0,revealed=0,flagMode=false;
+var t0=0,elapsed=0,timer=null,wins=0,best=null;
+var elLeft=document.getElementById('mineLeft'),elTime=document.getElementById('mineTime'),
+    elMsg=document.getElementById('mineMsg'),elPct=document.getElementById('minePct'),
+    elFlags=document.getElementById('mineFlags'),elWins=document.getElementById('mineWins'),
+    elBest=document.getElementById('mineBest'),face=document.getElementById('btnMineFace');
+function pad(v){return String(Math.max(0,Math.min(999,v))).padStart(3,'0');}
+function idx(x,y){return y*N+x;}
+function neighbours(i){var x=i%N,y=(i/N)|0,out=[];
+  for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){if(!dx&&!dy)continue;
+    var nx=x+dx,ny=y+dy;if(nx>=0&&ny>=0&&nx<N&&ny<N)out.push(idx(nx,ny));}
+  return out;}
+function fmtTime(sec){var m=(sec/60)|0,ss=sec%60;return m>0?m+' min '+String(ss).padStart(2,'0')+' s':ss+' s';}
+function updateHud(){
+  elLeft.textContent=pad(MINES-flags);
+  elTime.textContent=pad(elapsed);
+  var safe=N*N-MINES;
+  elPct.textContent=Math.round(revealed/safe*100)+' %';
+  elFlags.textContent=flags;elWins.textContent=wins;
+  elBest.textContent=best===null?'—':fmtTime(best);
+}
+function build(){
+  var L=LEVELS[level];N=L.n;MINES=L.mines;
+  cells=[];started=false;over=false;won=false;flags=0;revealed=0;elapsed=0;
+  if(timer){clearInterval(timer);timer=null;}
+  board.style.gridTemplateColumns='repeat('+N+',1fr)';
+  board.innerHTML='';face.textContent='⬢';
+  for(var i=0;i<N*N;i++){
+    var b=document.createElement('button');
+    b.type='button';b.className='mcell';b.dataset.i=i;b.setAttribute('role','gridcell');
+    b.setAttribute('aria-label','Casilla sin revelar');
+    board.appendChild(b);
+    cells.push({el:b,mine:false,count:0,open:false,flag:false});
+  }
+  elMsg.innerHTML='<b>Tablero '+L.label+':</b> '+N+' × '+N+' con '+MINES+' micrometeoritos. Toca una casilla para empezar; el primer claro está garantizado.';
+  updateHud();
+}
+function placeMines(safeI){
+  var banned={};banned[safeI]=true;
+  neighbours(safeI).forEach(function(j){banned[j]=true;});
+  var pool=[];
+  for(var i=0;i<N*N;i++)if(!banned[i])pool.push(i);
+  for(var k=0;k<MINES;k++){
+    var pick=pool.splice((Math.random()*pool.length)|0,1)[0];
+    cells[pick].mine=true;
+  }
+  cells.forEach(function(c,i){c.count=neighbours(i).filter(function(j){return cells[j].mine;}).length;});
+}
+function startTimer(){
+  t0=Date.now()-elapsed*1000;
+  timer=setInterval(function(){if(!over&&!document.hidden){elapsed=Math.floor((Date.now()-t0)/1000);elTime.textContent=pad(elapsed);}},250);
+}
+function reveal(i){
+  var c=cells[i];if(c.open||c.flag)return;
+  c.open=true;revealed++;c.el.classList.add('open');
+  if(c.count>0){c.el.textContent=c.count;c.el.classList.add('n'+c.count);
+    c.el.setAttribute('aria-label','Casilla despejada: '+c.count+' micrometeoritos alrededor');}
+  else{c.el.textContent='';c.el.setAttribute('aria-label','Casilla despejada, sin micrometeoritos alrededor');
+    neighbours(i).forEach(reveal);}
+}
+function endGame(win,boomI){
+  over=true;won=win;
+  if(timer){clearInterval(timer);timer=null;}
+  cells.forEach(function(c,i){
+    if(c.mine&&!c.flag){c.el.classList.add('mine');c.el.textContent='✹';}
+    if(!c.mine&&c.flag){c.el.classList.add('wrong');c.el.textContent='⚑✕';}
+    if(win&&c.mine&&!c.flag){c.el.classList.remove('mine');c.el.classList.add('flag');c.el.textContent='⚑';}
+  });
+  if(boomI!==undefined&&boomI!==null){cells[boomI].el.classList.add('boom');cells[boomI].el.textContent='✹';}
+  face.textContent=win?'◆':'✹';
+  if(win){
+    wins++;flags=MINES;
+    if(best===null||elapsed<best)best=elapsed;
+    elMsg.innerHTML='<b>Campo despejado en '+fmtTime(elapsed)+'.</b> Ni un solo impacto: el parasol ni se ha enterado. Pulsa el hexágono dorado para otra partida.';
+  }else{
+    elMsg.innerHTML='<b>Impacto.</b> Ese micrometeorito llevaba tu nombre. Los ✹ son todos los que había; las balizas tachadas estaban mal puestas. Hexágono dorado y a deducir mejor.';
+  }
+  updateHud();
+}
+function checkWin(){if(revealed===N*N-MINES)endGame(true,null);}
+function openCell(i){
+  var c=cells[i];if(over||c.flag)return;
+  if(c.open){ /* chord: number with all its mines flagged opens the rest */
+    if(c.count===0)return;
+    var nb=neighbours(i),fl=nb.filter(function(j){return cells[j].flag;}).length;
+    if(fl!==c.count){elMsg.innerHTML='<b>Ese '+c.count+' aún no cuadra:</b> tiene '+fl+' baliza'+(fl===1?'':'s')+' alrededor. Cuando coincidan, tocarlo abre el resto de golpe.';return;}
+    for(var k=0;k<nb.length;k++){var j=nb[k];
+      if(!cells[j].open&&!cells[j].flag){
+        if(cells[j].mine){endGame(false,j);return;}
+        reveal(j);
+      }}
+    updateHud();checkWin();return;
+  }
+  if(!started){started=true;placeMines(i);startTimer();}
+  if(c.mine){endGame(false,i);return;}
+  reveal(i);updateHud();checkWin();
+}
+function toggleFlag(i){
+  var c=cells[i];if(over||c.open)return;
+  c.flag=!c.flag;flags+=c.flag?1:-1;
+  c.el.classList.toggle('flag',c.flag);
+  c.el.textContent=c.flag?'⚑':'';
+  c.el.setAttribute('aria-label',c.flag?'Casilla marcada con baliza':'Casilla sin revelar');
+  updateHud();
+}
+board.addEventListener('click',function(e){
+  var b=e.target.closest('.mcell');if(!b)return;
+  if(b.dataset.suppress){delete b.dataset.suppress;return;}
+  var i=+b.dataset.i;
+  if(flagMode&&!cells[i].open)toggleFlag(i);else openCell(i);
+});
+board.addEventListener('contextmenu',function(e){
+  var b=e.target.closest('.mcell');if(!b)return;
+  e.preventDefault();toggleFlag(+b.dataset.i);
+});
+var pressTimer=null;
+board.addEventListener('pointerdown',function(e){
+  var b=e.target.closest('.mcell');if(!b||e.pointerType==='mouse')return;
+  pressTimer=setTimeout(function(){b.dataset.suppress='1';toggleFlag(+b.dataset.i);
+    if(navigator.vibrate)navigator.vibrate(18);},450);
+});
+['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+  board.addEventListener(ev,function(){if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}});
+});
+var btnReveal=document.getElementById('btnMineReveal'),btnFlag=document.getElementById('btnMineFlag');
+function setFlagMode(on){flagMode=on;
+  btnReveal.setAttribute('aria-pressed',on?'false':'true');
+  btnFlag.setAttribute('aria-pressed',on?'true':'false');
+  elMsg.innerHTML=on?'<b>Modo baliza ⚑:</b> cada toque marca o desmarca un micrometeorito sospechoso.':'<b>Modo revelar ◎:</b> cada toque despeja una casilla. Tocar un número que ya cuadra abre sus vecinas.';}
+btnReveal.addEventListener('click',function(){setFlagMode(false);});
+btnFlag.addEventListener('click',function(){setFlagMode(true);});
+document.querySelectorAll('[data-mine-level]').forEach(function(b){
+  b.addEventListener('click',function(){
+    level=b.getAttribute('data-mine-level');
+    document.querySelectorAll('[data-mine-level]').forEach(function(x){
+      x.setAttribute('aria-pressed',x===b?'true':'false');});
+    build();
+  });
+});
+face.addEventListener('click',build);
+build();
+})();
+
+/* ================= SERPIENTE DEL WEBB ================= */
+(function(){
+"use strict";
+var cv=document.getElementById('snakeCanvas');if(!cv)return;
+var ctx=cv.getContext('2d');
+var COLS=24,ROWS=17;
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var SPEEDS={crucero:190,orbita:150,reentrada:112};
+var speedKey='orbita';
+var snake=[],prevSnake=[],dir={x:1,y:0},queue=[],food=null,bonus=null,rocks=[];
+var score=0,level=1,eaten=0,best=0,running=false,paused=false,over=false,started=false;
+var lastT=0,acc=0,bonusTimer=0,visible=true,raf=null;
+var stars=[];for(var si=0;si<150;si++)stars.push({x:Math.random(),y:Math.random(),r:Math.random()*1.4+0.4,a:0.25+Math.random()*0.75});
+var elScore=document.getElementById('snakeScore'),elLevel=document.getElementById('snakeLevel'),
+    elLen=document.getElementById('snakeLen'),elBest=document.getElementById('snakeBest'),
+    overlay=document.getElementById('snakeOverlay'),ovK=document.getElementById('snakeOverK'),
+    ovT=document.getElementById('snakeOverTitle'),ovText=document.getElementById('snakeOverText'),
+    btnStart=document.getElementById('btnSnakeStart');
+function tickMs(){return Math.max(62,SPEEDS[speedKey]-(level-1)*13);}
+function key(x,y){return x+','+y;}
+function occupied(x,y){
+  if(snake.some(function(s){return s.x===x&&s.y===y;}))return true;
+  if(rocks.some(function(r){return r.x===x&&r.y===y;}))return true;
+  if(food&&food.x===x&&food.y===y)return true;
+  if(bonus&&bonus.x===x&&bonus.y===y)return true;
+  return false;
+}
+function freeCell(minHeadDist){
+  for(var tries=0;tries<400;tries++){
+    var x=(Math.random()*COLS)|0,y=(Math.random()*ROWS)|0;
+    if(occupied(x,y))continue;
+    if(minHeadDist&&snake.length&&Math.abs(x-snake[0].x)+Math.abs(y-snake[0].y)<minHeadDist)continue;
+    return {x:x,y:y};
+  }
+  return null;
+}
+function updateHud(){elScore.textContent=score;elLevel.textContent=level;elLen.textContent=snake.length;elBest.textContent=best;}
+function reset(){
+  snake=[{x:7,y:8},{x:6,y:8},{x:5,y:8},{x:4,y:8}];
+  prevSnake=snake.map(function(s){return {x:s.x,y:s.y};});
+  dir={x:1,y:0};queue=[];rocks=[];bonus=null;bonusTimer=0;
+  score=0;level=1;eaten=0;over=false;paused=false;acc=0;
+  food=freeCell(5);updateHud();
+}
+function showOverlay(k,t,text,btn){
+  ovK.textContent=k;ovT.textContent=t;ovText.innerHTML=text;btnStart.textContent=btn;
+  overlay.classList.remove('off');
+}
+function start(){
+  if(over||!started)reset();
+  started=true;running=true;paused=false;over=false;
+  overlay.classList.add('off');lastT=performance.now();
+  if(!raf)raf=requestAnimationFrame(frame);
+}
+function pauseGame(msg){
+  if(!running||over)return;paused=true;
+  showOverlay('Pausa','La órbita espera',msg||'Pulsa seguir cuando quieras. El Webb lleva desde 2022 dando vueltas a L2; no tiene prisa.','▶ Seguir');
+}
+function gameOver(why){
+  over=true;running=false;
+  if(score>best)best=score;
+  updateHud();
+  showOverlay('Fin de la órbita','Estela interrumpida',
+    why+' Has sumado <b style="color:#fff">'+score+' puntos</b> en el nivel '+level+', con una estela de '+snake.length+' placas. Otra órbita, y esta vez mira antes de girar.',
+    '↺ Otra órbita');
+}
+function setDir(x,y){
+  var last=queue.length?queue[queue.length-1]:dir;
+  if(last.x===-x&&last.y===-y)return;
+  if(last.x===x&&last.y===y)return;
+  if(queue.length<3)queue.push({x:x,y:y});
+}
+function levelUp(){
+  level++;
+  for(var i=0;i<3;i++){var r=freeCell(6);if(r)rocks.push(r);}
+  updateHud();
+}
+function step(){
+  prevSnake=snake.map(function(s){return {x:s.x,y:s.y};});
+  if(queue.length)dir=queue.shift();
+  var head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  if(head.x<0||head.y<0||head.x>=COLS||head.y>=ROWS){gameOver('Te has salido del campo de observación.');return;}
+  var willEat=food&&head.x===food.x&&head.y===food.y;
+  var body=willEat?snake:snake.slice(0,-1);
+  if(body.some(function(s){return s.x===head.x&&s.y===head.y;})){gameOver('La estela se ha mordido a sí misma.');return;}
+  if(rocks.some(function(r){return r.x===head.x&&r.y===head.y;})){gameOver('Impacto directo con un asteroide.');return;}
+  snake.unshift(head);
+  if(willEat){
+    score+=10;eaten++;
+    if(eaten%5===0)levelUp();
+    food=freeCell(4);
+    if(!bonus&&eaten>=3&&Math.random()<0.4){var b=freeCell(5);if(b)bonus={x:b.x,y:b.y,until:performance.now()+6000};}
+  }else if(bonus&&head.x===bonus.x&&head.y===bonus.y){
+    score+=50;bonus=null;
+    if(snake.length>6)snake.splice(snake.length-2,2);
+  }else{
+    snake.pop();
+  }
+  if(bonus&&performance.now()>bonus.until)bonus=null;
+  updateHud();
+}
+function sizeCanvas(){
+  var w=cv.clientWidth;if(!w)return;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(w*dpr);cv.height=Math.round(w*ROWS/COLS*dpr);
+}
+window.addEventListener('resize',function(){sizeCanvas();draw(0);});
+function hexPath(cx,cy,r,rot){
+  ctx.beginPath();
+  for(var i=0;i<6;i++){var a=rot+i*Math.PI/3;
+    var px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;
+    if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+  ctx.closePath();
+}
+function drawWebbHead(cx,cy,cell,angle,t){
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);
+  var u=cell/24;
+  /* parasol kite behind */
+  ctx.beginPath();
+  ctx.moveTo(-20*u,0);ctx.lineTo(-6*u,-17*u);ctx.lineTo(4*u,-8*u);ctx.lineTo(4*u,8*u);ctx.lineTo(-6*u,17*u);ctx.closePath();
+  var pg=ctx.createLinearGradient(-20*u,-17*u,4*u,17*u);
+  pg.addColorStop(0,'#e5e7eb');pg.addColorStop(0.55,'#9aa3b8');pg.addColorStop(1,'#6d5aa8');
+  ctx.fillStyle=pg;ctx.fill();ctx.strokeStyle='rgba(255,255,255,0.65)';ctx.lineWidth=1.2*u;ctx.stroke();
+  ctx.strokeStyle='rgba(40,45,70,0.5)';
+  for(var li=0;li<3;li++){ctx.beginPath();ctx.moveTo(-18*u+li*6*u,-13*u+li*3*u);ctx.lineTo(-18*u+li*6*u,13*u-li*3*u);ctx.stroke();}
+  /* golden mirror: seven hexagons */
+  var segs=[[9,0],[3.5,-6.4],[3.5,6.4],[-2,-3.2],[-2,3.2],[14.5,-3.2],[14.5,3.2]];
+  segs.forEach(function(sg,i){
+    var g=ctx.createRadialGradient((sg[0]-2)*u,(sg[1]-2)*u,1,sg[0]*u,sg[1]*u,8*u);
+    g.addColorStop(0,'#fff3c4');g.addColorStop(0.45,'#f2c33c');g.addColorStop(1,'#a87408');
+    hexPath(sg[0]*u,sg[1]*u,6.1*u,Math.PI/6);
+    ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(90,58,4,0.85)';ctx.lineWidth=1.1*u;ctx.stroke();
+  });
+  /* secondary mirror + tripod hint */
+  ctx.strokeStyle='rgba(230,235,245,0.9)';ctx.lineWidth=1.6*u;
+  ctx.beginPath();ctx.moveTo(9*u,-6*u);ctx.lineTo(24*u,0);ctx.moveTo(9*u,6*u);ctx.lineTo(24*u,0);ctx.stroke();
+  hexPath(25*u,0,3.6*u,Math.PI/6);ctx.fillStyle='#ffe08a';ctx.fill();ctx.strokeStyle='#8a5f06';ctx.stroke();
+  ctx.restore();
+}
+function draw(progress){
+  var W=cv.width,H=cv.height;if(!W)return;
+  var cell=W/COLS;
+  var bg=ctx.createRadialGradient(W*0.72,H*0.16,10,W*0.5,H*0.5,W*0.85);
+  bg.addColorStop(0,'#0a1a3d');bg.addColorStop(0.5,'#04102a');bg.addColorStop(1,'#01030d');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  stars.forEach(function(st){ctx.fillStyle='rgba(255,255,255,'+st.a+')';
+    ctx.beginPath();ctx.arc(st.x*W,st.y*H,st.r*(W/900+0.6),0,7);ctx.fill();});
+  ctx.strokeStyle='rgba(103,232,249,0.10)';ctx.lineWidth=1;
+  for(var gx=1;gx<COLS;gx++){ctx.beginPath();ctx.moveTo(gx*cell,0);ctx.lineTo(gx*cell,H);ctx.stroke();}
+  for(var gy=1;gy<ROWS;gy++){ctx.beginPath();ctx.moveTo(0,gy*cell);ctx.lineTo(W,gy*cell);ctx.stroke();}
+  /* asteroids */
+  rocks.forEach(function(r,i){
+    var cx=(r.x+0.5)*cell,cy=(r.y+0.5)*cell;
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(i*1.7);
+    ctx.beginPath();
+    for(var k=0;k<8;k++){var a=k/8*Math.PI*2,rad=cell*(0.34+((i+k)%3)*0.055);
+      var px=Math.cos(a)*rad,py=Math.sin(a)*rad;
+      if(k===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+    ctx.closePath();
+    var rg=ctx.createRadialGradient(-cell*0.12,-cell*0.12,2,0,0,cell*0.5);
+    rg.addColorStop(0,'#c7ccd8');rg.addColorStop(0.6,'#6b7280');rg.addColorStop(1,'#333947');
+    ctx.fillStyle=rg;ctx.fill();ctx.strokeStyle='rgba(240,171,252,0.75)';ctx.lineWidth=Math.max(1,cell*0.045);ctx.stroke();
+    ctx.fillStyle='rgba(20,24,36,0.55)';
+    ctx.beginPath();ctx.arc(-cell*0.1,cell*0.05,cell*0.09,0,7);ctx.fill();
+    ctx.beginPath();ctx.arc(cell*0.14,-cell*0.12,cell*0.06,0,7);ctx.fill();
+    ctx.restore();
+  });
+  var t=performance.now()/1000;
+  /* photon */
+  if(food){
+    var fx=(food.x+0.5)*cell,fy=(food.y+0.5)*cell,pulse=reduced?1:1+Math.sin(t*5)*0.14;
+    var fg=ctx.createRadialGradient(fx,fy,1,fx,fy,cell*0.95);
+    fg.addColorStop(0,'rgba(255,240,190,0.95)');fg.addColorStop(0.35,'rgba(255,190,60,0.5)');fg.addColorStop(1,'rgba(255,170,40,0)');
+    ctx.fillStyle=fg;ctx.beginPath();ctx.arc(fx,fy,cell*0.95,0,7);ctx.fill();
+    ctx.save();ctx.translate(fx,fy);ctx.rotate(Math.PI/4+(reduced?0:t*1.4));ctx.scale(pulse,pulse);
+    ctx.fillStyle='#ffd76a';ctx.fillRect(-cell*0.2,-cell*0.2,cell*0.4,cell*0.4);
+    ctx.strokeStyle='#fff7dd';ctx.lineWidth=Math.max(1,cell*0.05);ctx.strokeRect(-cell*0.2,-cell*0.2,cell*0.4,cell*0.4);
+    ctx.restore();
+  }
+  /* data packet with countdown ring */
+  if(bonus){
+    var bx=(bonus.x+0.5)*cell,by=(bonus.y+0.5)*cell;
+    var remain=Math.max(0,(bonus.until-performance.now())/6000);
+    ctx.save();ctx.translate(bx,by);
+    ctx.fillStyle='rgba(8,47,73,0.95)';ctx.strokeStyle='#67e8f9';ctx.lineWidth=Math.max(1.4,cell*0.06);
+    var bs=cell*0.34;ctx.fillRect(-bs,-bs,bs*2,bs*2);ctx.strokeRect(-bs,-bs,bs*2,bs*2);
+    ctx.fillStyle='#e0faff';ctx.font='900 '+Math.round(cell*0.5)+'px system-ui,sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('▣',0,1);
+    ctx.beginPath();ctx.arc(0,0,cell*0.52,-Math.PI/2,-Math.PI/2+remain*Math.PI*2);
+    ctx.strokeStyle=remain<0.3?'#fda4af':'#a5f3fc';ctx.lineWidth=Math.max(2,cell*0.08);ctx.stroke();
+    ctx.restore();
+  }
+  /* golden trail, interpolated between ticks */
+  var pts=snake.map(function(s,i){
+    var pr=prevSnake[Math.min(i,prevSnake.length-1)]||s;
+    var ix=pr.x+(s.x-pr.x)*progress,iy=pr.y+(s.y-pr.y)*progress;
+    return {x:(ix+0.5)*cell,y:(iy+0.5)*cell};
+  });
+  for(var i2=pts.length-1;i2>=1;i2--){
+    var p=pts[i2],f=1-i2/Math.max(8,pts.length);
+    var r=cell*(0.3+0.16*f);
+    var g2=ctx.createRadialGradient(p.x-r*0.3,p.y-r*0.3,1,p.x,p.y,r*1.25);
+    g2.addColorStop(0,i2%2?'#fff0bd':'#e8edf5');
+    g2.addColorStop(0.55,i2%2?'#e8b32a':'#aab4c8');
+    g2.addColorStop(1,i2%2?'#8a5f06':'#5b6478');
+    hexPath(p.x,p.y,r,Math.PI/6+i2*0.12);
+    ctx.fillStyle=g2;ctx.fill();
+    ctx.strokeStyle='rgba(20,16,4,0.55)';ctx.lineWidth=Math.max(0.8,cell*0.035);ctx.stroke();
+  }
+  if(pts.length){
+    var angle=Math.atan2(dir.y,dir.x);
+    var halo=ctx.createRadialGradient(pts[0].x,pts[0].y,1,pts[0].x,pts[0].y,cell*1.5);
+    halo.addColorStop(0,'rgba(255,215,106,0.4)');halo.addColorStop(1,'rgba(255,215,106,0)');
+    ctx.fillStyle=halo;ctx.beginPath();ctx.arc(pts[0].x,pts[0].y,cell*1.5,0,7);ctx.fill();
+    drawWebbHead(pts[0].x,pts[0].y,cell*1.55,angle,t);
+  }
+  var vg=ctx.createRadialGradient(W/2,H/2,H*0.42,W/2,H/2,W*0.72);
+  vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,5,0.5)');
+  ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+}
+function frame(now){
+  raf=requestAnimationFrame(frame);
+  if(!running||paused||document.hidden||!visible){lastT=now;return;}
+  var dt=now-lastT;lastT=now;
+  if(dt>250)dt=250;
+  acc+=dt;
+  var ms=tickMs(),guard=0;
+  while(acc>=ms&&running&&guard<4){step();acc-=ms;guard++;}
+  draw(Math.min(1,acc/ms));
+}
+btnStart.addEventListener('click',start);
+document.getElementById('btnSnakePause').addEventListener('click',function(){
+  if(!started||over){start();return;}
+  if(paused)start();else pauseGame();
+});
+document.querySelectorAll('.dpad [data-dir]').forEach(function(b){
+  b.addEventListener('pointerdown',function(e){
+    e.preventDefault();
+    var d=b.getAttribute('data-dir').split(',');
+    if(!started||over)start();
+    if(paused)start();
+    setDir(+d[0],+d[1]);
+  });
+});
+document.querySelectorAll('[data-snake-speed]').forEach(function(b){
+  b.addEventListener('click',function(){
+    speedKey=b.getAttribute('data-snake-speed');
+    document.querySelectorAll('[data-snake-speed]').forEach(function(x){
+      x.setAttribute('aria-pressed',x===b?'true':'false');});
+  });
+});
+window.addEventListener('keydown',function(e){
+  if(!visible)return;
+  var k=e.key.toLowerCase(),map={arrowup:[0,-1],w:[0,-1],arrowdown:[0,1],s:[0,1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0]};
+  if(k==='p'&&started&&!over){if(paused)start();else pauseGame();return;}
+  if(!map[k]||!running||paused)return;
+  e.preventDefault();setDir(map[k][0],map[k][1]);
+});
+var touchX=0,touchY=0;
+cv.addEventListener('pointerdown',function(e){touchX=e.clientX;touchY=e.clientY;});
+cv.addEventListener('pointerup',function(e){
+  var dx=e.clientX-touchX,dy=e.clientY-touchY;
+  if(Math.hypot(dx,dy)<24)return;
+  if(!started||over)start();
+  if(paused)start();
+  if(Math.abs(dx)>Math.abs(dy))setDir(dx>0?1:-1,0);else setDir(0,dy>0?1:-1);
+});
+if('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){
+    visible=es[0].isIntersecting;
+    if(visible){sizeCanvas();draw(0);}
+    else if(running&&!paused)pauseGame('Has bajado a otra zona y la órbita se ha quedado en pausa. Vuelve y pulsa seguir.');
+  },{threshold:0.12}).observe(cv);
+}
+reset();sizeCanvas();draw(0);
+})();
+</script>
+
 </body>
 </html>
